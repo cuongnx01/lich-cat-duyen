@@ -30,14 +30,14 @@ const NGUOIVE=(()=>{
  const PM=68,h=(k,x,y,s,o='')=>{const [w,c,ax,ay]=A3SO.ng[k]||[.8,1.7,.4,1.6];return A3.im('ng/'+k,x-ax*s,y-ay*s,w*s,c*s,o)};
  const BO={dung:['d0','d1','d2','d3'],quy:['q0','q1','q2','q3','q4'],ngoi:['n0'],di:['w1','w1']},KD={dung:'dung',quy:'quy',ngoi:'ngoi',di:'di'};
  /* một người nhìn từ sau lưng, gốc toạ độ ở chân */
- const mot=(m,x,y,k,dang='dung',tr=0)=>{const s=PM*k,d=KD[dang]||'dung',nho=(A3SO.ng[m+'_d0']||[0,1.7])[1]/1.75;return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${(-.04*s).toFixed(1)}" rx="${((d==='quy'?.34:.30)*s*nho).toFixed(1)}" ry="${(.10*s*nho).toFixed(1)}" fill="#1a0a05" opacity=".30"/><g class="nl nl-${d}" style="--tr:${tr.toFixed(2)}s">${BO[d].map((f,i)=>`<g class="f${i}"${i?' opacity="0"':''}>${d==='di'&&i?`<g transform="scale(-1 1)">${h(m+'_'+f,0,0,s)}</g>`:h(m+'_'+f,0,0,s)}</g>`).join('')}</g></g>`};
+ const mot=(m,x,y,k,dang='dung',tr=0)=>{const s=PM*k,d=KD[dang]||'dung',nho=(A3SO.ng[m+'_d0']||[0,1.7])[1]/1.75;return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${(-.04*s).toFixed(1)}" rx="${((d==='quy'?.34:.30)*s*nho).toFixed(1)}" ry="${(.10*s*nho).toFixed(1)}" fill="#1a0a05" opacity=".30"/><g class="nl nl-${d}" data-m="${m}" data-k="${k}" data-d="${d}" style="--tr:${tr.toFixed(2)}s">${BO[d].map((f,i)=>`<g class="f${i}"${i?' opacity="0"':''}>${d==='di'&&i?`<g transform="scale(-1 1)">${h(m+'_'+f,0,0,s)}</g>`:h(m+'_'+f,0,0,s)}</g>`).join('')}</g></g>`};
  /* cả đoàn: người khấn ở chỗ đầu, người có mặt vào các chỗ sau. cho: [[x,y,k]]; người đứng gần vẽ sau */
  const doan=(cho,dang,ds)=>(ds||[toi(),...cung()]).slice(0,cho.length).map((m,i)=>[cho[i],m,i]).sort((a,b)=>a[0][1]-b[0][1]).map(([[x,y,k],m,i])=>mot(m,x,y,k,Array.isArray(dang)?dang[i?1:0]:dang,i*.11)).join('');
  const MAU=(i)=>{const t=toi();return i?(nu()?['xanh','tim','svnam','hong','nau']:['do','nau2','svnu','reu','tim']).filter(x=>x!==t)[(i-1)%4]:t};
  const NG={chap:'d0n',vai:'d3n',quy:'q0n',lay:'q4n'},cg=()=>nu()?'do':'xanh';
  const ngang=k=>`<svg viewBox="0 0 100 98" aria-hidden="true"><ellipse cx="50" cy="91" rx="${k==='lay'?44:26}" ry="5" fill="#1a0a05" opacity=".2"/>${h(cg()+'_'+NG[k],k==='lay'?44:k==='quy'?56:48,k==='lay'?88:92,k==='lay'?56:k==='quy'?60:50)}</svg>`;
  const quyNgang=(x,y,s)=>`<ellipse cx="${x}" cy="${y-3}" rx="${.5*s}" ry="${.1*s}" fill="#1a0a05" opacity=".25"/>`+h(toi()+'_q0n',x,y,s);
- const hinh=m=>{const [w,c]=A3SO.ng[m+'_d0']||[.8,1.8],s=Math.min(104/1.78,56/w);return `<svg viewBox="0 0 60 116" aria-hidden="true">${A3.im('ng/'+m+'_d0',30-w*s/2,111-c*s,w*s,c*s)}</svg>`};
+ const hinh=m=>{const [w,c]=A3SO.ng[m+'_c']||[.8,1.8],s=Math.min(104/1.78,56/w);return `<svg viewBox="0 0 60 116" aria-hidden="true">${A3.im('ng/'+m+'_c',30-w*s/2,111-c*s,w*s,c*s)}</svg>`};
  return {mot,doan,ngang,quyNgang,CHON,toi,cung,nu,hinh,h,TOIDA,dang:(k,i)=>`<svg viewBox="-28 -112 56 116" aria-hidden="true">${mot(MAU(i),0,0,.92,k)}</svg>`}})();
 /* chọn người làm lễ: app chỉ để sẵn một người khấn, ai có mặt thì người dùng tự thêm */
 function bangNguoi(ve,them){const N=NGUOIVE,g=tao('div',{class:'cho nguoichon'}),dau=tao('p',{class:'nhat',style:'margin:0 0 12px'}),nap=()=>{const co=N.cung();dau.textContent=them?`Đã có ${co.length+1}/${N.TOIDA} người, tính cả người khấn. Bấm để thêm, bấm lại để bỏ.`:'Người này đứng trước bát hương, khấn thay cả nhà.';

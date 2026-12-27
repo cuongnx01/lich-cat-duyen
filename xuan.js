@@ -31,7 +31,7 @@ function sanKhau(k,h,o,svg,kich){const canh=tao('div',{class:'lecanh lam vui x-'
  c.nghi=async ms=>{if(c.bo)return;await new Promise(r=>{tam=r;henLam=setTimeout(r,ms)});tam=null;xet()};
  c.truoc=ds=>ds.forEach(z=>NGHE.clip(z.t,!!z.r,z.gi||h.giong||undefined));
  /* nói một câu: hiện chữ, đọc, chờ đọc xong */
- c.noi=async z=>{if(c.bo)return;if(typeof z==='string')z={t:z};loi.textContent=z.t;const u=await NGHE.clip(z.t,!!z.r,z.gi||h.giong||undefined);xet();if(c.bo)return;let d=0;if(u)try{d=await MO.phat(u)}catch(e){/* không có tiếng thì chữ vẫn chạy */}xet();await c.nghi(d?d*1e3+240:Math.max(1700,z.t.length*62))};
+ c.noi=async z=>{if(c.bo)return;if(typeof z==='string')z={t:z};const u=await NGHE.clip(z.t,!!z.r,z.gi||h.giong||undefined);xet();if(c.bo)return;loi.textContent=z.t;let d=0;if(u)try{d=await MO.phat(u)}catch(e){/* không có tiếng thì chữ vẫn chạy */}xet();await c.nghi(d?d*1e3+240:Math.max(2000,z.t.length*80))};
  c.doi=s=>{canh.replaceChildren(HV.dom(s));QUAY.doiCanh(canh)};
  c.tim=s=>canh.querySelector(s);
  /* chạy hình: f nhận 0 tới 1 */
@@ -43,8 +43,8 @@ function sanKhau(k,h,o,svg,kich){const canh=tao('div',{class:'lecanh lam vui x-'
  /* chờ chạm vào cảnh n lần; lâu quá thì tự chạy tiếp */
  c.cham=(n,f,o_={})=>new Promise((ok,no)=>{if(c.bo)return ok(0);let so=0,het=0,cuoi=0;const xong=()=>{if(het)return;het=1;clearTimeout(henLam);canh.onclick=null;canh.style.cursor='';macDinh=null;removeEventListener('devicemotion',lac);c.con()?ok(so):no(DUNGLAI)},mot=()=>{if(het||!c.con())return;const t=performance.now();if(t-cuoi<(o_.nghi||260))return;cuoi=t;so++;f(so);if(navigator.vibrate)try{navigator.vibrate(18)}catch(e){}if(so>=n)setTimeout(xong,o_.sau||350)},lac=e=>{const a=e.accelerationIncludingGravity;if(a&&Math.hypot(a.x||0,a.y||0,a.z||0)>19)mot()};macDinh=xong;canh.onclick=mot;canh.style.cursor='pointer';if(o_.lac)try{addEventListener('devicemotion',lac)}catch(e){}
    const tuChay=()=>{if(het)return;if(!c.con())return xong();mot();henLam=setTimeout(tuChay,o_.nghi?o_.nghi+120:700)};henLam=setTimeout(tuChay,o_.cho||9000)});
- async function bat(){MO.moKhoa();QUAY.bat({ten:ND_VUI[k].ten,canh,lay:()=>loi.textContent});h.pha='doc';dauTrang();c.nutDuoi();try{await kich(c);xet();clearTimeout(henLam);MO.dung();h.pha='xong';canh.dataset.pha='ket';canh.onclick=null;setTimeout(()=>{if(c.con())TDONG.nen([])},2500);ketVui(k,h,{canh,loi,duoi},o)}catch(e){if(e!==DUNGLAI){console.error(e);if(c.con()){MO.dung();h.pha='xong';ketVui(k,h,{canh,loi,duoi},o)}}}}
- duoi.append(tao('button',{class:'nut',onclick:bat},o.nut||NUTV[k]));c.bat=bat;return [canh,loi,duoi]}
+ async function bat(e){const b=e&&e.currentTarget;if(b)b.disabled=true;NGHE.mo();MO.moKhoa();let ds=[];try{ds=loiVui(k,h).filter(z=>!z.an&&!z.dem).map(z=>({t:z.t,gi:z.g}))}catch(x){/* mục không có lời trước */}dauTrang();await NGHE.chuanBi(ds,h.giong||undefined,n=>{if(b)b.textContent=`Đang lấy giọng đọc ${n}%`});if(!c.con())return;QUAY.bat({ten:ND_VUI[k].ten,canh,lay:()=>loi.textContent});h.pha='doc';dauTrang();c.nutDuoi();try{await kich(c);xet();clearTimeout(henLam);MO.dung();h.pha='xong';canh.dataset.pha='ket';canh.onclick=null;setTimeout(()=>{if(c.con())TDONG.nen([])},2500);ketVui(k,h,{canh,loi,duoi},o)}catch(e){if(e!==DUNGLAI){console.error(e);if(c.con()){MO.dung();h.pha='xong';ketVui(k,h,{canh,loi,duoi},o)}}}}
+ duoi.append(tao('button',{class:'nut',onclick:bat},o.nut||NUTV[k]));c.bat=bat;setTimeout(()=>{if(c.con())D3.xuan(canh,k)},0);return [canh,loi,duoi]}
 
 /* ---- Người cử động được: đủ khung đi, bê, quét, lau ---- */
 const NGUOIX=(()=>{const co=(m,d)=>!!A3SO.ng[m+'_'+d];
@@ -78,8 +78,8 @@ async function kichDon(c){const k=TDONG.keu,ds=loiVui('donnha',c.h);TDONG.nhac('
   await nv.di(120,372,'b',1.25);await lau(112,352,2300,t=>{const e=c.tim('#cban');if(e)e.setAttribute('opacity',(.42*(1-t)).toFixed(2))});
   await nv.di(262,440,'b',1.35);await quet(262,150,440,2300);
   /* gom đồ vào thùng rồi bê ra */
-  for(const i of [1,0]){await nv.di(DODON[i][1]+(DODON[i][1]>nv.x?-34:34),DODON[i][2]+6,'b',1.5);const e=c.tim('#do'+i);if(e)e.classList.add('gom');k('giay',{dai:.8,to:.8});await c.nghi(260)}
-  await nv.di(398,430,'k',1.25);nv.x=404;for(const i of [2,3]){const e=c.tim('#do'+i);if(i===3&&e)await nv.di(96,424,'b',1.6);else await nv.di(262,436,'b',1.5);if(e)e.classList.add('gom');k('giay',{dai:.7,to:.8})}
+  for(const i of [1,0]){await nv.di(DODON[i][1]+(DODON[i][1]>nv.x?-34:34),DODON[i][2]+6,'b',1.5);await D3.nhat();const e=c.tim('#do'+i);if(e)e.classList.add('gom');k('giay',{dai:.8,to:.8});await c.nghi(260)}
+  await nv.di(398,430,'k',1.25);nv.x=404;for(const i of [2,3]){const e=c.tim('#do'+i);if(i===3&&e)await nv.di(96,424,'b',1.6);else await nv.di(262,436,'b',1.5);await D3.nhat();if(e)e.classList.add('gom');k('giay',{dai:.7,to:.8})}
   await nv.di(-52,430,'k',1.3);const h=c.tim('#hoat');nv.x=-50;await nv.di(150,440,'b',1.3);nv.khung('d0');nv.lat=1;nv.dat();
   await c.chay(900,t=>{const b=c.tim('#cbui');if(b)b.setAttribute('opacity',1-t);if(h)h.setAttribute('opacity',t)});tat().forEach(e=>e.classList.add('di'));c.tim('#lap').setAttribute('opacity',1);AMV('ting');het=true})();
  const noi=(async()=>{for(let i=0;i<ds.length;i++){if(ds[i+1])c.truoc([ds[i+1]]);if(i===ds.length-1&&!c.bo)await lamViec;await c.noi(ds[i]);if(i<ds.length-1)await c.nghi(900)}})();

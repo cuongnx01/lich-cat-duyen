@@ -4,7 +4,7 @@
    Cứ 10 lá cây cao thêm và mọc thêm cành, 100 lá nở 1 hoa, 10 hoa kết 1 quả. Hoa, quả đã có thì không mất.
    Ngày nào không tưới thì rụng 1 lá. Hết lá mà 3 ngày liền không tưới thì cây chết, phải trồng cây mới, cây mới chưa có lá */
 const homNay=()=>L.bayGio().j,LAMAX=108,TRUI=3;
-const TENLA={samhoi:'Sám hối',phongsinh:'Phóng sinh',chua:'Đi lễ chùa',thaden:'Thả đèn',gomo:'Gõ mõ',cungho:'Cúng hộ'};
+const TENLA={samhoi:'Sám hối',phongsinh:'Phóng sinh',chua:'Đi lễ chùa',thaden:'Thả đèn',gomo:'Gõ mõ',cungho:'Cúng hộ',thienho:'Thiền'};
 /* la: các lá mới nhất để vẽ (600 lá), n: tổng số lá, dem: từng loại, hoaN: số hoa đã nở */
 const GIULA=600,cayMoi=(j,lan,la)=>datSo({tu:j,tuoi:j-1,xet:j-1,trui:0,la:la||[],lan,cho:[]});
 function datSo(c){if(c.n===undefined){c.n=c.la.length;c.dem={};c.la.forEach(v=>c.dem[v]=(c.dem[v]||0)+1);c.hoaN=Math.floor(c.n/100)}return c}

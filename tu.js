@@ -31,9 +31,9 @@ function vaoTu(k){tuP=k.slice(2);const s=TU.st();tuTab=s.bd?'tu':'hieu';sang('tu
 function luiTu(){if(tuMo){thoiTu();veTu();return true}if(tuTab!=='tu'&&TU.st().bd){tuTab='tu';veTu();return true}return false}
 const doiTab=t=>{thoiTu();tuTab=t;veTu();dauTrang()};
 const vaoViec=(k)=>{thoiTu();tuMo=k;veTu();dauTrang();giuLui()};
-function veTu(){const g=$('#tu');if(muc==='tu')capTren();const s=TU.mo(),N=ND_TU[tuP];if(tuMo)return g.replaceChildren(...[...(MANTU[tuMo]||MANTU.kiep)()].flat().filter(Boolean));
+function veTu(){const g=$('#tu');if(muc==='tu')capTren();const s=TU.mo(),N=ND_TU[tuP];if(tuMo){g.replaceChildren(...[...(MANTU[tuMo]||MANTU.kiep)()].flat().filter(Boolean));setTimeout(()=>D3.xemTruoc(g),0);return}
  const tabs=s.bd?tao('div',{class:'tabs'},[['tu','Tu luyện'],['duong','Con đường'],['so','Hành trang'],['hieu','Tìm hiểu']].map(([k,t])=>tao('button',{'aria-pressed':String(k===tuTab),onclick:()=>doiTab(k)},t))):null;
- g.replaceChildren(...[tabs,...({tu:tabTu,duong:tabDuong,so:tabSo,hieu:tabHieu}[tuTab])(s,N)].flat().filter(Boolean))}
+ g.replaceChildren(...[tabs,...({tu:tabTu,duong:tabDuong,so:tabSo,hieu:tabHieu}[tuTab])(s,N)].flat().filter(Boolean));setTimeout(()=>D3.xemTruoc(g),0)}
 
 /* ---- Tìm hiểu ---- */
 const dsY=(t,a)=>tao('div',{class:'khoi'},tao('h2',{},t),Array.isArray(a)?tao('ul',{class:'dsy'},a.map(x=>tao('li',{},x))):tao('p',{style:'margin:0'},a));
