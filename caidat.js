@@ -18,7 +18,7 @@ function moCai(){const k=WEB.ios?'ios':'and',buoc=HINHCAI[k],cai=WEB.may();mo(..
 /* thẻ mời cài ở trang Hôm nay: chỉ trên điện thoại, chưa cài, chưa bấm để sau */
 function theCai(){if(!WEB.co||WEB.daCai()||!(WEB.ios||WEB.and)||D.cai==='sau'||D.cai==='xong')return '';return tao('div',{class:'thecai'},tao('img',{src:'bt/192.png',alt:'',width:46,height:46}),tao('div',{},tao('b',{},'Cài ra màn hình'),tao('small',{},'Dùng như app, không cần mạng')),tao('button',{class:'nut',onclick:moCai},'Cài'),tao('button',{class:'dongcai','aria-label':'Để sau',onclick:()=>{D.cai='sau';luu();veNay()}},'×'))}
 /* ---- Chạy khi không có mạng và tự cập nhật ---- */
-function batSw(){if(!WEB.co||WEB.trongKhung||!('serviceWorker'in navigator)||!/^(https:|http:\/\/localhost)/.test(location.href)||!/app\.htm$/.test(location.pathname))return;const cu=!!navigator.serviceWorker.controller;let nap=false;
+function batSw(){if(!WEB.co||WEB.trongKhung||!('serviceWorker'in navigator)||!/^(https:|http:\/\/localhost)/.test(location.href)||!/\/(app\.htm|index\.html)?$/.test(location.pathname))return;const cu=!!navigator.serviceWorker.controller;let nap=false;
  const doi=()=>{if(!nap)return;const ranh=document.hidden||(muc==='nay'&&!$('#hop').open&&!moM&&performance.now()<15e3);if(ranh)location.reload()};
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!cu)return;nap=true;doi()});document.addEventListener('visibilitychange',doi);
  navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>r.update().catch(()=>{}),36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});try{if(navigator.storage&&navigator.storage.persist&&(WEB.daCai()||hs()))navigator.storage.persist().catch(()=>{})}catch(e){}}
