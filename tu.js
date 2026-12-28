@@ -61,7 +61,7 @@ function tabSo(s,N){const c=TU.man(s)?9:TU.canh(s.n);return [tao('div',{class:'k
   tao('button',{class:'nut xoa',style:'margin-top:14px',onclick:()=>mo(tao('h1',{},`Tu lại ${N.ten} từ đầu?`),tao('p',{},'Cảnh giới, pháp bảo và những dòng đã viết của phái này sẽ mất, không lấy lại được.'),tao('button',{class:'nut',onclick:()=>{delete D.tu.d[tuP];luu();dong();tuTab='hieu';veTu();dauTrang()}},'Tu lại từ đầu'),tao('button',{class:'nut phu',style:'margin-top:9px',onclick:dong},'Giữ nguyên'))},'Tu lại từ đầu')]}
 
 /* ---- Màn làm việc mỗi ngày ---- */
-const dauViec=t=>tao('div',{class:'dautrang'},tao('button',{'aria-label':'Quay lại',onclick:luiTu},'‹'),tao('h1',{},t));
+const dauViec=t=>tao('div',{class:'dautrang'},tao('button',{'aria-label':'Quay lại',onclick:luiTu},'‹'),tao('h1',{},t),TDONG.nut());
 async function noiTu(k,t){const u=await NGHE.clip(t||LOITU[k],false,giongTu());if(!u)return 0;try{return await MO.phat(u)}catch(e){return 0}}
 const batTieng=()=>{MO.mo();MO.moKhoa();sangMan(true)};
 function xongViec(k,phu){const s=TU.mo(),lan=!!s.xong[k];let r=null;if(!lan){s.xong[k]=1;TU.ghi(s);r=TU.cong(VIECTU[k][2])}thoiTu();AMV('ting');veTu();dauTrang();if(r&&r.len)lenTang();else bao(r?`+${r.them} tu vi${phu?'. '+phu:''}`:'Hôm nay việc này đã tính rồi, làm thêm vẫn tốt cho bạn.')}
@@ -95,7 +95,7 @@ function xongKiep(ok){const s=TU.mo(),N=ND_TU[tuP];clearTimeout(tuHen);cancelAni
 /* màn chúc mừng, có quay video */
 function dotPha(cu,s,N){const x=N.canh[cu],moi=N.canh[TU.canh(s.n)],het=TU.man(s),ten=`${N.ten}: ${het?'trọn đường':moi[0]}`,canh=tao('div',{class:'lecanh lam tupha','data-pha':'mo'},HV.dom(canhTu(tuP,s.n))),loi=tao('p',{class:'loile','aria-live':'polite'},LOITU.len),duoi=tao('div',{}),P=tuPhien,ds=[LOITU.len,`Cảnh giới ${(het?x:moi)[0]}.`,x[2]];
  setTimeout(async()=>{if(P!==tuPhien)return;QUAY.bat({ten,canh,lay:()=>loi.textContent});AMV('set');AMV('cong');canh.dataset.pha='ket';for(const t of ds){if(P!==tuPhien||!canh.isConnected)return;loi.textContent=t;const d=await noiTu('',t);if(P!==tuPhien||!canh.isConnected)return;await new Promise(r=>tuHen=setTimeout(r,d?d*1e3+260:Math.max(1900,t.length*62)))}
-  if(P!==tuPhien||!canh.isConnected)return;const video=QUAY.dung([het?`${N.ten}, đã đi trọn đường`:`Cảnh giới ${moi[0]}`,`Nhận pháp bảo: ${x[3]}`,'Mỗi ngày tu một chút cùng app']);loi.textContent=`Đã qua cảnh giới ${x[0]}.`;
+  if(P!==tuPhien||!canh.isConnected)return;const video=QUAY.dung([het?`${N.ten}, đã đi trọn đường`:`Cảnh giới ${moi[0]}`,`Nhận pháp bảo: ${x[3]}`]);loi.textContent=`Đã qua cảnh giới ${x[0]}.`;
   duoi.replaceChildren(tao('div',{class:'khoi noi nhanla'},vatO(x[4],60),tao('div',{},tao('b',{},`Bạn nhận được ${x[3]}`),tao('span',{},'Pháp bảo đã cất vào Hành trang.'))),cumChia({anh:()=>anhTu(s.n),video,ten:'tu-hanh-'+Date.now().toString(36).slice(-4),loi:`${ten} #TuHanh #LichCatDuyen`,link:()=>linkTu(s.n)}),tao('button',{class:'nut phu',style:'margin-top:9px',onclick:()=>{thoiTu();tuTab='tu';veTu();dauTrang()}},'Tu tiếp'))},350);
  return [canh,loi,duoi]}
 const KIEP={

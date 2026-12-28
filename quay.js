@@ -1,11 +1,14 @@
 'use strict';
 /* Quay video ngay trên máy: chép cảnh đang chạy sang khung 720×1280, kèm tiếng và chữ. Không gửi gì ra ngoài */
 /* ---- Đường tiếng chung: vừa ra loa, vừa vào video ---- */
-const TIENG=(()=>{let ac=null,ra=null,ghi=null;const daNoi=new WeakSet();
- const mo=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();ra=ac.createGain();ra.connect(ac.destination)}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+const TIENG=(()=>{let ac=null,ra=null,loa=null,ghi=null;const daNoi=new WeakSet(),the=new Set();
+ /* nút loa: tắt là tắt hết ra loa (nhạc, tiếng động, mõ, giọng đọc); video đang quay vẫn giữ đủ tiếng */
+ const im=()=>typeof D==='object'&&D&&D.tieng===false,imGiong=()=>im()&&!!document.querySelector('.nutloa');
+ const dat=()=>{if(loa){loa.gain.cancelScheduledValues(ac.currentTime);loa.gain.setValueAtTime(im()?0:1,ac.currentTime)}the.forEach(a=>{a.muted=imGiong()&&!daNoi.has(a)});if(imGiong()&&window.dangNoiMay)try{speechSynthesis.cancel()}catch(e){}};
+ const mo=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();ra=ac.createGain();loa=ac.createGain();ra.connect(loa);loa.connect(ac.destination);dat()}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
  /* gắn thẻ audio vào đường tiếng chung; chỉ gắn khi đang quay, để máy không quay thì vẫn phát như thường */
- const noi=a=>{if(!ghi||daNoi.has(a))return;try{mo().createMediaElementSource(a).connect(ra);daNoi.add(a)}catch(e){/* thẻ này giữ đường tiếng riêng */}};
- return {mo,ra:()=>{mo();return ra},noi,batGhi:()=>{mo();if(!ghi){ghi=ac.createMediaStreamDestination();ra.connect(ghi)}return ghi.stream}}})();
+ const noi=a=>{the.add(a);if(!ghi||daNoi.has(a)){a.muted=imGiong()&&!daNoi.has(a);if(loa)dat();return}try{mo().createMediaElementSource(a).connect(ra);daNoi.add(a)}catch(e){/* thẻ này giữ đường tiếng riêng */}dat()};
+ return {mo,ra:()=>{mo();return ra},noi,dat,imGiong,batGhi:()=>{mo();if(!ghi){ghi=ac.createMediaStreamDestination();ra.connect(ghi)}return ghi.stream}}})();
 const QUAY=(()=>{
  const W=720,H=1280,NHIP=50;let q=null;
  const LOAI=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.42E01F','video/mp4','video/webm;codecs=vp8,opus','video/webm'];
@@ -46,7 +49,7 @@ const QUAY=(()=>{
  function nenVe(g){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#fbf1dd';g.fillRect(0,0,W,H);g.fillStyle='#b3261e';g.fillRect(0,0,W,132);g.fillStyle='#f3b53f';g.fillRect(0,132,W,6)}
  const chan=g=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;phong(g,30,800);g.textAlign='center';g.fillStyle='#b3261e';g.fillText(TENAPP(),W/2,H-30)};
  function khung(){if(!q)return;const g=q.g;nenVe(g);khoiChu(g,q.ten,14,104,46,800,'#fff6e2');
-  if(q.ket){const s=(performance.now()-q.ketTu)/1000;if(q.anhCuoi)g.drawImage(q.anhCuoi,0,138,W,q.anhCuoi.height);g.fillStyle='rgba(251,241,221,'+Math.min(.93,s*2)+')';g.fillRect(0,138,W,H-138);if(s>.25){khoiChu(g,q.ket[0],330,190,58,800,'#b3261e');khoiChu(g,q.ket[1]||'',540,170,36,600,'#4a1f18');khoiChu(g,q.ket[2]||'Làm một việc lành nhỏ mỗi ngày cùng app',930,60,30,400,'#7b5648');khoiChu(g,TENAPP(),985,90,56,800,'#b3261e')}return}
+  if(q.ket){const s=(performance.now()-q.ketTu)/1000;if(q.anhCuoi)g.drawImage(q.anhCuoi,0,138,W,q.anhCuoi.height);g.fillStyle='rgba(251,241,221,'+Math.min(.93,s*2)+')';g.fillRect(0,138,W,H-138);if(s>.25){khoiChu(g,q.ket[0],330,190,58,800,'#b3261e');khoiChu(g,q.ket[1]||'',540,170,36,600,'#4a1f18');if(q.ket[2])khoiChu(g,q.ket[2],930,60,30,400,'#7b5648');khoiChu(g,TENAPP(),985,90,56,800,'#b3261e')}return}
   const e=q.canh;if(e&&e.isConnected){const r=e.getBoundingClientRect();if(r.width>10){const k=Math.min(W/r.width,(q.chu?860:920)/r.height),cao=r.height*k,X=(W-r.width*k)/2;q.cao=cao;g.save();g.beginPath();g.rect(X,138,r.width*k,cao);g.clip();const goc={x:r.left,y:r.top,X,Y:138,k};for(const s of e.children)if(s.tagName==='svg')chep(g,s,1,'',goc);else if(s.tagName==='CANVAS'&&s.width){const o=+getComputedStyle(s).opacity;if(o>.01){const b=s.getBoundingClientRect();g.setTransform(1,0,0,1,0,0);g.globalAlpha=o;g.drawImage(s,k*(b.left-r.left)+X,k*(b.top-r.top)+138,b.width*k,b.height*k)}}g.restore()}}
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const y=138+(q.cao||920)+6,con=H-66-y,c=q.lay();if(Array.isArray(c))chuMo(g,c,y,con);else if(c)khoiChu(g,c,y,con,40,600,'#4a1f18');chan(g)}
  /* ---- điều khiển ---- */
