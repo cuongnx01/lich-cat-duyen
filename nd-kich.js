@@ -1,5 +1,5 @@
 'use strict';
-const KICHMO='doino,xagian,khocho,doiho,doho,totinh,thido,xinnghi'.split(','); // các mục đã thu đủ giọng, được phép diễn bản mới
+const KICHMO='doino,xagian,khocho,doiho,doho,totinh,thido,xinnghi,xongnha,mungtuoi,donnha,tientao,trahoi,giaothua,xinque'.split(','); // các mục đã thu đủ giọng, được phép diễn bản mới
 /* Kịch bản các tiểu phẩm Làm hộ đầu xuân và Làm hộ cho vui.
    Mỗi câu: ai|nét mặt|dáng|hiệu ứng|lời. ai: * nhân vật chính (giọng người dùng chọn, thu cả hai giọng), A B C G O J các chú Dê, N nam, F nữ, T ông Táo, X cá chép, H họ hàng (giọng theo người hỏi)
    mo: màn mở; xen: chen giữa các câu của người dùng, mỗi cụm một lần đối đáp; chon: ba nút cho người xem chọn; ket: kết theo nút */
