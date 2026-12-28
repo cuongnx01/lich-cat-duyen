@@ -271,3 +271,5 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,
 .lecanh.xemtr{width:min(100%,34vh*var(--r,1.3334));margin-inline:auto}
 .lecanh{position:relative}
 svg:has(#butx[opacity="1"]) .butnam{opacity:0}
+
+.k4{display:block;width:100%;max-height:64vh;object-fit:contain}.k4.phu{position:absolute;inset:0;height:100%;max-height:none;pointer-events:none}.k4.cho{position:absolute;inset:0;opacity:0;height:100%}
