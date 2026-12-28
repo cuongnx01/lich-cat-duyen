@@ -173,6 +173,9 @@ sau:[
  ['C|cuoi|nhay|giay|Điều ước đầu tiên của tôi: mai được ngủ tới trưa!'],
  ['G|yeu|noi|tim|Chúc mừng năm mới! Về nhà đi con, mẹ để phần cơm rồi.']]},
 
+xinque:{mo:['O|cuoi|noi||Xin quẻ thì lòng phải thành, tay phải đều, còn bụng thì đừng réo to quá.','O|ngau|vuot||Mỗi ngày một quẻ thôi nhé. Hỏi nhiều quá, quẻ cũng bối rối.'],lac:['O|ngac|chi||Lắc đi nào! Rơi một thẻ thôi, rơi cả ống là phải ngồi xếp lại đấy!','O|cuoi|noi||Lắc nhẹ thôi, thẻ nó còn đang ngủ.'],
+ tot:['O|cuoi|nhun||Quẻ đẹp! Nhưng đẹp mấy thì mai vẫn phải dậy đúng giờ nhé.','O|yeu|noi||Quẻ sáng thế này, thầy cũng muốn xin ké một góc.'],vua:['O|khinh|vuot||Quẻ vừa vừa. Đời người ta cũng sống nhờ những ngày vừa vừa đấy.','O|cuoi|noi||Không cao không thấp, thế là đỡ chóng mặt.'],xau:['O|yeu|noi||Quẻ chỉ nhắc nhẹ thôi. Đi chậm lại, ăn no vào, rồi đâu có đó.','O|cuoi|nhun||Biết trước chỗ có ổ gà thì mình đi vòng, thế là quẻ tốt rồi!']},
+
 trahoi:{don:[
  ['Con nhà người ta bằng tuổi cháu, giờ có hai nhóc rồi đấy.',['Dạ, cháu mừng cho bạn ấy ạ.','Dạ, con nhà người ta giỏi thế, tiếc là lại ở nhà người ta ạ.','Dạ, thế năm nay cô bác có định sinh thêm không ạ?']],
  ['Ngày xưa bằng tuổi cháu là có nhà rồi.',['Dạ, cháu đang cố ạ.','Dạ, ngày xưa hai chỉ vàng mua được cái nhà, giờ mua được cái cửa ạ.','Dạ, hay cho cháu mượn lại cái nhà ngày xưa ấy với ạ?']],
