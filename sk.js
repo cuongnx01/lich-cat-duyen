@@ -123,7 +123,7 @@ const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?'
   s.nhun=async(x,cao=22,lan=1,ms=360)=>{for(let i=0;i<lan;i++)await s.chay(ms,t=>x.nhay=-Math.sin(t*3.1416)*cao);x.nhay=0};
   s.may=(k,ms,x=180,y=230)=>{if(s.trong)return Promise.resolve();const c0={...s.cam};return s.chay(ms,t=>{const e=em(t);s.cam.k=c0.k+(k-c0.k)*e;s.cam.x=c0.x+(x-c0.x)*e;s.cam.y=c0.y+(y-c0.y)*e})};
   /* tải đủ khung trước khi diễn */
-  s.san=(ds,toi_da=9000)=>Promise.race([Promise.all(ds.map(t=>coTam(t)?TAM(t).p:0)),new Promise(ok=>setTimeout(ok,toi_da))]);
+  s.san=(ds,toi_da=9000)=>Promise.race([Promise.all([...ds.map(t=>coTam(t)?TAM(t).p:0),...[...kho.values()].filter(k=>!k.xong).map(k=>k.p)]),new Promise(ok=>setTimeout(ok,toi_da))]);
   s.anh=()=>{try{const nb=s.bong;ve();return v.toDataURL('image/jpeg',.9)}catch(e){return ''}};
   return s}
  /* cho nhân vật ai mấp máy miệng theo tệp giọng u đang phát ở thẻ âm thanh am */
