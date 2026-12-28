@@ -213,7 +213,6 @@ body.xemweb #nutmenu,body.xemweb #venay{visibility:hidden}.mo_mo{position:relati
 .doilung{animation:nhun_ 3s ease-in-out infinite alternate}.lam.nhip .doilung{animation:lac .5s ease-in-out 2}@keyframes lac{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}.an1{transition:opacity .4s}.an2{opacity:0;transition:opacity .4s}.lam[data-pha=ket] .an1{opacity:0}.lam[data-pha=ket] .an2{opacity:1}
 .dentu{transition:transform 1.2s cubic-bezier(.2,.8,.3,1) var(--tre,0s)}.lam[data-pha=""] .dentu{transform:translateX(190px)}
 .dongdauv{opacity:0}.lam[data-pha=ket] .dongdauv{opacity:1;animation:dongv .35s ease-in}@keyframes dongv{from{transform:scale(2.2);opacity:0}}
-.co3d .bua{opacity:0}.lam.co3d:is([data-pha=duong],[data-pha=cong]) svg{animation:none}
 :where(svg) .mua{animation:mua .9s linear var(--tre,0s) infinite}@keyframes mua{to{transform:translate(-26px,520px)}}.troimua{transition:opacity 1.4s}.lam[data-pha=""] .troimua{opacity:.25}.lam[data-kieu=nin][data-pha=ket] .troimua{opacity:0}.nac{animation:nac .8s ease-in-out infinite}@keyframes nac{0%,60%,100%{transform:none}70%{transform:translateY(-6px)}80%{transform:translateY(1px)}}.lekhoc{opacity:0;animation:lekhoc 1.4s ease-in var(--tre,0s) infinite}@keyframes lekhoc{0%{transform:translate(0,0);opacity:0}12%{opacity:1}100%{transform:translate(0,96px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.vui_ *{animation:none!important}}
 .xemtr svg *{animation:none!important}
@@ -264,12 +263,11 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,
 /* nút lùi nằm cố định trên thanh đầu, trong trang không lặp lại */
 #nutlui{margin-left:-6px}.dautrang>button[aria-label="Quay lại"]{display:none}.dautrang>button[aria-label="Quay lại"]+*{margin-left:12px}
 
-/* thiền */
-.phoith{transform:scale(.72)}.demtho{text-align:center;margin:10px 0 -6px;color:var(--nhat);font-variant-numeric:tabular-nums;font-weight:600;min-height:1.4em}
-/* nhân vật 3D phủ lên cảnh */
-.lecanh{position:relative}.phu3{position:absolute;inset:0;pointer-events:none;z-index:1}.co3d .lekhoc,.co3d .giotle{opacity:0!important}.nv3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}.co3d .nv2,.co3d .nl,.co3d .nvx{opacity:0!important}
 @media(max-width:350px){#tren{gap:0;padding-left:4px;padding-right:4px}#tren button{width:44px}#tren h1{font-size:calc(16.5px*var(--g,1));line-height:1.12;white-space:normal;text-overflow:clip;overflow:visible}}
 .theo+.cumchia,.cumchia{margin-top:12px}
 
 /* iPhone, app mở từ màn hình chính: phủ kín cả màn, không hở dải ở đáy */
 @media(display-mode:standalone){@supports(-webkit-touch-callout:none){html{background:var(--dinh)}body{position:fixed;inset:0;width:100%;height:100vh}}}
+.lecanh.xemtr{width:min(100%,34vh*var(--r,1.3334));margin-inline:auto}
+.lecanh{position:relative}
+svg:has(#butx[opacity="1"]) .butnam{opacity:0}

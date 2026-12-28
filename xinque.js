@@ -46,7 +46,7 @@ const anhQue=(x,q)=>moAnh({ve:veGiay,ten:q.ten,que:`Quẻ số ${q.n}, ${BACQUE[
 /* ==== Xin chữ ông đồ ==== */
 const chuXin=h=>gonChu(h.chuR)?hoaDau(gonChu(h.chuR)).slice(0,14):(ND_VUI.xinchu.chu[h.chu]||ND_VUI.xinchu.chu.phuc)[0],chuY=h=>gonChu(h.chuR)?`Chữ ${chuXin(h)} này là của riêng bạn, nhìn thấy là nhớ.`:(ND_VUI.xinchu.chu[h.chu]||ND_VUI.xinchu.chu.phuc)[2];
 const coChuX=t=>coCHU(t)!==52||t.length<6?coCHU(t):Math.max(26,Math.floor(372/t.length)),onDo=h=>h.kieu==='ba'?'deba':'dedo';
-const canhChu=(h,g=0)=>{const im=A3.im,t=chuXin(h),nen_=`${A3.nen('nvanmieu_n')}<rect width="360" height="460" fill="#2a0c06" opacity=".20"/>${VVE.hoaroi(10)}`;
+const canhChu=(h,g=0)=>{const im=A3.im,t=chuXin(h),nen_=`${A3.nen('vphodcong_n')}<rect width="360" height="460" fill="#2a0c06" opacity=".20"/>${VVE.hoaroi(10)}`;
  /* g=1: ngồi trò chuyện, g=2: đang viết, g=0: đã xong */
  if(g===1)return khungX('Trò chuyện với ông đồ',`${nen_}${bongX(196,428,92)}<g class="deno_">${im('vat/'+onDo(h),62,166,268)}</g><g id="bh" opacity="0"></g>`);
  return khungX('Xin chữ đầu năm',`${nen_}<g transform="translate(180 372)">${im('vat/cuonthu',-160,-338,320)}${g?'':`<text x="0" y="-146" text-anchor="middle" style="font:700 ${coChuX(t)}px CHU,BV,serif" fill="#1c0f0a">${t}</text>`}<g id="trien" opacity="${g?0:1}" transform="translate(74 -70)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff3dc" stroke="#c4231c" stroke-width="3"/><text x="0" y="5" text-anchor="middle" style="font:800 12px BV,sans-serif" fill="#c4231c">LỘC</text></g></g>${bongX(292,450,44)}${im('vat/'+onDo(h),228,322,134)}<g id="butx" opacity="0">${im('vat/but',-7,-146,109)}</g>`)};

@@ -45,11 +45,11 @@ function veXem(){const g=$('#xem'),x=xemL;if(muc==='xem')capTren();if(!x)return 
    moiTai('Xem trọn bản kiểm điểm trong app'),MAY?tao('button',{class:'nut phu',style:'margin-top:12px',onclick:()=>vaoLam('samhoi')},'Tôi cũng có lỗi cần nhận'):null)}
  else if(x.k==='r'){const t=d.q==='tha',n=chuX(d.n,60)||'Người ấy';o.push(tao('div',{class:'khoi',style:'text-align:center;margin-top:20px'},tranh('samhoi',96),tao('div',{class:'dongdau'+(t?' tha':'')},t?'ĐÃ THA':'CHƯA THA'),tao('p',{},t?`${hoaDau(n)} đã tha cho ${chuX(d.t,60)||'bạn'}. Nhớ thi hành án cho đủ nhé.`:`${hoaDau(n)} chưa tha. Thử nhận lỗi lại, nói cụ thể hơn và làm một việc thật.`),MAY?tao('button',{class:'nut',onclick:()=>t?sang('cay'):vaoLam('samhoi')},t?'Xem cây phúc':'Nhận lỗi lại'):null),moiTai('Tòa Dê có trong app Lịch Cát Duyên'))}
  else if(x.k==='h'){o.push(...xemHop(d))}
- else if(x.k==='v'){o.push(...(d.v==='thienho'?xemThienLink(d):d.v==='tu'?xemTuLink(d):xemVuiLink(d)))}
+ else if(x.k==='v'){o.push(...(d.v==='tu'?xemTuLink(d):xemVuiLink(d)))}
  else if(x.k==='t'){o.push(...xemThiep(d))}
  else{const c=canhLink(d),ten=chuX(d.ten,60);if(!c)o.push(tao('div',{class:'khoi'},tao('p',{},'Link này đã cũ, app không đọc được nữa.')));else o.push(tao('div',{class:'lecanh lam','data-pha':'tha'},HV.dom(c.svg)),tao('div',{class:'khoi',style:'text-align:center'},tao('h1',{style:'font-size:24px;margin:0 0 6px'},c.ten),tao('p',{style:'margin:0'},c.phu+'.'),ten?tao('p',{class:'nhat',style:'margin:6px 0 0'},`${ten} gửi tặng bạn điều lành này.`):null),
    d.t?tao('div',{class:'thugiay'},tao('h2',{},'Lời nguyện'),tao('div',{class:MAY?'':'mo_mo'},doanX(d.t,500).map(t=>tao('p',{},t)))):null,c.uoc&&MAY?tao('p',{class:'bao'},tao('b',{},'Điều ước. '),c.uoc):null,MAY&&d.t?NGHE.khung(()=>doanX(d.t,500).flatMap(p=>tachCau(p)).map(t=>({t})),null,{gon:true}):null,MAY?tao('button',{class:'nut',style:'margin-top:14px',onclick:()=>d.v==='cungho'?vaoMuc('cungho'):vaoLam(LA_[d.v]?d.v:'phongsinh')},'Tôi cũng làm một lần'):null,moiTai('Tự làm một lần, nghe lời nguyện trong app'))}
- g.replaceChildren(...o.flat().filter(Boolean));if(!(x.k==='v'&&d.v==='thienho'))setTimeout(()=>{const c=g.querySelector('.lecanh');if(c&&!c.classList.contains('vui'))D3.xemTruoc(g)},0)}
+ g.replaceChildren(...o.flat().filter(Boolean))}
 /* rủ xem hợp nhau */
 let xemB=null;
 function xemHop(d){const n=Math.floor(+d.n),c=Number.isInteger(d.c)&&d.c>=0&&d.c<12?d.c:null,A={nam:n>=1920&&n<=2025?n:1990,gt:d.s==='nu'?'nu':'nam',cung:c},g=chuX(d.g,40)||'Người gửi',loai=coX(ND_MOI.loai,d.l,'ban');
