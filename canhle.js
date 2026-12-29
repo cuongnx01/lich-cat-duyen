@@ -21,30 +21,42 @@ const DOLE=(()=>{
  return {M,NHOM,TT,sam,trangTri}})();
 
 /* ---- Người làm lễ ---- */
-/* Mỗi người có các dáng: d0 chắp tay, d1 nâng tay, d2 cúi nhẹ, d3 vái, w1 bước đi, q0 quỳ, q1 nâng tay, q2 q3 cúi dần, q4 lạy, n0 ngồi ghế, g0 g1 gõ mõ, q0n quỳ nhìn nghiêng.
+/* Mỗi người có các dáng đứng yên: d0 d1 d2 d3 vái nhìn từ sau, w1 bước đi, q0…q4 quỳ rồi lạy, d0n q0n q4n d3n nhìn từ trước, th ngồi thiền, ni ngồi chắp tay, g0 g1 gõ mõ, f0 đứng nói, cd chân dung.
    Các dáng xếp chồng, style.css cho hiện lần lượt nên thành cử động */
 const NGUOIVE=(()=>{
- const CHON={xanh:['Chú, áo dài xanh',0],reu:['Chú, áo dài rêu',0],do:['Cô, áo dài đỏ',1],hong:['Cô, áo dài hồng',1],nau:['Ông, áo nâu',0],lam:['Ông, áo lam',0],tim:['Bà, áo tím',1],nau2:['Bà, áo đồng',1],tnnam:['Bác trai',0],tnnu:['Bác gái',1],thnam:['Thanh niên',0],thnu:['Thiếu nữ',1],svnam:['Sinh viên nam',0],svnu:['Sinh viên nữ',1],hsnam:['Học sinh nam',0],hsnu:['Học sinh nữ',1],betrai:['Bé trai',0],begai:['Bé gái',1]};
- const toi=()=>CHON[D.nguoile]?D.nguoile:(hs()||{}).gt==='nu'?'do':'xanh',nu=()=>!!CHON[toi()][1];
- const cung=()=>[...new Set(D.cungle||[])].filter(k=>CHON[k]&&k!==toi()).slice(0,7),TOIDA=8;
+ /* tên, nữ, nhóm */
+ const HET={ong:['Ông',0,'gd'],ba:['Bà',1,'gd'],bo:['Bố',0,'gd'],me:['Mẹ',1,'gd'],anh:['Anh trai',0,'gd'],chi:['Chị gái',1,'gd'],emt:['Em trai',0,'gd'],emg:['Em gái',1,'gd'],
+  co:['Cô',1,'hh'],di:['Dì',1,'hh'],chu:['Chú',0,'hh'],bac:['Bác trai',0,'hh'],bacg:['Bác gái',1,'hh'],cau:['Cậu',0,'hh'],mo:['Mợ',1,'hh'],thim:['Thím',1,'hh'],
+  hxong:['Ông hàng xóm',0,'hx'],hxba:['Bà hàng xóm',1,'hx'],hxanh:['Anh hàng xóm',0,'hx'],hxchi:['Chị hàng xóm',1,'hx'],hxemt:['Em trai hàng xóm',0,'hx'],hxemg:['Em gái hàng xóm',1,'hx'],
+  hsnam:['Học sinh nam',0,'nn'],hsnu:['Học sinh nữ',1,'nn'],svnam:['Sinh viên nam',0,'nn'],svnu:['Sinh viên nữ',1,'nn'],shipper:['Shipper áo cam',0,'nn'],xeom:['Xe ôm áo xanh lá',0,'nn'],taxi:['Tài xế taxi áo xanh ngọc',0,'nn'],noel:['Ông già Noel',0,'nn'],garan:['Nhân viên gà rán',0,'nn'],garan2:['Nhân viên quán gà',1,'nn'],anxin:['Người ăn xin',0,'nn'],nganhang:['Nhân viên ngân hàng',1,'nn'],vanphong:['Dân văn phòng',0,'nn'],pt:['PT phòng gym',0,'nn'],daubep:['Đầu bếp',0,'nn'],bacsi:['Bác sĩ',1,'nn'],cogiao:['Cô giáo',1,'nn'],congnhan:['Công nhân',0,'nn'],nongdan:['Bác nông dân',1,'nn'],suthay:['Sư thầy',0,'nn']},
+  NHOM={gd:'Gia đình',hh:'Họ hàng',hx:'Hàng xóm',nn:'Nghề nghiệp'},DU=new Set(A3SO.co5||[]),CHON=Object.fromEntries(Object.entries(HET).filter(([k])=>DU.has(k)));
+ /* nhân vật cũ người dùng đã chọn trước đây chuyển sang người mới gần nhất */
+ const CU={xanh:'bo',reu:'chu',do:'me',hong:'co',nau:'ong',lam:'hxong',tim:'ba',nau2:'hxba',tnnam:'bac',tnnu:'bacg',thnam:'hxanh',thnu:'hxchi',betrai:'emt',begai:'emg'},
+  /* người gần nhất đang có: đúng mã, đúng nhóm và giới, rồi đúng giới */
+  tim=k=>{k=CU[k]||k;if(CHON[k])return k;const x=HET[k],ds=Object.keys(CHON);return x&&(ds.find(z=>HET[z][1]===x[1]&&HET[z][2]===x[2])||ds.find(z=>HET[z][1]===x[1]))||ds[0]};
+ const toi=()=>D.nguoile&&HET[CU[D.nguoile]||D.nguoile]?tim(D.nguoile):tim((hs()||{}).gt==='nu'?'chi':'anh'),nu=()=>!!CHON[toi()][1];
+ const cung=()=>[...new Set((D.cungle||[]).filter(k=>HET[CU[k]||k]).map(tim))].filter(k=>k!==toi()).slice(0,7),TOIDA=8;
  const PM=68,h=(k,x,y,s,o='')=>{const [w,c,ax,ay]=A3SO.ng[k]||[.8,1.7,.4,1.6];return A3.im('ng/'+k,x-ax*s,y-ay*s,w*s,c*s,o)};
- const BO={dung:['d0','d1','d2','d3'],quy:['q0','q1','q2','q3','q4'],ngoi:['n0'],di:['w1','w1']},KD={dung:'dung',quy:'quy',ngoi:'ngoi',di:'di'};
- /* một người nhìn từ sau lưng, gốc toạ độ ở chân */
- const mot=(m,x,y,k,dang='dung',tr=0)=>{const s=PM*k,d=KD[dang]||'dung',nho=(A3SO.ng[m+'_d0']||[0,1.7])[1]/1.75;return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${(-.04*s).toFixed(1)}" rx="${((d==='quy'?.34:.30)*s*nho).toFixed(1)}" ry="${(.10*s*nho).toFixed(1)}" fill="#1a0a05" opacity=".30"/><g class="nl nl-${d}" style="--tr:${tr.toFixed(2)}s">${BO[d].map((f,i)=>`<g class="f${i}"${i?' opacity="0"':''}>${d==='di'&&i?`<g transform="scale(-1 1)">${h(m+'_'+f,0,0,s)}</g>`:h(m+'_'+f,0,0,s)}</g>`).join('')}</g></g>`};
+ const BO={dung:['d0','d1','d2','d3'],quy:['q0','q1','q2','q3','q4'],ngoi:['ni'],thien:['th'],di:['w1','w1']},KD={dung:'dung',quy:'quy',ngoi:'ngoi',thien:'thien',di:'di'};
+ /* một người, gốc toạ độ ở chân */
+ const mot=(m,x,y,k,dang='dung',tr=0)=>{m=tim(m);const s=PM*k,d=KD[dang]||'dung',nho=(A3SO.ng[m+'_d0']||[0,1.7])[1]/1.75;return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${(-.04*s).toFixed(1)}" rx="${((d==='quy'?.34:d==='ngoi'||d==='thien'?.48:.30)*s*nho).toFixed(1)}" ry="${(.10*s*nho).toFixed(1)}" fill="#1a0a05" opacity=".30"/><g class="nl nl-${d}" style="--tr:${tr.toFixed(2)}s">${BO[d].map((f,i)=>`<g class="f${i}"${i?' opacity="0"':''}>${d==='di'&&i?`<g transform="scale(-1 1)">${h(m+'_'+f,0,0,s)}</g>`:h(m+'_'+f,0,0,s)}</g>`).join('')}</g></g>`};
  /* cả đoàn: người khấn ở chỗ đầu, người có mặt vào các chỗ sau. cho: [[x,y,k]]; người đứng gần vẽ sau */
  const doan=(cho,dang,ds)=>(ds||[toi(),...cung()]).slice(0,cho.length).map((m,i)=>[cho[i],m,i]).sort((a,b)=>a[0][1]-b[0][1]).map(([[x,y,k],m,i])=>mot(m,x,y,k,Array.isArray(dang)?dang[i?1:0]:dang,i*.11)).join('');
- const MAU=(i)=>{const t=toi();return i?(nu()?['xanh','tim','svnam','hong','nau']:['do','nau2','svnu','reu','tim']).filter(x=>x!==t)[(i-1)%4]:t};
- const NG={chap:'d0n',vai:'d3n',quy:'q0n',lay:'q4n'},cg=()=>nu()?'do':'xanh';
- const ngang=k=>`<svg viewBox="0 0 100 98" aria-hidden="true"><ellipse cx="50" cy="91" rx="${k==='lay'?44:26}" ry="5" fill="#1a0a05" opacity=".2"/>${h(cg()+'_'+NG[k],k==='lay'?44:k==='quy'?56:48,k==='lay'?88:92,k==='lay'?56:k==='quy'?60:50)}</svg>`;
- const quyNgang=(x,y,s)=>`<ellipse cx="${x}" cy="${y-3}" rx="${.5*s}" ry="${.1*s}" fill="#1a0a05" opacity=".25"/>`+h(toi()+'_q0n',x,y,s);
- const hinh=m=>{const [w,c]=A3SO.ng[m+'_d0']||[.8,1.8],s=Math.min(104/1.78,56/w);return `<svg viewBox="0 0 60 116" aria-hidden="true">${A3.im('ng/'+m+'_d0',30-w*s/2,111-c*s,w*s,c*s)}</svg>`};
- return {mot,doan,ngang,quyNgang,CHON,toi,cung,nu,hinh,h,TOIDA,dang:(k,i)=>`<svg viewBox="-28 -112 56 116" aria-hidden="true">${mot(MAU(i),0,0,.92,k)}</svg>`}})();
-/* chọn người làm lễ: app chỉ để sẵn một người khấn, ai có mặt thì người dùng tự thêm */
-function bangNguoi(ve,them){const N=NGUOIVE,g=tao('div',{class:'cho nguoichon'}),dau=tao('p',{class:'nhat',style:'margin:0 0 12px'}),nap=()=>{const co=N.cung();dau.textContent=them?`Đã có ${co.length+1}/${N.TOIDA} người, tính cả người khấn. Bấm để thêm, bấm lại để bỏ.`:'Người này đứng trước bát hương, khấn thay cả nhà.';
-  g.replaceChildren(...Object.entries(N.CHON).filter(([k])=>!them||k!==N.toi()).map(([k,[t]])=>tao('button',{'aria-pressed':String(them?co.includes(k):k===N.toi()),onclick:()=>{if(them){if(co.includes(k))D.cungle=co.filter(x=>x!==k);else if(co.length>=N.TOIDA-1)return bao(`Nhiều nhất ${N.TOIDA} người trong một buổi lễ.`);else D.cungle=[...co,k];luu();nap();ve()}else{const cu=N.toi();D.cungle=co.map(x=>x===k?cu:x);D.nguoile=k;luu();dong();ve()}}},HV.dom(N.hinh(k)),tao('span',{},t))))};nap();
- mo(tao('h1',{},them?'Thêm người có mặt':'Chọn người khấn'),dau,g,tao('button',{class:'nut',style:'margin-top:14px',onclick:dong},them?'Xong':'Đóng'))}
-const khoiNguoi=(ve,o={})=>{const N=NGUOIVE,co=o.mot?[]:N.cung();return tao('div',{class:'khoi'},tao('div',{class:'dau2'},tao('h2',{},o.ten||'Người làm lễ'),o.mot?null:tao('span',{class:'the'},`${co.length+1} người`)),tao('div',{class:'cho nguoichon'},tao('button',{'aria-pressed':'true',onclick:()=>bangNguoi(ve,false)},HV.dom(N.hinh(N.toi())),tao('span',{},N.CHON[N.toi()][0]),tao('small',{},o.vai||'Người khấn, bấm để đổi')),co.map(k=>tao('button',{'aria-label':`Bỏ ${N.CHON[k][0]}`,onclick:()=>{D.cungle=co.filter(x=>x!==k);luu();ve()}},HV.dom(N.hinh(k)),tao('span',{},N.CHON[k][0]),tao('small',{},'Bấm để bỏ'))),o.mot||co.length>=N.TOIDA-1?null:tao('button',{class:'themng',onclick:()=>bangNguoi(ve,true)},tao('b',{'aria-hidden':'true'},'+'),tao('span',{},'Thêm người'),tao('small',{},'Vợ chồng, con cái, ông bà'))),
- o.dang?tao('div',{style:'margin-top:12px'},chonMot([['','Theo lễ'],['dung','Đứng'],['quy','Quỳ'],['ngoi','Ngồi ghế']],D.dangle||'',v=>{D.dangle=v;luu();ve()},'nhom')):null)};
+ const MAU=(i)=>{const t=toi();return i?[...new Set((nu()?['bo','ba','svnam','co','ong']:['me','hxba','svnu','chu','chi']).map(tim))].filter(x=>x!==t)[(i-1)%4]||t:t};
+ const NG={chap:'d0n',vai:'d3n',quy:'q0n',lay:'q4n'},cg=()=>tim(nu()?'me':'bo');
+ const ngang=k=>`<svg viewBox="0 0 100 98" aria-hidden="true"><ellipse cx="50" cy="91" rx="26" ry="5" fill="#1a0a05" opacity=".2"/>${h(cg()+'_'+NG[k],50,92,k==='chap'||k==='vai'?50:62)}</svg>`;
+ const quyNgang=(x,y,s)=>`<ellipse cx="${x}" cy="${y-3}" rx="${.36*s}" ry="${.08*s}" fill="#1a0a05" opacity=".25"/>`+h(toi()+'_q0n',x,y,s);
+ const hinh=m=>`<svg class="cdung" viewBox="0 0 100 100" aria-hidden="true">${A3.im('ng/'+tim(m)+'_cd',0,0,100,100)}</svg>`;
+ return {mot,doan,ngang,quyNgang,CHON,HET,NHOM,tim,toi,cung,nu,hinh,h,TOIDA,dang:(k,i)=>`<svg viewBox="-34 -112 68 116" aria-hidden="true">${mot(MAU(i),0,0,.92,k)}</svg>`}})();
+/* chọn người làm lễ: app chỉ để sẵn một người khấn, ai có mặt thì người dùng tự thêm. Chia bốn nhóm cho dễ tìm */
+let nhomNg='';
+function bangNguoi(ve,them,o={}){const N=NGUOIVE,g=tao('div',{class:'cho nguoichon'}),dau=tao('p',{class:'nhat',style:'margin:0 0 12px'}),tab=tao('div',{class:'tabs nhomng',role:'group','aria-label':'Nhóm nhân vật'}),nh=Object.keys(N.NHOM).filter(k=>Object.values(N.CHON).some(x=>x[2]===k));if(!nh.includes(nhomNg)||!them)nhomNg=N.CHON[N.toi()][2];
+ const nap=()=>{const co=N.cung();dau.textContent=them?`Đã có ${co.length+1}/${N.TOIDA} người, tính cả người khấn. Bấm để thêm, bấm lại để bỏ.`:o.mota||'Người này đứng trước bát hương, khấn thay cả nhà.';
+  tab.replaceChildren(...nh.map(k=>tao('button',{'aria-pressed':String(k===nhomNg),onclick:()=>{nhomNg=k;nap()}},N.NHOM[k])));
+  g.replaceChildren(...Object.entries(N.CHON).filter(([k,x])=>x[2]===nhomNg&&(!them||k!==N.toi())).map(([k,[t]])=>tao('button',{'aria-pressed':String(them?co.includes(k):k===N.toi()),onclick:()=>{if(them){if(co.includes(k))D.cungle=co.filter(x=>x!==k);else if(co.length>=N.TOIDA-1)return bao(`Nhiều nhất ${N.TOIDA} người trong một buổi lễ.`);else D.cungle=[...co,k];luu();nap();ve()}else{const cu=N.toi();D.cungle=co.map(x=>x===k?cu:x);D.nguoile=k;luu();dong();ve()}}},HV.dom(N.hinh(k)),tao('span',{},t))))};nap();
+ mo(tao('h1',{},them?'Thêm người có mặt':o.tua||'Chọn người khấn'),dau,...(nh.length>1?[tab]:[]),g,tao('button',{class:'nut',style:'margin-top:14px',onclick:dong},them?'Xong':'Đóng'))}
+const khoiNguoi=(ve,o={})=>{const N=NGUOIVE,co=o.mot?[]:N.cung();return tao('div',{class:'khoi'},tao('div',{class:'dau2'},tao('h2',{},o.ten||'Người làm lễ'),o.mot?null:tao('span',{class:'the'},`${co.length+1} người`)),tao('div',{class:'cho nguoichon'},tao('button',{'aria-pressed':'true',onclick:()=>bangNguoi(ve,false,o)},HV.dom(N.hinh(N.toi())),tao('span',{},N.CHON[N.toi()][0]),tao('small',{},o.vai||'Người khấn, bấm để đổi')),co.map(k=>tao('button',{'aria-label':`Bỏ ${N.CHON[k][0]}`,onclick:()=>{D.cungle=co.filter(x=>x!==k);luu();ve()}},HV.dom(N.hinh(k)),tao('span',{},N.CHON[k][0]),tao('small',{},'Bấm để bỏ'))),o.mot||co.length>=N.TOIDA-1?null:tao('button',{class:'themng',onclick:()=>bangNguoi(ve,true)},tao('b',{'aria-hidden':'true'},'+'),tao('span',{},'Thêm người'),tao('small',{},'Vợ chồng, con cái, ông bà'))),
+ o.dang?tao('div',{style:'margin-top:12px'},chonMot([['','Theo lễ'],['dung','Đứng'],['quy','Quỳ']],D.dangle==='ngoi'?'':D.dangle||'',v=>{D.dangle=v;luu();ve()},'nhom')):null)};
 
 /* ---- Nơi cúng ---- */
 const CANHLE=(()=>{let dem_=0;

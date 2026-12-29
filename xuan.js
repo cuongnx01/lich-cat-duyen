@@ -52,9 +52,9 @@ const bongX=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.2}" fill="
 const saoL=(n,x0,y0,w,h_)=>[...Array(n)].map((_,i)=>`<path class="lapla" style="--tre:${(i*.17).toFixed(2)}s" transform="translate(${x0+(i*97)%w} ${y0+(i*67)%h_})" d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2z" fill="#fff4b8"/>`).join('');
 
 /* ---- Trả lời họ hàng ---- */
-const HINHHOI={baco:'do',babac:'tim',chuhai:'tnnam',ongchu:'xanh',thimba:'hong',xomnu:'tnnu',xomnam:'lam',ongtruong:'nau',banme:'nau2',banhoc:'svnam'};
+const HINHHOI={baco:'co',babac:'bacg',chuhai:'chu',ongchu:'bac',thimba:'thim',xomnu:'hxchi',xomnam:'hxanh',ongtruong:'hxong',banme:'mo',banhoc:'svnam'};
 const nguoiHoi=h=>ND_VUI.trahoi.nguoi.find(x=>x[0]===h.nh)||ND_VUI.trahoi.nguoi[0],cauHoi_=h=>gonChu(h.hoir)||ND_VUI.trahoi.hoi[h.hoi];
-const canhHoi=h=>khungX('Trả lời họ hàng',`${A3.nen('phong_n')}${A3.im('tt/'+(mienNay()==='n'?'mai':'dao'),-34,226,150)}<g transform="translate(246 420)">${bongX(0,-4,74)}<g class="deno_">${A3.im('vat/deno',-104,-208,208)}</g></g>${NGUOIVE.mot(HINHHOI[nguoiHoi(h)[0]]||'do',92,456,1.62,'dung')}<g id="bh">${VVE.bongbong(cauHoi_(h).slice(0,70),120,196,206)}</g><g id="bt" opacity="0"></g>`);
+const canhHoi=h=>khungX('Trả lời họ hàng',`${A3.nen('phong_n')}${A3.im('tt/'+(mienNay()==='n'?'mai':'dao'),-34,226,150)}<g transform="translate(246 420)">${bongX(0,-4,74)}<g class="deno_">${A3.im('vat/deno',-104,-208,208)}</g></g>${NGUOIVE.mot(HINHHOI[nguoiHoi(h)[0]]||'co',92,456,1.62,'dung')}<g id="bh">${VVE.bongbong(cauHoi_(h).slice(0,70),120,196,206)}</g><g id="bt" opacity="0"></g>`);
 async function kichHoi(c){const h=c.h,N=nguoiHoi(h),ds=loiVui('trahoi',h),b=c.tim('#bh');TDONG.nhac('nvui',.40);c.truoc([{t:N[3],gi:N[2]}]);b.setAttribute('opacity',0);TDONG.keu('buoc',{dai:1,to:.7});await c.nghi(700);
  const bong_=(t,x,y,w)=>{b.setAttribute('opacity',1);b.replaceChildren(HV.dom(`<svg x="0" y="0" width="360" height="460" viewBox="0 0 360 460">${VVE.bongbong(t.length>74?t.slice(0,72)+'…':t,x,y,w)}</svg>`));QUAY.doiCanh(c.canh)};
  bong_(N[3],124,196,206);await c.noi({t:N[3],gi:N[2]});bong_(cauHoi_(h),124,196,206);AMV('coc');await c.noi({t:cauHoi_(h),gi:N[2],r:gonChu(h.hoir)?1:0});
