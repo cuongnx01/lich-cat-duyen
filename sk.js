@@ -6,7 +6,15 @@ const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?'
  const co01=t=>Math.max(0,Math.min(1,t)),em=t=>{t=co01(t);return t*t*(3-2*t)},ra_=t=>1-(1-co01(t))**3,nay=t=>{t=co01(t);const c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2},rd=(a,b)=>a+Math.random()*(b-a);
  /* ảnh: thử lại 4 lần khi mạng yếu */
  const anh=u=>{let k=kho.get(u);if(k)return k;k={a:null,xong:false,p:null};k.p=new Promise(ok=>{let lan=0;const lay=()=>{const i=new Image();if(/^https/.test(u))i.crossOrigin='anonymous';i.onload=()=>{const x=()=>{k.a=i;k.xong=true;ok(i)};i.decode?i.decode().then(x,x):x()};i.onerror=()=>{if(++lan<5)setTimeout(lay,lan*900);else{kho.delete(u);ok(null)}};i.src=u+(lan?(/\?/.test(u)?'&':'?')+'l='+lan:'')};lay()});kho.set(u,k);return k};
- const A=k=>anh(A3.u(k)),KO={a:null,xong:true,p:Promise.resolve(null)},TAM=t=>!coTam(t)?KO:anh(`${GOC}nv4/${t}.webp?v=${typeof BAN==='object'?BAN.so:0}`);
+ /* tấm hình nhân vật lớn nên cất riêng trong máy, đổi bản app không phải tải lại; chỉ tấm nào vẽ lại mới tải */
+ const KHOH='lcd-nv',duongT=t=>`${GOC}nv4/${t}.webp?v=${NV4[t].b||(typeof BAN==='object'?BAN.so:0)}`,dangL=new Map();
+ const layT=t=>{let p=dangL.get(t);if(p)return p;p=(async()=>{const u=duongT(t);let c=null;try{c=await caches.open(KHOH);const r=await c.match(u);if(r)return await r.blob()}catch(e){/* máy không cho cất */}for(let i=0;;i++){try{const r=await fetch(u);if(!r.ok)throw 0;if(c)c.put(u,r.clone()).catch(()=>{});return await r.blob()}catch(e){if(i>3)throw e;await new Promise(z=>setTimeout(z,600*(i+1)))}}})();dangL.set(t,p);p.then(()=>dangL.delete(t),()=>dangL.delete(t));return p};
+ const tamA=t=>{const k0='T/'+t;let k=kho.get(k0);if(k)return k;k={a:null,xong:false,p:null};k.p=layT(t).then(b=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{const x=()=>{k.a=i;k.xong=true;URL.revokeObjectURL(u);ok(i)};i.decode?i.decode().then(x,x):x()};i.onerror=no;i.src=u})).catch(()=>{kho.delete(k0);k.xong=true;return null});kho.set(k0,k);return k};
+ /* nạp trước vào máy, từng ít một, không giành mạng với việc đang làm */
+ const choN=[],daN=new Set();let chayN=0;const nap=ds=>{for(const t of ds)if(coTam(t)&&!daN.has(t)&&!kho.has('T/'+t)){daN.add(t);choN.push(t)}const mot=async()=>{chayN++;while(choN.length){try{await layT(choN.shift())}catch(e){/* lần sau */}}chayN--};while(chayN<3&&choN.length>chayN)mot()};
+ /* bỏ tấm cũ không còn dùng */
+ const donT=async()=>{try{const c=await caches.open(KHOH),giu=new Set(Object.keys(NV4).map(t=>new URL(duongT(t),location.href).href));for(const r of await c.keys())if(!giu.has(r.url))c.delete(r)}catch(e){/* bỏ qua */}};
+ const A=k=>anh(A3.u(k)),KO={a:null,xong:true,p:Promise.resolve(null)},TAM=t=>!coTam(t)?KO:tamA(t);
  const coTam=t=>typeof NV4==='object'&&!!NV4[t];
  /* ---- độ to của giọng theo thời gian, để miệng mấp máy ---- */
  const bien=new Map();async function doTo(u){if(!u||/^may:/.test(u))return null;if(bien.has(u))return bien.get(u);const p=(async()=>{try{const b=await (await fetch(u)).arrayBuffer(),oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100),d=await new Promise((ok,no)=>{const q=oc.decodeAudioData(b,ok,no);if(q&&q.catch)q.catch(no)}),x=d.getChannelData(0),n=Math.floor(d.sampleRate/25),o=[];let mx=.01;for(let i=0;i<x.length;i+=n){let s=0;for(let j=i;j<Math.min(i+n,x.length);j+=3)s+=x[j]*x[j];s=Math.sqrt(s/(n/3));o.push(s);if(s>mx)mx=s}return o.map(v=>v/mx)}catch(e){return null}})();bien.set(u,p);if(bien.size>60)bien.delete(bien.keys().next().value);return p}
@@ -123,9 +131,10 @@ const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?'
   s.nhun=async(x,cao=22,lan=1,ms=360)=>{for(let i=0;i<lan;i++)await s.chay(ms,t=>x.nhay=-Math.sin(t*3.1416)*cao);x.nhay=0};
   s.may=(k,ms,x=180,y=230)=>{if(s.trong)return Promise.resolve();const c0={...s.cam};return s.chay(ms,t=>{const e=em(t);s.cam.k=c0.k+(k-c0.k)*e;s.cam.x=c0.x+(x-c0.x)*e;s.cam.y=c0.y+(y-c0.y)*e})};
   /* tải đủ khung trước khi diễn */
-  s.san=(ds,toi_da=9000)=>Promise.race([Promise.all([...ds.map(t=>coTam(t)?TAM(t).p:0),...[...kho.values()].filter(k=>!k.xong).map(k=>k.p)]),new Promise(ok=>setTimeout(ok,toi_da))]);
+  /* mở màn khi đã có nền và mấy động tác đầu; phần còn lại vẫn tải tiếp trong lúc diễn */
+  s.san=(ds,toi_da=9000,can=0)=>{const het=ds.map(t=>coTam(t)?TAM(t).p:0),khac=[...kho].filter(([k,x])=>!x.xong&&!k.startsWith('T/')).map(x=>x[1].p),hen=ms=>new Promise(ok=>setTimeout(ok,ms));if(!can)return Promise.race([Promise.all([...het,...khac]),hen(toi_da)]);return Promise.race([Promise.all(het.slice(0,can).concat(khac)).then(()=>Promise.race([Promise.all(het),hen(700)])),hen(toi_da)])};
   s.anh=()=>{try{const nb=s.bong;ve();return v.toDataURL('image/jpeg',.9)}catch(e){return ''}};
   return s}
  /* cho nhân vật ai mấp máy miệng theo tệp giọng u đang phát ở thẻ âm thanh am */
  const mieng=(s,ai,u,am,dai)=>{s.noiAi=ai;s.amB=null;s.amA=null;if(!ai)return;ai.dangNoi=1;s.amT=performance.now()+(dai||3000);if(u&&!/^may:/.test(u))doTo(u).then(b=>{if(b&&s.noiAi===ai){s.amB=b;s.amA=am}})},imMieng=s=>{if(s.noiAi){s.noiAi.dangNoi=0;s.noiAi.mieng=0}s.noiAi=null;s.amB=null};
- return {mieng,imMieng,mo,anh,A,TAM,coTam,doTo,em,ra:ra_,nay,rd,De,Nguoi,Hinh,Con,Den,song}})();
+ return {nap,donT,mieng,imMieng,mo,anh,A,TAM,coTam,doTo,em,ra:ra_,nay,rd,De,Nguoi,Hinh,Con,Den,song}})();

@@ -1,5 +1,5 @@
 'use strict';
-const KICHMO='doino,xagian,khocho,doiho,doho,totinh,thido,xinnghi,xongnha,mungtuoi,donnha,tientao,trahoi,giaothua,xinque'.split(','); // các mục đã thu đủ giọng, được phép diễn bản mới
+const KICHMO='doino,xagian,khocho,doiho,doho,totinh,thido,xinnghi,trahoi,xinque'.split(','); // các mục đã thu đủ giọng, được phép diễn bản mới
 /* Kịch bản các tiểu phẩm Làm hộ đầu xuân và Làm hộ cho vui.
    Mỗi câu: ai|nét mặt|dáng|hiệu ứng|lời. ai: * nhân vật chính (giọng người dùng chọn, thu cả hai giọng), A B C G O J các chú Dê, N nam, F nữ, T ông Táo, X cá chép, H họ hàng (giọng theo người hỏi)
    mo: màn mở; xen: chen giữa các câu của người dùng, mỗi cụm một lần đối đáp; chon: ba nút cho người xem chọn; ket: kết theo nút */
@@ -114,64 +114,6 @@ chon:['Đưa khăn giấy','Khóc cùng','Kể chuyện cười'],ket:[
  [['N||||Khăn giấy đây, cả thùng luôn.','*|khinh|vuot||Một thùng thôi à? Thế để tôi khóc tiết kiệm lại.','*|cuoi|nhay|can,giay|Ơ, hết nước mắt rồi! Khóc xong thấy đói, mà đói là sắp hết buồn!']],
  [['N||||Cho tôi khóc ké với, tháng này tôi cũng mệt.','*|ngac|dung||Khoan, bác khóc to hơn cả tôi, thế ai là khách?','*|yeu|noi|can,tim|Đấy, hóa ra ai cũng có chuyện. Khóc chung một tí, nhẹ hẳn đi.']],
  [['N||||Có con cá đi thi bơi mà bị trượt, vì nó… đi bộ.','*|buon|khoc|le|Hu hu… chuyện nhạt quá, tôi khóc to hơn luôn!','*|cuoi|nhay|can,giay|Ha ha! Ơ, cười mất rồi. Thôi hết ca, mai ai buồn lại gọi!']]]},
-
-xongnha:{mo:[
- ['A|khinh|khoanh|quet|Dừng lại! Máy quét vía đây, ai nặng vía mời quay xe.','A|ngac|chi|sao|Vía lành chín mươi tám phần trăm! Còn hai phần trăm là… đang đói.','G|cuoi|noi||Thế thì vào nhanh, bánh chưng vừa vớt!'],
- ['G|cau|khoanh||Ai đấy? Đòi nợ thì để ra giêng, chúc Tết thì mời vào!','A|ngau|chi|quet|Báo cáo cô: khách hợp tuổi, nhẹ vía, tay không cầm hóa đơn.','G|cuoi|noi|giay|Không có hóa đơn là quý lắm rồi. Mời vào, mời vào!'],
- ['A|ngau|noi||Quy định xông nhà: chân phải vào trước, miệng cười trước, tủ lạnh thì xem sau.','G|cuoi|noi||Cả năm nay nhờ cả vào bước chân này đấy nhé!']],
-xen:[
- ['G|yeu|noi|tien|Ôi câu này hay! Chúc lại lần nữa để cô ghi âm nào!'],
- ['A|cuoi|nhay|sao|Cây đào vừa nở thêm ba bông kìa!'],
- ['G|ngac|dung|rung|Cái tủ lạnh nó vừa rung lên vì sướng!'],
- ['A|khinh|vuot|tien|Tiền vào như nước! Mà vòi nước nhà này đang yếu, chúc to lên chút nữa!']],
-chon:['Nhận lì xì','Ăn bánh chưng','Xin về sớm'],ket:[
- [['G|cuoi|dua|lixi|Lộc xông nhà đây. Đừng mở vội, mở ra là… thấy ít đấy.','A|khinh|khoanh||Cháu soi rồi: hai nghìn, nhưng là hai nghìn có tình cảm.','G|cuoi|nhay|phao,giay|Cả nhà cười rồi, thế là hên cả năm!']],
- [['G|yeu|dua||Ăn góc này, góc này nhiều thịt!','A|ngac|chi||Khoan, đây là miếng bánh thứ bảy trong ngày của khách rồi!','G|cuoi|noi|giay,phao|Kệ! Khách no thì nhà ấm, ăn thêm miếng nữa!']],
- [['G|gian|chi|rung|Về là về thế nào? Xông xong thì rửa hộ cô chồng bát đã!','A|cuoi|nhay|giay,phao|Phong tục mới đấy: ai xông nhà thì xông luôn cả bếp!']]]},
-
-mungtuoi:{mo:[
- ['G|ngac|noi||Ôi vẽ chuyện! Có lấy đâu, cất đi, cất đi!','A|khinh|khoanh||Miệng bảo không lấy, mà túi áo mở sẵn từ bao giờ rồi?'],
- ['A|cuoi|noi||Nghe tiếng phong bì sột soạt từ đầu ngõ, cháu chạy một mạch tới đây!','G|khinh|khoanh||Tai thính thế, sao gọi rửa bát thì không nghe?']],
-giang:['G|cau|chi|rung|Không lấy! Đã bảo không là không!','G|gian|chi||Cầm về! Giận bây giờ đấy!','G|khinh|dung||Thôi… để tạm đây, lát trả lại nhé.','G|cuoi|nhay|tien,lixi|Giữ hộ thôi đấy nhé! Giữ tới Tết sau!'],
-ket0:[
- ['A|cuoi|noi|giay|Chốt sổ: giằng co bốn hiệp, lì xì thắng tuyệt đối!','G|yeu|noi|tim|Đùa thôi, ít nhiều gì thì nhớ tới nhau là quý rồi.'],
- ['A|buon|khoc|le|Ngày xưa mẹ cháu cũng bảo giữ hộ. Hai mươi năm rồi, cháu vẫn đang đợi.','G|cuoi|noi|giay|Mẹ cháu giữ thành cơm cháu ăn rồi đấy!']]},
-
-donnha:{mo:[
- ['C|khinh|khoanh||Cháu xin nhận phần khó nhất: đứng chỉ tay.','G|gian|chi|rung|Nhà này ai không cầm chổi thì không cầm đũa!','C|ngac|dung||Dạ cháu làm ngay! Có cái chổi nào nhẹ nhất không ạ?'],
- ['G|cau|khoanh||Bụi dày thế này, viết được cả bài văn lên mặt tủ.','C|cuoi|chi||Để cháu viết: nhà em sạch đẹp.','G|gian|dam|rung|Viết xong thì lau!']],
-xen:[
- ['C|ngac|chi|sao|Thư tình dưới gầm tủ! Gửi từ năm lớp tám, người nhận giờ có hai con rồi.'],
- ['C|buon|khoc|le|Tờ vé số này trúng giải đặc biệt… của ngày hôm trước.'],
- ['C|khinh|vuot||Chiếc tất thứ mười một, không chiếc nào có đôi. Nhà này nuôi rết à?'],
- ['C|cuoi|nhay|giay|Cái điều khiển tivi đây rồi! Cả nhà tìm nó từ mùa bóng năm ngoái!'],
- ['C|yeu|noi|tien|Năm mươi nghìn trong túi quần cũ! Đây là lúc đẹp nhất của việc dọn nhà.'],
- ['C|ngac|dung|rung|Hộp này nằm trong tủ lạnh từ Tết trước. Nó vừa chớp mắt với cháu!']],
-chon:['Kiểm tra bụi','Mở hạt dưa ăn mừng','Giữ sạch tới mùng ba'],ket:[
- [['G|khinh|chi|zoom|Để cô quệt tay xem còn bụi không… Ơ, sạch thật!','C|cuoi|nhay|giay,sao|Sạch tới mức giờ không ai dám đi dép vào nhà nữa!']],
- [['G|cuoi|noi|giay|Sạch rồi! Thưởng mỗi người một đĩa hạt dưa.','C|ngac|dung|vo,rung|Rắc… ơ… vỏ hạt dưa rơi khắp nhà rồi cô ơi!','G|gian|dam|rung|Quét lại từ đầu!']],
- [['C|ngau|khoanh||Từ giờ tới mùng ba: cấm thở mạnh, cấm ăn bánh quy.','G|cuoi|noi|sao,giay|Nhà sạch thì mát, bát sạch thì… cháu rửa nhé!']]]},
-
-tientao:{mo:[
- ['T||||Khoan khoan! Đọc trước cho ta nghe, xem có nói xấu ta không đã.','X||||Nói trước nhé: năm nay vé lên trời tăng giá rồi đấy.'],
- ['X|||rung|Em đình công! Bay ba tầng mây, mà thưởng có mỗi vụn bánh mì!','T||||Thôi nào, về ta xin cho cái hồ rộng hơn.','X||||Hồ nước ấm, có chỗ nằm, thì em chở!']],
-xen:[
- ['T||||Khoan, thế còn vụ nửa đêm ai mở nồi thịt kho ăn vụng?','X||||Em thấy rồi! Em ở trong chậu, ngay cạnh cái tủ lạnh mà.'],
- ['T||||Cả năm cãi nhau bốn mươi hai lần, làm lành bốn mươi ba lần. Dư một lần, tốt!'],
- ['T||||Tiền điện tháng sáu cao nhất xóm. Ta đứng trong bếp mà còn thấy lạnh.'],
- ['X||||Đoạn này đọc nhỏ thôi, mây có tai đấy!']],
-chon:['Tâu thật hết','Nói giảm nói tránh','Biếu ông hộp mứt'],ket:[
- [['T||||Thần xin tâu: nhà này hay quên tắt đèn, nhưng chưa bao giờ quên chờ cơm nhau.','X|||giay,phao|Câu này hay! Cho nhà này điểm mười luôn đi ạ!']],
- [['T||||Thần xin tâu: nhà này… cơ bản là ổn.','X|||giay|Cơ bản! Nghe là biết đang giấu chuyện nồi thịt kho rồi!']],
- [['T||||Mứt gừng à? Hối lộ thế này là… ta xin nhận.','X|||giay,rung|Thế còn phần em? Không có là em bơi giật lùi đấy!']]]},
-
-giaothua:{mo:[
- ['C|ngac|noi||Nhanh lên! Sắp sang năm mới mà tôi chưa kịp thành người mới!','G|khinh|khoanh||Năm ngoái cũng hứa thành người mới, xong mỗi cái áo là mới.'],
- ['B|buon|vuot||Năm cũ ơi, đi thong thả, nhớ mang theo cả mấy khoản nợ nhé.','A|cuoi|noi||Nợ nó không đi đâu. Nó là đứa chung thủy nhất!']],
-sau:[
- ['A|cuoi|nhay|giay,no|Năm mới rồi! Ai còn giận nhau thì ôm nhau một cái, mai dỗi lại từ đầu!'],
- ['C|cuoi|nhay|giay|Điều ước đầu tiên của tôi: mai được ngủ tới trưa!'],
- ['G|yeu|noi|tim|Chúc mừng năm mới! Về nhà đi con, mẹ để phần cơm rồi.']]},
 
 xinque:{mo:['O|cuoi|noi||Xin quẻ thì lòng phải thành, tay phải đều, còn bụng thì đừng réo to quá.','O|ngau|vuot||Mỗi ngày một quẻ thôi nhé. Hỏi nhiều quá, quẻ cũng bối rối.'],lac:['O|ngac|chi||Lắc đi nào! Rơi một thẻ thôi, rơi cả ống là phải ngồi xếp lại đấy!','O|cuoi|noi||Lắc nhẹ thôi, thẻ nó còn đang ngủ.'],
  tot:['O|cuoi|nhun||Quẻ đẹp! Nhưng đẹp mấy thì mai vẫn phải dậy đúng giờ nhé.','O|yeu|noi||Quẻ sáng thế này, thầy cũng muốn xin ké một góc.'],vua:['O|khinh|vuot||Quẻ vừa vừa. Đời người ta cũng sống nhờ những ngày vừa vừa đấy.','O|cuoi|noi||Không cao không thấp, thế là đỡ chóng mặt.'],xau:['O|yeu|noi||Quẻ chỉ nhắc nhẹ thôi. Đi chậm lại, ăn no vào, rồi đâu có đó.','O|cuoi|nhun||Biết trước chỗ có ổ gà thì mình đi vòng, thế là quẻ tốt rồi!']},

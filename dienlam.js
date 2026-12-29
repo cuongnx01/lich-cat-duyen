@@ -113,4 +113,6 @@ const SKL=(()=>{const rd=SK.rd,K=(...a)=>TDONG.keu(...a),im=A3.im;
     if(ten==='doc'){const con=R.moi();S.ngam(async()=>{while(con()){p.dat('layb',11);await S.cho(rd(2200,3600));if(!con())return;await p.choi('layb',{tu:11,den:15,fps:7});S.le(p.dau()[0]+8,p.dau()[1],2);await S.cho(700);await p.choi('layb',{tu:15,den:11,fps:7});if(q){const x=[['vuot','khinh'],['chi','cau'],['noi','ngac'],['vuot','ngau'],['noi','buon']][Math.floor(rd(0,5))];q.lam(x[0],x[1],6)}}});return}
     if(ten==='cho'){R.thoi();if(hai){q.lam('vuot','cau');S.may(1.2,900,240,300);for(let i=0;i<3;i++){await this.bua();await S.cho(300)}q.net='ngau'}else{await p.choi('layb',{tu:11,den:23,fps:9});await S.cho(1100);await p.choi('layb',{tu:23,den:32,fps:9})}return}
     if(ten==='tuyen'){S.may(1.08,900,200,250);return}}}}
- return {coNg,NETCAU,muc:{phongsinh,thaden,lechua,cungho,gomo,samhoi}}})();
+ /* những động tác hay dùng nhất của người đang chọn, tải sẵn từ lúc mở app */
+ const canNap=()=>{const m=nguoi();return [...['bung','noi','tha','reo','disau','lay'].map(d=>m[0]+'_'+d),...m.slice(1,4).flatMap(k=>[k+'_di',k+'_noi'])]};
+ return {coNg,canNap,NETCAU,muc:{phongsinh,thaden,lechua,cungho,gomo,samhoi}}})();

@@ -17,4 +17,4 @@ const TCANH=(()=>{const K=TDONG.keu,
   cungho:{bay:()=>K('giay',{to:.5,dai:1.6}),thap:()=>{K('diem',{to:1});K('chuongnho',{tre:1.6,to:.7})},vai:()=>K('chuongnho',{tre:1,to:.6}),ta:()=>{K('chuongnho',{to:.7});K('chuongnho',{tre:2.4,to:.5})},hoa:()=>{K('lua',{to:1,dai:4.8})},xong:()=>K('chuongnho',{to:.7})}};
  /* tiếng cần có ngay khi bấm */
  const SAN={phongsinh:['buoc','tom','boi','vocanh','giay'],lechua:['buoc','chuongchua','diem','chuongnho','giay'],thaden:['diem','tom','boi','lua'],gomo:[],samhoi:['buoc','trong'],cungho:['giay','diem','chuongnho','lua']};
- return {nenNoi,buoc,nap:k=>TDONG.nap(SAN[k]||[]),vao:(k,h)=>{if(VAO[k])VAO[k](h)},pha:(k,p,h)=>{const f=PHA[k]&&PHA[k][p];if(f)f(h)},xong:()=>setTimeout(()=>TDONG.nen([]),2500)}})();
+ return {nenNoi,buoc,nap:k=>TDONG.nap(SAN[k]||[]),vao:(k,h)=>{if(VAO[k])VAO[k](h)},pha:(k,p,h)=>{const f=PHA[k]&&PHA[k][p];if(f)f(h)},xong:()=>{TDONG.nhac('');TDONG.nen([])}}})();
