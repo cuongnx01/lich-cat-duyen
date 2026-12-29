@@ -1,6 +1,6 @@
 'use strict';
 // Số bản: 'so' tăng 1 mỗi lần phát hành, 'ten' là tên hiện cho người dùng. ra-ban.sh đọc hai số này.
-const BAN={so:50,ten:'12.7'};
+const BAN={so:51,ten:'12.8'};
 // Tệp nào hỏng hoặc thiếu thì đếm lại, để app Android biết mà quay về bản cũ
 window.LOIBAN=0;
 /* mạng yếu làm hỏng ảnh nào thì tự tải lại ảnh đó, tối đa 4 lần */
