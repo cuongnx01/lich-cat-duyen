@@ -274,3 +274,5 @@ svg:has(#butx[opacity="1"]) .butnam{opacity:0}
 
 .k4{display:block;width:100%;max-height:64vh;object-fit:contain}.k4.phu{position:absolute;inset:0;height:100%;max-height:none;pointer-events:none}.k4.cho{position:absolute;inset:0;opacity:0;height:100%}
 .demtho{text-align:center;margin:10px 0 -6px;color:var(--nhat);font-variant-numeric:tabular-nums;font-weight:600;min-height:1.4em}.nguoichon .cdung{width:76px;height:76px;border-radius:50%;background:#e9dcc0;margin:0 auto 4px;display:block}.nhomng{margin:0 0 12px;background:var(--diu)}.nhomng button{font-size:.86em;padding:4px 2px}
+
+.docthu{color:var(--nhan);font-weight:600;font-size:14px;min-height:44px;padding:0 4px;text-align:right}

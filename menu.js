@@ -2,10 +2,9 @@
 /* Nút ba gạch góc trên bên trái và bảng danh mục. Thêm mục mới: thêm một dòng vào MENU, một màn vào index.html, một hàm vẽ vào sang() */
 const N_=s=>`<svg class="net" viewBox="0 0 24 24" aria-hidden="true">${s}</svg>`,LICH_='<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>';
 const MENU=[['Lịch',[['nay','Hôm nay','nay'],['thang','Lịch tháng','thang'],['doi','Đổi âm dương','doi'],['le','Ngày lễ','le'],['ngay','Chọn ngày tốt','ngay'],['hopthu','Hộp thư','thu']]],
- ['Cúng lễ & Làm hộ',[['khan','Hướng dẫn cúng lễ','khan','Cúng lễ'],['cungho','Cúng hộ','cungho'],['lechua','Đi lễ chùa, xin quẻ hộ','chua','Đi lễ chùa hộ'],['phongsinh','Phóng sinh hộ','phongsinh'],['thaden','Thả đèn hộ','thaden'],['gomo','Gõ mõ, tụng kinh hộ','gomo','Gõ mõ hộ'],['thienho','Ngồi thiền hộ','thienho'],['samhoi','Sám hối hộ','samhoi','Sám hối hộ'],['cay','Cây phúc','cay']]],
- ['Tu Hành',[['tuhanh','Sang app Tu Hành','tutam','Tu Hành']]],
  ['Luận giải, phong thủy',[['tv','Tử vi','tv'],['hd','Cung hoàng đạo','hd'],['hop','Hợp nhau','hop'],['nam','Vận năm','nam'],['bai','Lá bài hôm nay','bai'],['luanque','Luận quẻ','luanque'],['ban','Hướng nhà cửa','nha'],['mo','Hướng mộ','mo'],['laban','La bàn','laban']]],
- ['Của tôi',[['ho','Hồ sơ','ho'],['caidat','Cài đặt','caidat']]]];
+ ['Cúng lễ & Làm hộ',[['khan','Hướng dẫn cúng lễ','khan','Cúng lễ'],['cungho','Cúng hộ','cungho'],['lechua','Đi lễ chùa, xin quẻ hộ','chua','Đi lễ chùa hộ'],['phongsinh','Phóng sinh hộ','phongsinh'],['thaden','Thả đèn hộ','thaden'],['gomo','Gõ mõ, tụng kinh hộ','gomo','Gõ mõ hộ'],['thienho','Ngồi thiền hộ','thienho'],['samhoi','Sám hối hộ','samhoi','Sám hối hộ'],['cay','Cây phúc','cay']]],
+ ['Của tôi',[['ho','Hồ sơ','ho'],['tuhanh','Tu Hành','tutam'],['caidat','Cài đặt','caidat']]]];
 const MUCM=Object.fromEntries(MENU.flatMap(x=>x[1]).map(x=>[x[0],x]));
 /* xin quẻ nằm trong mục Đi lễ chùa hộ nên không có ô riêng */
 MUCM.xinque=['xinque','Xin quẻ hộ','xinque'];
