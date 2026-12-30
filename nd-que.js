@@ -68,16 +68,4 @@ Cáo Qua Sông|2||Cáo con gần tới bờ sông|Đuôi còn chớm ướt, v�
 const BACQUE=['','Thượng thượng','Thượng','Trung thượng','Trung'];
 /* câu thầy đọc khi quẻ rơi */
 const docQue=q=>`Quẻ ${q.ten}. ${q.tho[0]}, ${q.tho[1].charAt(0).toLowerCase()+q.tho[1].slice(1)}.`;
-/* luận sẵn theo điều hỏi, dùng khi không có mạng */
-const LUANQ={
- an:['Quẻ này cười hiền: năm nay bình an gõ cửa, nhớ ra mở kẻo nó sang nhà hàng xóm.','ăn ngủ đúng giờ, cười nhiều hơn hôm qua một cái','ôm việc thiên hạ về lo hộ rồi mất ngủ thay họ'],
- viec:['Quẻ nói đường công danh đang bật đèn xanh, chỉ chờ bạn thôi ngủ gật ở vạch dừng.','chọn một việc quan trọng nhất, làm xong rồi hãy khoe','nhận mười việc một lúc rồi xin lỗi cả mười người'],
- tien:['Quẻ thấy tiền đang trên đường tới, hơi kẹt xe một chút nhưng có tới.','ghi lại tiền vào tiền ra, để biết ví thủng ở chỗ nào','chốt đơn lúc nửa đêm và tin lời hứa lãi cao'],
- tinh:['Quẻ báo duyên đang lấp ló ngoài cửa, tóc tai gọn gàng vào là vừa.','chủ động nhắn trước một câu tử tế, kèm một cái hẹn cụ thể','đoán ý nhau cả tuần rồi giận vì đoán sai'],
- nha:['Quẻ thấy bếp nhà bạn sắp thơm, tiếng cười sắp to hơn tiếng tivi.','rủ cả nhà ăn một bữa không điện thoại','thắng một cuộc cãi nhau mà thua cả bữa cơm'],
- khoe:['Quẻ khen bạn còn khỏe lắm, chỉ có cái ghế với cái điện thoại là đang giữ chân bạn.','đi bộ mỗi ngày, ngủ sớm, thấy khác thường thì đi khám ngay','tự làm bác sĩ bằng ba bài trên mạng'],
- thi:['Quẻ thấy bút của bạn đang có lửa, giám thị nhớ mang quạt.','ôn kỹ phần chắc điểm trước, ngủ đủ trước ngày thi','học tủ một chương rồi thắp hương cho chín chương còn lại'],
- xa:['Quẻ nói đường xa rộng mở, vali thì nên hẹp lại.','chốt lịch sớm, giấy tờ để một túi, báo người nhà','tới sân bay mới nhớ ra hộ chiếu ở nhà'],
- dat:['Quẻ thấy mảnh đất cũng đang ngóng chủ, nhưng nó ưa người đọc kỹ giấy tờ.','xem tận nơi hai lần, một lần nắng, một lần mưa','đặt cọc vì người bán nói còn đúng một căn'],
- khac:['Điều bạn hỏi quẻ nghe rồi, quẻ gật đầu và còn nháy mắt.','bước một bước nhỏ ngay hôm nay, bước sau tự hiện ra','hỏi thêm mười người cho tới khi có người nói đúng ý mình']};
 if(typeof module!=='undefined')module.exports={QUE64,cau:()=>QUE64.map(docQue)};

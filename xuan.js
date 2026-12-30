@@ -3,7 +3,6 @@
    Bước 1 chọn, bước 2 lời rồi tên rồi giọng, bước 3 diễn. Lời ở ND_VUI, cảnh và kịch bản ở đây */
 const laXuan=k=>XUAN.includes(k);
 /* kiểu trong app → phong thái gửi cho máy viết */
-const KIEUAI={trang:'trang',que:'that',vui:'hai',hai:'hai',tho:'tho',that:'that',nhac:'trang',bung:'hai',lang:'that',ngoan:'ngoan',trietly:'trietly',chanh:'chanh',nghiem:'trang',ngot:'ngot',meo:'chanh',goi:'hai',bat:'hai',het:'hai',nhe:'ngot',vua:'hai',sau:'chanh',diu:'ngot',thang:'that',nho:'that',to:'hai',nin:'that'};
 const cauV=t=>String(t||'').split(/\n+/).flatMap(p=>tachCau(p)).filter(x=>/[\p{L}\d]/u.test(x)).map(t=>({t,r:1}));
 
 /* ==== Bước lời dùng chung cho mục đầu xuân và mục vui ==== */
@@ -15,10 +14,8 @@ const KYV={xinque:1};
 const loiNghe=(k,h)=>loiVui(k,h).filter(z=>!z.an&&!z.g&&!z.dem).map(z=>({t:z.t,r:z.r}));
 function buocLoiV(){const h=H(),k=lamV,N=ND_VUI[k],x=laXuan(k),bai=tao('div',{class:'bai'+(D.chuto?' to_':'')}),veB=()=>bai.replaceChildren(...loiNghe(k,h).map(z=>tao('p',{},z.t))),doi=()=>{veB();NGHE.doi()},kt=N.kieu&&(N.kieu.find(z=>z[0]===h.kieu)||N.kieu[0]);veB();
  const o=tao('div',{class:'khoi'},tao('h2',{},TIEULOI[k]||'Lời sẽ nói'),tao('div',{class:'tabs',style:'background:var(--diu);margin:0 0 12px'},[[false,'Lời mẫu'],[true,'Tự viết']].map(([v,t])=>tao('button',{'aria-pressed':String(v===!!h.tu),onclick:()=>{h.tu=v;veG()}},t))));
- if(h.tu){const e=tao('textarea',{class:'vietkhan',rows:6,maxlength:900,'aria-label':'Lời của bạn',placeholder:GOIY[k]||'Viết lời của bạn ở đây.'});e.value=h.loi;e.oninput=()=>{h.loi=e.value;NGHE.doi()};o.append(e);
-  if(N.kieu&&k!=='xinchu'&&k!=='khaibut')o.append(tao('p',{style:'margin:12px 0 8px;font-weight:600'},'Kiểu viết lại'),oChon(N.kieu,h.kieu,v=>h.kieu=v,'Kiểu viết lại'));
-  o.append(nutAi(h,{muc:k==='tientao'?'Báo cáo gửi ông Táo chầu trời':N.ten.replace(/ hộ$/,''),kieu:KIEUAI[h.kieu]||'that',nut:kt?`Viết lại theo kiểu ${kt[1].toLowerCase()}`:'Viết lại cho hay'}),tao('p',{class:'nhat',style:'margin:10px 0 0'},'Không bấm viết lại thì app đọc đúng lời bạn viết.'))}
- else o.append(bai,tao('div',{class:'hang',style:'margin-top:12px'},soBan(k,h)>1?tao('button',{class:'nut phu',onclick:()=>{h.lan++;veG()}},'Lời khác'):null,tao('button',{class:'nut phu',onclick:()=>{h.loi=loiNghe(k,h).map(z=>z.t).join('\n');h.tu=true;h.gocV='';veG()}},'Sửa lời này')));
+ if(h.tu){const e=tao('textarea',{class:'vietkhan',rows:6,maxlength:900,'aria-label':'Lời của bạn',placeholder:GOIY[k]||'Viết lời của bạn ở đây.'});e.value=h.loi;e.oninput=()=>{h.loi=e.value;NGHE.doi()};o.append(e);}
+ else o.append(bai,tao('div',{class:'hang',style:'margin-top:12px'},soBan(k,h)>1?tao('button',{class:'nut phu',onclick:()=>{h.lan++;veG()}},'Lời khác'):null,tao('button',{class:'nut phu',onclick:()=>{h.loi=loiNghe(k,h).map(z=>z.t).join('\n');h.tu=true;veG()}},'Sửa lời này')));
  const r=[o],T=TENV[k];if(T||KYV[k]){const c=[];if(T){const z=oTen(T[0]+', bỏ trống cũng được',h.nguoi,T[1],v=>{h.nguoi=v;doi()});c.push(z)}if(KYV[k]){const m=oMinh(),i=m.querySelector('input'),f=i.oninput;m.querySelector('span').textContent='Tên của bạn, bỏ trống cũng được';i.oninput=()=>{f();doi()};c.push(m)}r.push(khoiL('Tên',...c))}
  r.push(NGHE.khung(()=>loiNghe(k,h),h.tu?null:bai,x?{}:{ds:GIONGV,giong:h.giong,dat:g=>h.giong=g}),tiepL(NUTV[k],()=>{if(h.dangV)return bao('Chờ viết lại xong đã nhé.');if(h.tu){if(!/\p{L}/u.test(h.loi))return bao('Viết lời của bạn trước đã, hoặc chọn Lời mẫu.');if(lo(h.loi))return}toiLam(2)}));return r}
 /* số bản lời mẫu để đổi */
