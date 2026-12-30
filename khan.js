@@ -28,7 +28,7 @@ function baiKhan(d,ai,a,q={},sao=''){
  const C=ND_CUNG.CAU,rieng=d.ai==='rieng',o=[{t:C.nammo},{t:C.lay}],ten=gonChu(q.ten),ho=gonChu(q.ho),cho=gonChu(q.cho);
  if(sao)o.push({t:cauSao(sao)});if(rieng)d.kinh.forEach(t=>o.push({t}));else{if(d.kinh2&&ai==='than')o.push({t:d.kinh2});o.push({t:ai==='to'?C.to:C.than})}
  const khach=(d.them||[]).filter(([k])=>k==='mat');for(const [k,,,c] of khach)if(gonChu(q[k]))o.push({t:c.replace(`{${k}}`,gonChu(q[k])),r:1});
- if(ten)o.push({t:`Tín chủ con là ${ten}${ho?`, thuộc dòng họ ${ho}`:''}${cho?`, ngụ tại ${cho}`:''}.`,r:1},{t:C.cung});else o.push({t:C.chu});
+ if(ten)/* tách riêng từng ý để tên và dòng họ luôn đọc bằng giọng đã chọn */o.push({t:`Tín chủ con là ${ten}.`,r:1},...(ho?[{t:`Con thuộc dòng họ ${/^họ\s/i.test(ho)?ho.slice(3).trim():ho}.`,r:1}]:[]),...(cho?[{t:`Ngụ tại ${cho}.`,r:1}]:[]),{t:C.cung});else o.push({t:C.chu});
  if(a){const g=cauNgay(a);o.push({t:g.join(' '),g})}o.push({t:cauDip(d)});
  for(const [k,,,c] of d.them||[])if(k!=='mat'&&gonChu(q[k]))o.push({t:c.replace(`{${k}}`,gonChu(q[k])),r:1});
  o.push({t:rieng?C.moi:ai==='to'?C.moito:C.moithan});d.xin.forEach(t=>o.push({t}));o.push({t:C.cuoi},{t:C.nammo});return o}
