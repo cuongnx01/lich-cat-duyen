@@ -6,7 +6,7 @@ function veBcn(){const b=$('#bcn');b.hidden=!(CN.moi&&!CN.an&&CN.tt!=='tai');if(
 function khoiCn(){return tao('div',{class:'khoi',id:'hocn'},tao('div',{class:'dau2',style:'margin:0'},tao('span',{},'Phiên bản '+BAN.ten),
   CN.moi?tao('button',{class:'x',onclick:moCn},CN.tt==='tai'?'Đang tải':'Có bản '+CN.moi.ten):tao('button',{class:'x',disabled:CN.tt==='kiem',onclick:()=>{CN.tt='kiem';veBcn();MAY.kiemTra(true)}},CN.tt==='kiem'?'Đang kiểm tra':'Kiểm tra cập nhật')))}
 /* Android gọi về */
-function coBan(r){CN.moi=r.moi||null;CN.tt=r.moi?'co':r.loi?'loi':'het';if(r.tay){if(r.moi)moCn();else bao(r.loi||'Đang dùng bản mới nhất.')}veBcn()}
+function coBan(r){if(r.moi&&(!CN.moi||CN.moi.ten!==r.moi.ten))CN.an=false;if(r.moi||!r.loi||r.tay)CN.moi=r.moi||null;CN.tt=CN.moi?'co':r.loi?'loi':'het';if(r.tay){if(r.moi)moCn();else bao(r.loi||'Đang dùng bản mới nhất.')}veBcn()}
 function taiBan(p){CN.p=p;const e=$('#cntt');if(e){e.firstChild.style.width=p+'%';e.setAttribute('aria-valuenow',p);$('#cnchu').textContent=p<100?`Đang tải ${p}%`:'Đang kiểm tra và cài đặt'}}
 function hongBan(t){CN.tt='co';if($('#cnhop')&&$('#hop').open)moCn(t);else bao(t);veBcn()}
 function choCai(t){const e=$('#cnchu');if(e)e.textContent=t}
@@ -16,4 +16,6 @@ function moCn(loi){const m=CN.moi;if(!m)return;const dang=CN.tt==='tai';
   typeof loi==='string'?tao('p',{class:'loi',role:'alert'},loi):null,
   dang?tao('div',{},tao('div',{id:'cntt',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':CN.p,'aria-label':'Tiến độ tải'},tao('i',{style:`width:${CN.p}%`})),tao('p',{class:'nhat',id:'cnchu',role:'status',style:'margin:8px 0 14px'},CN.p?`Đang tải ${CN.p}%`:'Đang bắt đầu tải')):tao('button',{class:'nut',onclick:()=>{CN.tt='tai';CN.p=0;veBcn();moCn();MAY.capNhat()}},typeof loi==='string'?'Thử lại':'Cập nhật'),
   tao('button',{class:'nut phu',onclick:()=>{CN.an=true;dong();veBcn()}},dang?'Ẩn đi, vẫn tải tiếp':'Để sau')))}
-function batCn(){if(window.LOIBAN)return;MAY.song();const v=MAY.vua();if(v)setTimeout(()=>bao(v==='moi'?'Đã cập nhật lên bản '+BAN.ten+'.':v),400);MAY.kiemTra(false)}
+function batCn(){if(window.LOIBAN)return;MAY.song();const v=MAY.vua();if(v)setTimeout(()=>bao(v==='moi'?'Đã cập nhật lên bản '+BAN.ten+'.':v),400);MAY.kiemTra(false);
+ /* app để ngầm rồi mở lại, hoặc mở lâu, thì vẫn hỏi bản mới; không cần tắt hẳn app */
+ const hoi=()=>{if(!document.hidden&&CN.tt!=='tai'&&CN.tt!=='kiem')MAY.kiemTra(false)};document.addEventListener('visibilitychange',hoi);window.addEventListener('focus',hoi);setInterval(hoi,3e5)}
