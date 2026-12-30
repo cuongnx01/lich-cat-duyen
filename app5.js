@@ -84,7 +84,7 @@ function trangNam(p,y,trongLaSo){
   r.s?theTu(luanChang(r.s,r.th,r.tuoi,r.tuoi,y===L.am(j0).y?'nay':true,coDoiCua(p)).g,loi,nho):[...ds.map(k=>muc_(ND_MOI.mat[k][0],loi[k])),ghiChu('Có giờ sinh thì đọc được theo lá số tử vi, kỹ hơn nhiều. Thêm giờ sinh trong Hồ sơ.')],
   trongLaSo?null:tao('div',{class:'khoi cacthang'},tao('h2',{},'Từng tháng'),r.thang.map(t=>{const u=L.duong(t.j),v=L.duong(t.j+t.du-1);return tao('details',{},tao('summary',{},tao('b',{},tenT(t),tao('span',{class:'nhat duoi'},`${u.d}/${u.m} đến ${v.d}/${v.m}/${v.y}`)),theDiem(t.diem)),tao('div',{class:'noi'},loiThang(r,t)))})),
   ghiChu('Để tham khảo và giải trí. Việc lớn hãy dựa vào hoàn cảnh thật và người có chuyên môn.')].flat()}
-const veNam=p=>{const y=namVan(),chon=chonCach(namCach,k=>{namCach=k;giuCuon(veLuan)});return [chon,...(y<namAm(p)?[tao('div',{class:'khoi'},'Chưa xem được cho người này.')]:namCach==='hd'?namTheoCung(p,HOANGDAO.cua(p).c,y):trangNam(p,y,false))]};
+const veNam=p=>{const y=namVan();return y<namAm(p)?[tao('div',{class:'khoi'},'Chưa xem được cho người này.')]:trangNam(p,y,false)};
 
 /* Cung hoàng đạo: tháng dương. Điểm theo nhà mà Mộc tinh, Thổ tinh, Mặt Trời đi qua */
 const DIEMSAO={moc:{tc:[3,1,2,2,6,0,7,3,3,0,4,1],gd:[2,0,3,7,3,1,3,1,1,0,4,3],cv:[4,3,3,0,2,6,3,1,3,8,4,0],hoc:[4,1,6,1,3,4,2,1,8,4,3,0],tt:[3,8,1,3,0,3,1,5,1,5,4,-1],sk:[4,1,1,2,4,5,1,0,3,1,2,1]},tho:{tc:[-3,-1,0,-2,-5,0,-5,-3,0,0,-1,-2],gd:[-1,0,-1,-6,-2,-1,-1,-2,0,-1,-1,-2],cv:[-3,-1,0,-2,-1,-4,-1,-1,0,3,1,-4],hoc:[-2,0,-3,-1,-2,-1,0,-1,-2,1,0,-2],tt:[-2,-6,0,-2,-3,-1,-1,-6,0,1,-1,-3],sk:[-5,0,-1,-1,-1,-6,-1,-3,0,-2,0,-4]}};

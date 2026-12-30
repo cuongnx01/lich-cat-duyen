@@ -7,8 +7,6 @@ const ghiChu=t=>tao('p',{class:'nhat',style:'margin:14px 4px 0'},t);
 const namAm=h=>L.am(L.jd(h.d,h.m,h.y)).y,tuoiCua=p=>tuoiThat(L.jd(p.d,p.m,p.y)),conNho=p=>tuoiCua(p)<18;
 const nguoi=()=>{const p=hs();return p?{ten:p.goi,nam:namAm(p),h:p}:null};
 const MUCLUAN=[['tv','Lá số tử vi','Ngày, tháng, năm và 12 cung','M4 4h16v16H4zM4 9h16M4 15h16M9 4v16M15 4v16'],
- ['hd','Cung hoàng đạo','Ngày, tháng, năm và tính cách','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600 5.600 18.400'],
- ['bai','Lá bài hôm nay','Mỗi ngày một lá','M7 4h10v16H7zM12 9l2 3-2 3-2-3z'],
  ['hop','Hợp nhau','Tình yêu, bạn bè, làm ăn','M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z'],
  ['nam','Vận năm','Đủ 12 tháng, có ngày đẹp','M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.400 6.700 19.400l1.200-6L3.400 9.300l6-.7z']];
 const dauTrang=()=>{$('main').scrollTop=0},veMuc=()=>({luan:veLuan,ngay:veNgay,ban:vePt})[muc]();
