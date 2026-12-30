@@ -47,7 +47,7 @@ dem:{ten:'Đếm hơi thở',loi:'Người mới tập, hay nghĩ lan man',nhom:
   mo:['Bài này hơi kỳ, nên nếu đang ở chỗ đông người thì cười nhỏ thôi.','Cứ giả vờ cười trước. Lát nữa thành cười thật đấy.'],
   giua:['Nhếch mép phải lên một chút. Rồi nhếch nốt mép trái.','Hít vào, rồi thở ra bằng tiếng ha ha ha.','Tưởng tượng một con dê mặc com lê đi phỏng vấn, và nó đậu.','Giờ thở ra bằng tiếng hi hi hi. Nghe như đang giấu chuyện gì.','Nhớ lại lần gần nhất bạn cười chảy nước mắt.','Cười với chính mình một cái. Người này chịu đựng bạn lâu nhất đấy.','Thở ra bằng tiếng be be be. Dê bên cạnh sẽ hiểu.','Nếu thấy mình đang làm trò ngớ ngẩn thì đúng bài rồi.'],
   ket:['Giữ lại một nụ cười nhỏ, mang theo tới tối.','Xong rồi. Gặp ai đầu tiên thì cười với người đó nhé.']}};
- const CANH={chuasan:'Sân chùa',dongco:'Đồng cỏ',nui:'Đỉnh núi',ruong:'Đồng lúa',vuon:'Vườn cây',phong:'Trong nhà',dem:'Hồ đêm'},GIONG=[['Thiền Tâm Đức','Giọng nam miền Bắc'],['Quang Sơn','Giọng nam miền Trung'],['Đức Trí','Giọng nam miền Nam'],['Mai Anh','Giọng nữ miền Bắc'],['Mỹ Duyên','Giọng nữ miền Nam']];
+ const CANH={chuasan:'Sân chùa',dongco:'Đồng cỏ',nui:'Đỉnh núi',ruong:'Đồng lúa',vuon:'Vườn cây',phong:'Trong nhà',dem:'Hồ đêm'},GIONG=[['Thiền Tâm Đức','Giọng nam miền Bắc'],['Quang Sơn','Giọng nam miền Trung'],['Đức Trí','Giọng nam miền Nam'],['Mai Anh','Giọng nữ miền Bắc'],['Ngọc Trân','Giọng nữ miền Trung'],['Mỹ Duyên','Giọng nữ miền Nam']];
  const LUU='Chỉ để thư giãn. Thấy chóng mặt thì dừng, thở như bình thường. Đừng làm khi đang lái xe. Đang chữa bệnh thì vẫn theo lời bác sĩ.';
  const cau=()=>[...new Set([...Object.values(TAP),...NGOI,...Object.values(BAI).flatMap(b=>[...b.mo,...b.giua,...b.ket])])];
  return {TAP,BAI,CANH,GIONG,LUU,NGOI,cau}})();
