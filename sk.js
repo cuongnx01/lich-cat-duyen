@@ -8,12 +8,17 @@ const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?'
  const anh=u=>{let k=kho.get(u);if(k)return k;k={a:null,xong:false,p:null};k.p=new Promise(ok=>{let lan=0;const lay=()=>{const i=new Image();if(/^https/.test(u))i.crossOrigin='anonymous';i.onload=()=>{const x=()=>{k.a=i;k.xong=true;ok(i)};i.decode?i.decode().then(x,x):x()};i.onerror=()=>{if(++lan<5)setTimeout(lay,lan*900);else{kho.delete(u);ok(null)}};i.src=u+(lan?(/\?/.test(u)?'&':'?')+'l='+lan:'')};lay()});kho.set(u,k);return k};
  /* tấm hình nhân vật lớn nên cất riêng trong máy, đổi bản app không phải tải lại; chỉ tấm nào vẽ lại mới tải */
  const KHOH='lcd-nv',duongT=t=>`${GOC}nv4/${t}.webp?v=${NV4[t].b||(typeof BAN==='object'?BAN.so:0)}`,dangL=new Map();
- const layT=t=>{let p=dangL.get(t);if(p)return p;p=(async()=>{const u=duongT(t);let c=null;try{c=await caches.open(KHOH);const r=await c.match(u);if(r)return await r.blob()}catch(e){/* máy không cho cất */}for(let i=0;;i++){try{const r=await fetch(u);if(!r.ok)throw 0;if(c)c.put(u,r.clone()).catch(()=>{});return await r.blob()}catch(e){if(i>3)throw e;await new Promise(z=>setTimeout(z,600*(i+1)))}}})();dangL.set(t,p);p.then(()=>dangL.delete(t),()=>dangL.delete(t));return p};
+ /* Trong app Android, trang bị chặn mạng: tấm hình đi theo đường tải giọng đọc của vỏ app (giong/hinh/), tải một lần rồi nằm hẳn trong máy */
+ const APP=window.May&&window.May.layGiong&&location.protocol!=='file:'?window.May:null,choH=new Map(),khoaH=t=>(t+(NV4[t].b||'')).toLowerCase().replace(/[^a-z0-9]/g,''),
+  veHinh=(k,ok)=>{const c=choH.get(k);if(c){choH.delete(k);clearTimeout(c.h);c.ok(ok)}},
+  xinHinh=k=>new Promise(ok=>{const c=choH.get(k);if(c){const f=c.ok;c.ok=x=>{f(x);ok(x)};return}choH.set(k,{ok,h:setTimeout(()=>veHinh(k,false),6e4)});APP.layGiong('hinh',k)}),
+  layApp=async t=>{const k=khoaH(t);for(let i=0;;i++){if(await xinHinh(k)){const r=await fetch(`giong/hinh/${k}.mp3`);if(r.ok)return new Blob([await r.arrayBuffer()],{type:'image/webp'})}if(i>1)throw new Error('hinh '+t);await new Promise(z=>setTimeout(z,900*(i+1)))}};
+ const layT=t=>{let p=dangL.get(t);if(p)return p;p=APP?layApp(t):(async()=>{const u=duongT(t);let c=null;try{c=await caches.open(KHOH);const r=await c.match(u);if(r)return await r.blob()}catch(e){/* máy không cho cất */}for(let i=0;;i++){try{const r=await fetch(u);if(!r.ok)throw 0;if(c)c.put(u,r.clone()).catch(()=>{});return await r.blob()}catch(e){if(i>3)throw e;await new Promise(z=>setTimeout(z,600*(i+1)))}}})();dangL.set(t,p);p.then(()=>dangL.delete(t),()=>dangL.delete(t));return p};
  const tamA=t=>{const k0='T/'+t;let k=kho.get(k0);if(k)return k;k={a:null,xong:false,p:null};k.p=layT(t).then(b=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{const x=()=>{k.a=i;k.xong=true;URL.revokeObjectURL(u);ok(i)};i.decode?i.decode().then(x,x):x()};i.onerror=no;i.src=u})).catch(()=>{kho.delete(k0);k.xong=true;return null});kho.set(k0,k);return k};
  /* nạp trước vào máy, từng ít một, không giành mạng với việc đang làm */
  const choN=[],daN=new Set();let chayN=0;const nap=ds=>{for(const t of ds)if(coTam(t)&&!daN.has(t)&&!kho.has('T/'+t)){daN.add(t);choN.push(t)}const mot=async()=>{chayN++;while(choN.length){try{await layT(choN.shift())}catch(e){/* lần sau */}}chayN--};while(chayN<3&&choN.length>chayN)mot()};
  /* bỏ tấm cũ không còn dùng */
- const donT=async()=>{try{const c=await caches.open(KHOH),giu=new Set(Object.keys(NV4).map(t=>new URL(duongT(t),location.href).href));for(const r of await c.keys())if(!giu.has(r.url))c.delete(r)}catch(e){/* bỏ qua */}};
+ const donT=async()=>{if(APP)return;try{const c=await caches.open(KHOH),giu=new Set(Object.keys(NV4).map(t=>new URL(duongT(t),location.href).href));for(const r of await c.keys())if(!giu.has(r.url))c.delete(r)}catch(e){/* bỏ qua */}};
  const A=k=>anh(A3.u(k)),KO={a:null,xong:true,p:Promise.resolve(null)},TAM=t=>!coTam(t)?KO:tamA(t);
  const coTam=t=>typeof NV4==='object'&&!!NV4[t];
  /* ---- độ to của giọng theo thời gian, để miệng mấp máy ---- */
@@ -139,4 +144,4 @@ const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?'
   return s}
  /* cho nhân vật ai mấp máy miệng theo tệp giọng u đang phát ở thẻ âm thanh am */
  const mieng=(s,ai,u,am,dai)=>{s.noiAi=ai;s.amB=null;s.amA=null;if(!ai)return;ai.dangNoi=1;s.amT=performance.now()+(dai||3000);if(u&&!/^may:/.test(u))doTo(u).then(b=>{if(b&&s.noiAi===ai){s.amB=b;s.amA=am}})},imMieng=s=>{if(s.noiAi){s.noiAi.dangNoi=0;s.noiAi.mieng=0}s.noiAi=null;s.amB=null};
- return {nap,donT,mieng,imMieng,mo,anh,A,TAM,coTam,doTo,em,ra:ra_,nay,rd,De,Nguoi,Hinh,Con,Den,song}})();
+ return {veHinh,khoaH,nap,donT,mieng,imMieng,mo,anh,A,TAM,coTam,doTo,em,ra:ra_,nay,rd,De,Nguoi,Hinh,Con,Den,song}})();

@@ -29,7 +29,7 @@ const NGHE=(()=>{
   const moi=[];ks.forEach(k=>{const K=v[3]+'/'+k;if(nho.has(K))return;const [,m]=doi(K);if(m)moi.push(k)});if(!moi.length)return;
   if(MAY){MAY.layGiong(v[3],moi.join(' '));return}
   let n=0;const chay=async()=>{while(n<moi.length){const k=moi[n++],K=v[3]+'/'+k;try{nhan(K,URL.createObjectURL(await tepWeb(`${GOCG}giong/${v[3]}/${k}.mp3`)))}catch(e){nhan(K,'')}}};for(let q=0;q<5;q++)chay()}
- function veTep(thu,k,ok){const K=thu+'/'+k;if(tron&&thu===tron.v[3]){demTron(k,ok);if(!cho.has(K))return}if(!ok)return nhan(K,'');blobU(`giong/${thu}/${k}.${thu==='tao'?'wav':'mp3'}`).then(u=>nhan(K,u),()=>nhan(K,''))}
+ function veTep(thu,k,ok){if(thu==='hinh')return SK.veHinh(k,ok);const K=thu+'/'+k;if(tron&&thu===tron.v[3]){demTron(k,ok);if(!cho.has(K))return}if(!ok)return nhan(K,'');blobU(`giong/${thu}/${k}.${thu==='tao'?'wav':'mp3'}`).then(u=>nhan(K,u),()=>nhan(K,''))}
  /* tạo câu riêng */
  const khoaTao=(v,t)=>khoaCau(v[0]+'|'+t);
  function tho(){if(w)return w;w=new Worker(location.pathname.startsWith('/lich-cat-duyen/')?'/kho-bau/tts/v3worker.js':'../tts/v3worker.js');w.onmessage=e=>{const d=e.data;if(d.loading!=null){tienBo=d.loading;if(bo!=='co')veUi()}else if(d.loaded){bo='co';tienBo=-1;veUi()}else if(d.blob&&viecW){const x=viecW;viecW=null;caches.open(KHO).then(c=>c.put('https://khan.cache/'+x.k,new Response(d.blob))).catch(()=>{});nhan('tao/'+x.k,URL.createObjectURL(d.blob));tiepW()}else if(d.error){const x=viecW;viecW=null;w.terminate();w=null;if(tienBo>=0||bo!=='co'){tienBo=-1;loiBo_='Tải bộ đọc bị ngắt. Bấm tải lại, phần đã tải được giữ.';veUi()}if(x)nhan('tao/'+x.k,'');tiepW()}};w.onerror=()=>w&&w.onmessage({data:{error:'x'}});return w}
