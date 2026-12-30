@@ -5,7 +5,6 @@ const ND_MANH=(()=>{
  HOTEN='Nguyễn Trần Phạm Phan Võ Đặng Bùi Đỗ Hồ Ngô Lý Trịnh Trương Đinh Phùng Tô Tạ Thị Huỳnh Tăng La Lưu Quách Tống Mã Cao Đàm Thân Triệu Nghiêm Lã Viên Cù Tiêu Quan Hứa Khúc Đậu Chử Mạc Âu Dư Khổng Nông Bế Ma Lò Quàng Cầm Giàng Thào Vàng Sùng Hờ Lầu Cà Tòng Đèo Vừ Mùa Mộng Gia Thục Khắc Bá Viết Ý Đắc Nhã Cát Kế Sĩ Sỹ Trạch Đoan Bội Thụy Tịnh Tiểu Mậu Nhuận Phi Phụng Phụ Quyến Quỹ Tráng Triển Trực Tuân Tuất Vọng Xoan Xoài Khương Khuất Lều Mẫn Ngụy Phó Từ Uông Ưng Vệ Bạch Biện Doãn Đường Hàn Hàng Kha Kiểu Lại Lục Mẫu Nhữ Ông Thẩm Tín Trưng Tuyển Uyển Khả Nhất Nhị Hiệu Huấn Khiêm Khởi Kính Lãm Lễ Lịch Mẹo Mười Năm Bảy Tám Chín Hai Ba Bốn Sáu Út Cả Thủ Luyến Lành Hiện Nở Nụ Bưởi Lựu Đẹp Xinh Tốt Khá Giàu'.split(' '),
  HO=['Bố','Mẹ','Bố mẹ','Vợ','Chồng','Anh','Chị','Em','Bà','Ông','Ông bà','Sếp','Bạn','Bạn thân','Người yêu','Con','Cả nhà','Em yêu','Anh yêu','Vợ yêu','Chồng yêu'],
  DAU=['Con tên là','Người nhờ:','Người cầu hộ:','Người viết đơn:','Người gửi báo cáo:','Người viết:','Gửi','Đây là nhà','Xin xông nhà cho gia đình','Chữ này tặng','Tín chủ con là','Con thuộc dòng họ','Hôm nay thả','và'];
- const LYDO=(typeof ND_VUI!=='undefined'?ND_VUI:typeof require!=='undefined'?require('./nd-vui.js').ND_VUI:{xinnghi:{ly:[]}}).xinnghi.ly.map(z=>`Lý do: ${z[1].toLowerCase()}.`);
  const bo=t=>t.normalize('NFC').replace(/oà/g,'òa').replace(/uý/g,'úy').replace(/uỳ/g,'ùy').replace(/uỷ/g,'ủy').toLowerCase(),co=new Map([...TEN,...HOTEN,...HO].map(t=>[bo(t),t]));
  const chua=ds=>ds.map(c=>`Nơi con tới hôm nay là ${c.ten}, ${c.tinh.split(' (')[0]}.`),vat=N=>Object.values(N.CON).map(x=>x[0].toLowerCase()+','),noi=N=>Object.values(N.NOI).map(x=>`tại ${x[0].toLowerCase()}.`);
  /* tách một câu thành các mẩu; không tách được thì trả rỗng */
@@ -15,5 +14,5 @@ const ND_MANH=(()=>{
   for(const d of DAU)if(t.startsWith(d+' ')){const x=t.slice(d.length+1),k=ten(x.replace(/( ạ)?\.$/,''));return k&&/\.$/.test(x)?[d,...k]:null}
   if(m=/^(.+) mừng tuổi\.$/.exec(t)){const k=ten(m[1]);return k?[...k,'mừng tuổi.']:null}
   return null}
- return {tach,TEN,cau:(N,C)=>[...new Set([...DAU,'mừng tuổi.',...[...TEN,...HOTEN,...HO].map(t=>t+'.'),...LYDO,...chua(C),...vat(N),...noi(N),...Array.from({length:108},(_,i)=>String(i+1))])]}})();
+ return {tach,TEN,cau:(N,C)=>[...new Set([...DAU,'mừng tuổi.',...[...TEN,...HOTEN,...HO].map(t=>t+'.'),...chua(C),...vat(N),...noi(N),...Array.from({length:108},(_,i)=>String(i+1))])]}})();
 if(typeof module!=='undefined')module.exports=ND_MANH;
