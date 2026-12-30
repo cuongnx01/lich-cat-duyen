@@ -139,34 +139,15 @@ const SKL=(()=>{const rd=SK.rd,K=(...a)=>TDONG.keu(...a),im=A3.im;
    tho(v,giay,ten){tu=e();dich=v;ms=giay*1e3;t0=performance.now();chu=ten||'';so=ten?1:0;moc=giay},chu(t){chu=t;so=0},
    xong(){chu='';tu=e();dich=.4;ms=1500;t0=performance.now();S.sao(PX,PY-120,18,90);nhanLoc(S,p,[],null,{ngoi:1,co:44,cao:8}).catch(()=>{})}}}
 
- /* ==== Sám hối: người quỳ nhìn ra trước, Tòa Dê ngồi ghế, tay đặt trên bàn, nghe chăm chú rồi mới tuyên ==== */
- const NETCAU=t=>/[!]/.test(t)&&/(quỳ|phạt|tuyên|cấm|im|dám|tội)/i.test(t)?'gian':/(cười|vui|hài|kẹo|trà sữa)/i.test(t)?'cuoi':/(\?|thật không|lạ|ơ )/i.test(t)?'khinh':/(thương|yêu|ôm|tha)/i.test(t)?'yeu':/(buồn|khóc|xin lỗi|đau)/i.test(t)?'buon':/(sầu riêng|rửa bát|quét|hình phạt|một,|hai,|ba,|bốn,)/i.test(t)?'cau':'ngau';
- function samhoi(S,h){const hai=h.hg==='hai',m=NGUOIVE.toi(),R=kiem(S);let p,q,i_=0;S.nen(hai?'samhai_n':'samnghiem_d');const PX=hai?66:97,PY=hai?407:404,KN=hai?1.12:1.36;
-  /* mặt thẳng ra màn hình: nhan đứng nhận lỗi, quyt quỳ xuống, tat quỳ chắp tay, cuit cúi đầu */
-  const CU={nhan:'noi',quyt:'quy',tat:'ta',cuit:'cui'},T=d=>SK.coTam(m+'_'+d)?d:CU[d],/* chỉ dùng nửa sau của động tác, tà áo phủ kín, chạy tới lui cho êm */ta=(fps=4)=>p.choi(T('tat'),{tu:7,den:13,lap:true,qua:true,fps}),cui=o=>p.choi(T('cuit'),o);let quy=false;
-  const DT={noi:'ngoinoi',chi:'ngoichi',ngoi:'ngoi',ghi:'ngoighi'},dang=(d,net,fps)=>{if(!q)return;q.t0=performance.now();q.lam(d,net,fps)};
-  /* gõ búa: giơ lên rồi nện xuống đế, tiếng khớp lúc búa chạm */
-  const bua=async(lan=1,net)=>{if(!q)return;for(let i=0;i<lan;i++){dang('ngoibua',net||q.net,16);await S.cho(375);K('trong',{to:1});AMV('coc');S.rung=7;const [x,y]=q.diem(2);S.bui(x,y+4,4,.6);if(p&&quy&&i===0)cui({tu:0,den:5,fps:14}).catch(()=>{});await S.cho(210)}dang('ngoi',net||q.net);if(p&&quy)ta(5)};
-  const mocMoi=()=>{const [x,y]=p.dau();S.le(x+6*p.lat,y+4,2)};
-  return {tam:[...['nhan','quyt','tat','cuit'].map(d=>m+'_'+T(d)),m+'_di',...(hai?['deJ_dau','deJ_ngoi','deJ_ngoighi','deJ_ngoinoi','deJ_ngoichi','deJ_ngoibua']:[])],
-   san(){p=S.nguoi(m,hai?-44:PX,PY,KN,{dt:hai?'di':T('nhan')});p.dat(hai?'di':T('nhan'),0);if(hai){q=S.de('J',262,428,1.30,{lat:-1,dt:'ngoi',net:'ngau'});q.lau=1;S.them({x:0,y:0,k:1,q:0,mo:1,lat:1,Z:429,ve:g=>{g.save();g.translate(270,404);g.transform(1,.055,0,1,0,0);g.fillStyle='rgba(60,24,8,.72)';g.beginPath();g.roundRect(-39,-13,78,22,5);g.fill();g.strokeStyle='#e3b04a';g.lineWidth=1.6;g.stroke();g.fillStyle='#ffd878';g.font='800 14px BV,sans-serif';g.textAlign='center';g.fillText('TÒA DÊ',0,3.500);g.restore()}});/* vỏ sầu riêng ngay dưới đầu gối */S.hinh('vat/saurieng',PX,490,178,{z:PY-6})}},
-   bua,
-   /* một câu tuyên: nét mặt, cử chỉ theo câu; trả lời hứa xong phần gõ búa để giọng cất lên đúng lúc */
-   async noi(t,x){if(!q)return;const n=x&&x.n||NETCAU(t),d=x&&x.d||(n==='gian'||n==='cau'?'chi':'noi');q.net=n;i_++;S.may(...[[1.14,600,168,290],[1,600],[1.08,600,172,280]][i_%3]).catch(()=>{});if(d==='bua'){await bua(1,n);dang('ngoinoi',n)}else dang(DT[d]||'ngoinoi',n);q.dangNoi=1;if(p&&quy){if(n==='gian'||d==='chi'){mocMoi();cui({tu:0,den:5,fps:8}).then(()=>S.song()&&ta()).catch(()=>{})}else ta()}},
-   nghiCau(ghi){if(q){q.dangNoi=0;dang(ghi?'ngoighi':'ngoi',ghi?'cau':q.net)}},
-   async ngung(){if(!q){R.thoi();p.dat(T('tat'),10);nhanLoc(S,p,[],null,{ngoi:1,co:34,cao:-13}).catch(()=>{});return}q.dangNoi=0;q.mieng=0;S.may(1,500).catch(()=>{});await bua(3,'ngau');dang('ngoi','cuoi');await cui({fps:8});p.dat(T('tat'),10);S.ngam(async()=>{while(S.song()&&!S.nhanh){await S.cho(rd(2600,4600));dang(Math.random()<.5?'ngoi':'ngoighi',['cuoi','ngau','yeu'][Math.floor(rd(0,3))])}});nhanLoc(S,p,[],null,{ngoi:1,co:30,cao:-11}).catch(()=>{})},
-   async pha(ten,noi){
-    /* ra trước tòa, đứng quay mặt ra màn hình */
-    if(ten==='vao'){if(hai){S.ngam(async()=>{dang('ngoighi','khinh');await S.cho(1300);dang('ngoi','ngau')});await S.di(p,PX,PY,{nhanh:1.5});p.lat=1;p.dat(T('nhan'),0);await S.cho(350)}else await S.cho(600);return}
-    if(ten==='doc'){const con=R.moi();p.lat=1;p.choi(T('nhan'),{lap:true,fps:9});if(q)dang('ngoi','ngau');
-     S.ngam(async()=>{while(con()){await S.cho(rd(2600,4600));if(!con())return;if(Math.random()<.7)mocMoi()}});
-     /* Tòa lắng nghe: gật gù, ghi chép, nhướng mày, nghiêng người về phía bị cáo */
-     if(q)S.ngam(async()=>{const V=[['ngoi','ngau'],['ngoighi','ngau'],['ngoi','ngac'],['ngoi','khinh'],['ngoighi','cau'],['ngoi','buon'],['ngoinoi','ngac']];let c=-1;while(con()){let i;do i=Math.floor(rd(0,V.length));while(i===c);c=i;dang(V[i][0],V[i][1]);await S.cho(rd(2200,3800))}});return}
-    /* nghe xong, Tòa ra lệnh, lúc đó mới quỳ xuống đúng tấm vỏ sầu riêng */
-    if(ten==='quy'){R.thoi();p.dat(T('nhan'),0);if(hai){const z=S.lenhQuy||{n:'gian',d:'chi',t:'Quỳ lên vỏ sầu riêng rồi nghe tòa tuyên án!'};noi(z.t);const lay=NGHE.clip(z.t,0,'Adam bựa');q.net=z.n;S.may(1.12,600,170,290).catch(()=>{});if(z.d==='bua')await bua(1,z.n);dang(z.d==='chi'?'ngoichi':'ngoinoi',z.n);const u=await Promise.race([lay,new Promise(k=>setTimeout(()=>k(''),5000))]).catch(()=>'');let d=0;if(u&&!S.nhanh)try{d=await MO.phat(u)}catch(e){}SK.mieng(S,q,u,MO.am(),d?d*1e3:2600);await S.cho((d?d*1e3:2600)+80);SK.imMieng(S);dang('ngoi','ngau');S.may(1,600).catch(()=>{})}
-     await p.choi(T('quyt'),{tu:0,den:11,fps:13});quy=true;if(hai){noi('Quỳ lên vỏ sầu riêng… á á á!');K('trong',{to:.7});S.rung=4;for(let i=0;i<2;i++){mocMoi();await S.chay(150,t=>p.nhay=-Math.sin(t*3.14)*4)}p.nhay=0;dang('ngoi','cuoi')}ta(5);await S.cho(500);return}
-    if(ten==='cho'){R.thoi();if(hai){S.may(1.08,500,172,285);noi('Tòa nghị án…');await bua(3,'ngau');dang('ngoighi','ngau')}else{await cui({fps:7});p.dat(T('tat'),10);await S.cho(300)}return}
-    if(ten==='tuyen')return}}}
+ /* ==== Sám hối: một mình đứng nhìn thẳng ra màn hình, đọc xong là xong ==== */
+ function samhoi(S,h){const hai=h.hg==='hai',m=NGUOIVE.toi(),R=kiem(S);let p;S.nen(hai?'phong_n':'samnghiem_d');const PX=hai?176:97,PY=hai?424:404,KN=hai?1.40:1.36;
+  const CU={nhan:'noi',cuit:'cui'},T=d=>SK.coTam(m+'_'+d)?d:CU[d];
+  const le=()=>{const [x,y]=p.dau();S.le(x+6*p.lat,y+4,2)};
+  return {tam:[...['nhan','cuit'].map(d=>m+'_'+T(d)),m+'_dang'],
+   san(){p=S.nguoi(m,PX,PY,KN,{dt:T('nhan')});p.dat(T('nhan'),0)},
+   async pha(ten){if(ten==='vao'){await S.cho(500);return}
+    if(ten==='doc'){const con=R.moi();p.lat=1;p.choi(T('nhan'),{lap:true,fps:9});S.ngam(async()=>{while(con()){await S.cho(rd(3200,5600));if(!con())return;if(!hai&&Math.random()<.7)le()}})}},
+   xong(){R.thoi();p.dat(T('nhan'),0);nhanLoc(S,p,[],null,{co:40}).catch(()=>{})}}}
  /* những động tác hay dùng nhất của người đang chọn, tải sẵn từ lúc mở app */
  const canNap=()=>{const m=nguoi();return [...['bung','tha','dang','disau','lay','vai'].map(d=>m[0]+'_'+d),...m.slice(1,4).flatMap(k=>[k+'_di',k+'_noi'])]};
- return {coNg,canNap,NETCAU,muc:{phongsinh,thaden,lechua,cungho,gomo,samhoi,thienho}}})();
+ return {coNg,canNap,muc:{phongsinh,thaden,lechua,cungho,gomo,samhoi,thienho}}})();

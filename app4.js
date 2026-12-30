@@ -70,60 +70,70 @@ function sapToi(){
 
 /* ---- Hợp nhau ---- */
 const HANCU={Khảm:'Bắc',Cấn:'Đông Bắc',Chấn:'Đông',Tốn:'Đông Nam',Ly:'Nam',Khôn:'Tây Nam',Đoài:'Tây',Càn:'Tây Bắc'};
-const TRONG={tc:{menh:.2,can:.15,chi:.25,phi:.2,hd:.2},ban:{menh:.15,can:.15,chi:.3,phi:0,hd:.4},lam:{menh:.3,can:.2,chi:.3,phi:.1,hd:.1},gd:{menh:.25,can:.2,chi:.35,phi:0,hd:.2}};
-/* a, b: {nam (âm), gt, cung (hoàng đạo hoặc null)} */
-function tinhHop(a,b,loai){
- const N=ND_MOI,o=[],ha=L.napAm(a.nam).hanh,hb=L.napAm(b.nam).hanh,q=quanHanh(ha,hb),ca=L.canNam(a.nam),cb=L.canNam(b.nam),za=L.chiNam(a.nam),zb=L.chiNam(b.nam),dc=Math.abs(ca-cb),T=TRONG[loai];
+const TRONG={tv:{tc:{menh:.25,can:.2,chi:.3,phi:.25},ban:{menh:.25,can:.25,chi:.5,phi:0},lam:{menh:.35,can:.2,chi:.35,phi:.1},gd:{menh:.3,can:.25,chi:.45,phi:0}},hd:{tc:{hd:.4,nt:.22,nhip:.1,trang:.28},ban:{hd:.45,nt:.3,nhip:.1,trang:.15},lam:{hd:.4,nt:.2,nhip:.3,trang:.1},gd:{hd:.35,nt:.25,nhip:.1,trang:.3}}};
+/* Hai cách xem riêng, không trộn. tv: mệnh, can, con giáp, cung phi. hd: góc hai cung, nguyên tố, nhịp, Mặt Trăng.
+   a, b: {nam (âm), gt, cung (hoàng đạo hoặc null), tr (cung Mặt Trăng lúc sinh, null nếu ngày ấy Trăng đổi cung)} */
+function tinhHop(a,b,loai,cach='tv'){
+ const N=ND_MOI,T=TRONG[cach][loai],o=[],kq=()=>{const w=o.reduce((s,x)=>s+T[x[0]],0),tong=Math.round(o.reduce((s,x)=>s+x[1]*T[x[0]],0)/w),xep=[...o].sort((x,y)=>y[1]-x[1]);return {tong,muc:tong>=82?3:tong>=68?2:tong>=56?1:0,o,manh:xep[0],yeu:xep[xep.length-1],cach}};
+ if(cach==='hd'){const A=ND_HD.cung[a.cung],B=ND_HD.cung[b.cung],e=(d=>Math.min(d,12-d))(Math.abs(a.cung-b.cung)),[t,x]=ND_HD.cap[e];o.push(['hd',[80,70,87,50,96,56,79][e],t,`${A.ten} và ${B.ten}. ${x}`]);
+  const n=A.nt===B.nt?'cung':NHOMNT[A.nt]===B.nt?'ban':['LửaNước','NướcLửa','ĐấtKhí','KhíĐất'].includes(A.nt+B.nt)?'khac':'lech';o.push(['nt',{cung:90,ban:88,lech:60,khac:48}[n],N.nt[n][0],`${A.nt} và ${B.nt}. ${N.nt[n][1]}`]);
+  const h=A.nh===B.nh?A.nh:'khac';o.push(['nhip',{'mở đầu':60,'giữ vững':62,'linh hoạt':74,khac:80}[h],N.nhip[h][0],`${T1(A.nh)} và ${B.nh}. ${N.nhip[h][1]}`]);
+  if(Number.isInteger(a.tr)&&Number.isInteger(b.tr)){const g=(d=>Math.min(d,12-d))(Math.abs(a.tr-b.tr)),k=[0,2,4].includes(g)?'hop':[3,6].includes(g)?'cang':'thuong';o.push(['trang',[90,66,86,50,95,62,56][g],N.trang[k][0],`Trăng ở ${ND_HD.cung[a.tr].ten} và ${ND_HD.cung[b.tr].ten}. ${N.trang[k][1]}`])}
+  return kq()}
+ const ha=L.napAm(a.nam).hanh,hb=L.napAm(b.nam).hanh,q=quanHanh(ha,hb),ca=L.canNam(a.nam),cb=L.canNam(b.nam),za=L.chiNam(a.nam),zb=L.chiNam(b.nam),dc=Math.abs(ca-cb);
  const m=q==='cung'?'cung':q==='duoc'||q==='cho'?'sinh':'khac';o.push(['menh',{sinh:92,cung:76,khac:46}[m],N.menh[m][0],`${ha} và ${hb}: ${N.menh[m][1]}`]);
  const c=dc===5?'hop':dc===6&&Math.min(ca,cb)<4?'xung':'thuong';o.push(['can',{hop:94,thuong:68,xung:44}[c],N.can[c][0],`${L.CAN[ca]} và ${L.CAN[cb]}. ${N.can[c][1]}`]);
  const z=za===zb?'cung':NGAYTOT.xung(za,zb)?'xung':NGAYTOT.tamhop(za,zb)?'tam':NGAYTOT.luchop(za,zb)?'luc':(za+zb)%12===7?'hai':'thuong';o.push(['chi',{tam:96,luc:93,cung:75,thuong:66,hai:48,xung:38}[z],N.chi[z][0],`Tuổi ${L.CHI[za]} và tuổi ${L.CHI[zb]}. ${N.chi[z][1]}`]);
  if(T.phi){const pa=BATTRACH.cung(a.nam,a.gt),pb=BATTRACH.cung(b.nam,b.gt),k=BATTRACH.sao(pa,HANCU[pb]);o.push(['phi',{'Sinh khí':96,'Diên niên':94,'Thiên y':89,'Phục vị':78,'Họa hại':56,'Lục sát':49,'Ngũ quỷ':43,'Tuyệt mệnh':37}[k],k,`Cung ${pa} và cung ${pb}. ${N.phi[k]}`])}
- if(a.cung!==null&&b.cung!==null){const d=Math.abs(a.cung-b.cung),e=Math.min(d,12-d),[t,x]=ND_HD.cap[e];o.push(['hd',[80,70,87,50,96,56,79][e],t,`${ND_HD.cung[a.cung].ten} và ${ND_HD.cung[b.cung].ten}. ${x}`])}
- const w=o.reduce((s,x)=>s+T[x[0]],0),tong=Math.round(o.reduce((s,x)=>s+x[1]*T[x[0]],0)/w),xep=[...o].sort((x,y)=>y[1]-x[1]);
- return {tong,muc:tong>=82?3:tong>=68?2:tong>=56?1:0,o,manh:xep[0],yeu:xep[xep.length-1]}}
-let hopLoai='',hopB=null;
-const cungHD=p=>p.d?HOANGDAO.cua(p).c:null;
+ return kq()}
+let hopLoai='',hopB=null,hopCach='tv',namCach='tv';
+/* nút đổi cách xem: theo tử vi hay theo cung hoàng đạo */
+const chonCach=(k,f)=>tao('div',{class:'khoi',style:'margin-top:8px'},tao('h2',{},'Xem theo cách nào?'),chonMot(Object.entries(ND_MOI.cach).map(([v,t])=>[v,T1(t.replace('Theo ',''))]),k,f,'nhom'));
+const cungHD=p=>p.d?HOANGDAO.cua(p).c:null,trangHD=p=>{if(!p.d)return null;const j=L.jd(p.d,p.m,p.y),a=HOANGDAO.cung(HOANGDAO.trang(j,0)),b=HOANGDAO.cung(HOANGDAO.trang(j,24));return a===b?a:null};
 const tre18=x=>x.d?tuoiThat(L.jd(x.d,x.m,x.y))<18:L.duong(L.bayGio().j).y-x.nam<18;
 function veHop(p){
  const nho=conNho(p),ds=Object.keys(ND_MOI.loai).filter(k=>!nho||k==='ban'||k==='gd');if(!ds.includes(hopLoai))hopLoai=nho?'ban':({tre:'tc',trung:'tc',lon:'gd'})[nhomTuoi(p)];
- const chon=tao('div',{class:'khoi',style:'margin-top:8px'},tao('h2',{},'Hai người là gì của nhau?'),chonMot(ds.map(k=>[k,ND_MOI.loai[k][0]]),hopLoai,k=>{hopLoai=k;veLuan()}));
- if(!hopB)return [chon,...formB(p)];
- if(hopLoai==='tc'&&tre18(hopB))return [chon,tao('div',{class:'khoi'},tao('p',{style:'margin:0 0 12px'},`${hopB.goi} chưa đủ 18 tuổi nên không xem tình yêu, vợ chồng. Có thể xem bạn bè hoặc người trong nhà.`),tao('button',{class:'nut phu',onclick:()=>{hopB=null;veLuan();dauTrang()}},'Chọn người khác'))];
- const A={nam:namAm(p),gt:p.gt,cung:cungHD(p)},B={nam:hopB.nam,gt:hopB.gt,cung:cungHD(hopB)},r=tinhHop(A,B,hopLoai),N=ND_MOI,k=N.kqHop[r.muc],ta=p.goi==='Người này'?'Người thứ nhất':p.goi,tb=hopB.goi;
- return [chon,tao('div',{class:'khoi hopkq'},tao('div',{class:'hai2'},tao('div',{},tao('i',{class:'tron'},HV.dom(HV.giap(L.chiNam(A.nam),72))),tao('b',{},ta),tao('span',{class:'nhat'},L.CHI[L.chiNam(A.nam)]+(A.cung===null?'':', '+ND_HD.cung[A.cung].ten))),vong(r.tong,96),tao('div',{},tao('i',{class:'tron'},HV.dom(HV.giap(L.chiNam(B.nam),72))),tao('b',{},tb),tao('span',{class:'nhat'},L.CHI[L.chiNam(B.nam)]+(B.cung===null?'':', '+ND_HD.cung[B.cung].ten)))),tao('h2',{style:'text-align:center;font-size:22px;margin:8px 0 6px'},k[0]),tao('p',{style:'margin:0'},k[1]),
-   tao('div',{class:'hang',style:'margin-top:14px'},tao('button',{class:'nut',onclick:()=>anhHop(ta,tb,A,B,r)},'Chia sẻ ảnh'),tao('button',{class:'nut phu',onclick:()=>guiLink(()=>linkHop(p,A),`${ta} rủ bạn xem hai người hợp nhau bao nhiêu điểm.`)},'Gửi link rủ người khác')),tao('div',{class:'hang',style:'margin-top:9px'},tao('button',{class:'nut phu',onclick:()=>{hopB=null;veLuan();dauTrang()}},'Người khác'))),
-  tao('div',{class:'khoi noi hainut'},tao('div',{class:'lk'},tao('b',{},'Hợp nhất ở đâu'),tao('p',{},N.manh[hopLoai][r.manh[0]])),tao('div',{class:'lk'},tao('b',{class:'do'},'Dễ vướng ở đâu'),tao('p',{},N.yeu[hopLoai][r.yeu[0]]))),
+ const hd=hopCach==='hd',chon=[chonCach(hopCach,k=>{hopCach=k;giuCuon(veLuan)}),tao('div',{class:'khoi'},tao('h2',{},'Hai người là gì của nhau?'),chonMot(ds.map(k=>[k,ND_MOI.loai[k][0]]),hopLoai,k=>{hopLoai=k;giuCuon(veLuan)}))],lai=t=>tao('button',{class:'nut phu',onclick:()=>{hopB=null;veLuan();dauTrang()}},t);
+ if(!hopB)return [...chon,...formB(p)];
+ if(hopLoai==='tc'&&tre18(hopB))return [...chon,tao('div',{class:'khoi'},tao('p',{style:'margin:0 0 12px'},`${hopB.goi} chưa đủ 18 tuổi nên không xem tình yêu, vợ chồng. Có thể xem bạn bè hoặc người trong nhà.`),lai('Chọn người khác'))];
+ if(hd&&!hopB.d)return [...chon,tao('div',{class:'khoi'},tao('p',{style:'margin:0 0 12px'},`Xem theo cung hoàng đạo cần đủ ngày, tháng, năm sinh. ${hopB.goi} mới có năm sinh. Nhập thêm ngày, tháng, hoặc xem theo tử vi.`),lai('Nhập đủ ngày sinh'))];
+ const A={nam:namAm(p),gt:p.gt,cung:cungHD(p),tr:trangHD(p)},B={nam:hopB.nam,gt:hopB.gt,cung:cungHD(hopB),tr:trangHD(hopB)},r=tinhHop(A,B,hopLoai,hopCach),N=ND_MOI,k=N.kqHop[r.muc],ta=p.goi==='Người này'?'Người thứ nhất':p.goi,tb=hopB.goi,mat=(t,x)=>tao('div',{},tao('i',{class:'tron'},HV.dom(hd?HV.cung(x.cung,72):HV.giap(L.chiNam(x.nam),72))),tao('b',{},t),tao('span',{class:'nhat'},hd?ND_HD.cung[x.cung].ten:'Tuổi '+L.CHI[L.chiNam(x.nam)])),[M,Y]=hd?[N.manhhd,N.yeuhd]:[N.manh,N.yeu],lt=z=>nho?locTre(z):z;
+ return [...chon,tao('div',{class:'khoi hopkq'},tao('div',{class:'hai2'},mat(ta,A),vong(r.tong,96),mat(tb,B)),tao('h2',{style:'text-align:center;font-size:22px;margin:8px 0 6px'},k[0]),tao('p',{style:'margin:0'},k[1]),
+   tao('div',{class:'hang',style:'margin-top:14px'},tao('button',{class:'nut',onclick:()=>anhHop(ta,tb,A,B,r)},'Chia sẻ ảnh'),tao('button',{class:'nut phu',onclick:()=>guiLink(()=>linkHop(p,A),`${ta} rủ bạn xem hai người hợp nhau bao nhiêu điểm.`)},'Gửi link rủ người khác')),tao('div',{class:'hang',style:'margin-top:9px'},lai('Người khác'))),
+  tao('div',{class:'khoi noi hainut'},tao('div',{class:'lk'},tao('b',{},'Hợp nhất ở đâu'),tao('p',{},M[hopLoai][r.manh[0]])),tao('div',{class:'lk'},tao('b',{class:'do'},'Dễ vướng ở đâu'),tao('p',{},Y[hopLoai][r.yeu[0]]))),
   tao('div',{class:'khoi'},tao('h2',{},r.o.length+' lớp để nhìn'),r.o.map(([l,d,t,x])=>tao('details',{},tao('summary',{},tao('b',{},N.lop[l]),tao('span',{class:'the '+(d>=82?'tot':d>=66?'vua':d<50?'xau':'')},t)),tao('div',{class:'noi'},tao('p',{},x))))),
-  tao('div',{class:'khoi noi'},tao('h2',{},'Hiểu tính từng người'),[[ta,A],[tb,B]].map(([t,x])=>{const h=x.cung===null?null:ND_HD.cung[x.cung],lt=z=>nho?locTre(z):z,q=h&&lt(({tc:h.tc,lam:h.cv})[hopLoai]||ND_HD.them[x.cung][0]);return [tao('h3',{},t),tao('p',{},N.giap[L.chiNam(x.nam)]),h?tao('p',{},`${h.ten}. ${lt(h.manh)} ${lt(h.yeu)}`):null,q?tao('p',{},tao('b',{},({tc:'Khi yêu. ',lam:'Khi làm việc. '})[hopLoai]||'Với người thân, bạn bè. '),q):null,h?tao('p',{},tao('b',{},'Khi căng thẳng. '),lt(ND_HD.them[x.cung][1])):null].filter(Boolean)}).flat()),
-  A.cung!==null&&B.cung!==null?tao('div',{class:'khoi noi'},tao('h2',{},'Làm người kia vui'),tao('p',{},N.vui[B.cung]),A.cung!==B.cung?tao('p',{},N.vui[A.cung]):null):null,
-  tao('div',{class:'khoi noi'},lietKe('Nên làm cùng nhau',N.cungLam[hopLoai])),ghiChu('Để tham khảo và giải trí. Hợp hay không vẫn do cách hai người đối xử với nhau.')]}
+  tao('div',{class:'khoi noi'},tao('h2',{},'Hiểu tính từng người'),[[ta,A],[tb,B]].map(([t,x])=>{if(!hd){const na=L.napAm(x.nam);return [tao('h3',{},t),tao('p',{},N.giap[L.chiNam(x.nam)]),tao('p',{class:'nhat'},`Sinh năm ${ccN(x.nam)}, mệnh ${na.ten}, hành ${na.hanh}.`)]}
+   const h=ND_HD.cung[x.cung],q=lt(({tc:h.tc,lam:h.cv})[hopLoai]||ND_HD.them[x.cung][0]);return [tao('h3',{},t),tao('p',{},`${h.ten}. ${lt(h.manh)} ${lt(h.yeu)}`),q?tao('p',{},tao('b',{},({tc:'Khi yêu. ',lam:'Khi làm việc. '})[hopLoai]||'Với người thân, bạn bè. '),q):null,tao('p',{},tao('b',{},'Khi căng thẳng. '),lt(ND_HD.them[x.cung][1]))].filter(Boolean)}).flat()),
+  hd?tao('div',{class:'khoi noi'},tao('h2',{},'Làm người kia vui'),tao('p',{},N.vui[B.cung]),A.cung!==B.cung?tao('p',{},N.vui[A.cung]):null):null,
+  tao('div',{class:'khoi noi'},lietKe('Nên làm cùng nhau',N.cungLam[hopLoai])),ghiChu((hd?r.o.length<4?'Hôm một trong hai người sinh ra, Mặt Trăng đổi cung nên lớp Mặt Trăng được bỏ qua. ':'Tính theo Mặt Trời và Mặt Trăng lúc sinh của hai người. ':'Tính theo năm sinh âm lịch: mệnh, can, con giáp'+(TRONG.tv[hopLoai].phi?', cung phi':'')+'. ')+'Để tham khảo và giải trí. Hợp hay không vẫn do cách hai người đối xử với nhau.')]}
 function formB(p){
  const v={ten:'',gt:hopLoai==='tc'?(p.gt==='nam'?'nu':'nam'):'',d:'',m:'',y:''},loi=tao('p',{class:'loi',role:'alert'}),o=(k,t,x)=>{const e=so(t,'',x);e.oninput=()=>{v[k]=e.value.trim();loi.textContent=''};return e},ten=so('Tên hoặc cách gọi','',40);ten.inputMode='text';ten.oninput=()=>v.ten=ten.value;
  const san=[...(p.toi?nguoiNha(p).map(x=>({goi:x.ten,nam:x.nam,gt:x.gt,l:x.id==='bc'||x.id==='ban'?'tc':'gd'})):[]),...(D.khac||[]).filter(k=>k!==p&&k.id!==p.id).map(k=>({...k,goi:k.ten,nam:namAm(k)})),...(!p.toi&&hs()?[{...hs(),goi:hs().ten,nam:namAm(hs())}]:[])];
  return [san.length?tao('div',{class:'khoi'},tao('h2',{},'Chọn nhanh'),tao('div',{class:'chip'},san.map(x=>tao('button',{onclick:()=>{hopB=x;if(x.l&&!(conNho(p)&&x.l==='tc'))hopLoai=x.l;veLuan();dauTrang();giuLui()}},x.goi)))):null,
   tao('div',{class:'khoi'},tao('h2',{},'Người kia'),tao('label',{class:'o1'},tao('span',{},'Tên'),ten),tao('div',{class:'o1',style:'margin-bottom:15px'},tao('span',{style:'display:block;font-weight:600;margin-bottom:5px'},'Giới tính'),chonMot([['nam','Nam'],['nu','Nữ']],v.gt,k=>{v.gt=k;loi.textContent=''},'nhom')),
-   tao('div',{style:'margin-bottom:15px'},tao('span',{style:'display:block;font-weight:600;margin-bottom:5px'},'Ngày sinh dương lịch'),tao('div',{class:'ba'},o('d','Ngày',2),o('m','Tháng',2),o('y','Năm',4)),tao('p',{class:'nhat',style:'margin:7px 0 0'},'Chỉ biết năm sinh thì để trống ngày, tháng.')),loi,
+   tao('div',{style:'margin-bottom:15px'},tao('span',{style:'display:block;font-weight:600;margin-bottom:5px'},'Ngày sinh dương lịch'),tao('div',{class:'ba'},o('d','Ngày',2),o('m','Tháng',2),o('y','Năm',4)),tao('p',{class:'nhat',style:'margin:7px 0 0'},hopCach==='hd'?'Xem theo cung hoàng đạo cần đủ ngày, tháng, năm.':'Chỉ biết năm sinh thì để trống ngày, tháng.')),loi,
    tao('button',{class:'nut',onclick:()=>{const y=nguyen(v.y),nay=L.bayGio().j,goi=v.ten.trim().replace(/\s+/g,' ')||'Người kia';if(!v.gt)return loi.textContent='Chọn giới tính.';if(!(y>=L.NAM_DAU&&y<=L.duong(nay).y))return loi.textContent='Nhập đủ 4 số của năm sinh.';
-    if(!v.d&&!v.m)hopB={goi,nam:y,gt:v.gt};else{const d=nguyen(v.d),m=nguyen(v.m);if(!L.hopLe(d,m,y)||L.jd(d,m,y)>nay)return loi.textContent='Ngày sinh chưa đúng, kiểm tra lại.';hopB={goi,d,m,y,gt:v.gt,gio:'',nam:L.am(L.jd(d,m,y)).y}}veLuan();dauTrang();giuLui()}},'Xem hai người'))]}
+    if(!v.d&&!v.m){if(hopCach==='hd')return loi.textContent='Nhập đủ ngày và tháng sinh, hoặc đổi sang xem theo tử vi.';hopB={goi,nam:y,gt:v.gt}}else{const d=nguyen(v.d),m=nguyen(v.m);if(!L.hopLe(d,m,y)||L.jd(d,m,y)>nay)return loi.textContent='Ngày sinh chưa đúng, kiểm tra lại.';hopB={goi,d,m,y,gt:v.gt,gio:'',nam:L.am(L.jd(d,m,y)).y}}veLuan();dauTrang();giuLui()}},'Xem hai người'))]}
 
 /* ---- Vận năm ---- */
 const SAONAM={nam:['Mộc Đức','La Hầu','Thổ Tú','Thủy Diệu','Thái Bạch','Thái Dương','Vân Hớn','Kế Đô','Thái Âm'],nu:['Thủy Diệu','Kế Đô','Vân Hớn','Mộc Đức','Thái Âm','Thổ Tú','La Hầu','Thái Dương','Thái Bạch']};
+/* sao chiếu mệnh nâng hay ép mặt nào, dùng khi chưa có giờ sinh để lập lá số */
+const SAOMAT={'La Hầu':{cv:-7,sk:-3,hoc:-4},'Kế Đô':{gd:-5,tc:-6,sk:-2},'Thái Bạch':{tt:-9,sk:-2},'Vân Hớn':{cv:-4,sk:-4,hoc:-3},'Thổ Tú':{gd:-5,tc:-2},'Thái Dương':{cv:8,tt:4,hoc:5},'Thái Âm':{tt:6,tc:5,gd:4},'Mộc Đức':{gd:6,tc:6,sk:3},'Thủy Diệu':{tt:5,cv:3,hoc:3,tc:-2}};
 const saoNam=(nam,gt,y)=>SAONAM[gt][(y-nam+1)%9];
 const quanChi=(a,b)=>a===b?'cung':NGAYTOT.xung(a,b)?'xung':NGAYTOT.tamhop(a,b)?'tam':NGAYTOT.luchop(a,b)?'luc':(a+b)%12===7?'hai':'thuong';
 function tinhNam(p,y,gon){
- const s=laSo(p),nam=namAm(p),tuoi=y-nam+1,ct=L.chiNam(nam),nho=nhoO(p,y),j0=L.bayGio().j,sao=tuoi>=10?saoNam(nam,p.gt,y):null,qc=quanChi(ct,L.chiNam(y)),hn=quanHanh(L.napAm(nam).hanh,L.napAm(y).hanh),hd=HOANGDAO.cua(p).c,xk=ND_NGAY.viec.find(v=>v.id===(nho?'nhaphoc':'khaitruong')),dc={tam:9,luc:7,cung:-3,xung:-10,hai:-5,thuong:0};
+ const s=laSo(p),nam=namAm(p),tuoi=y-nam+1,ct=L.chiNam(nam),nho=nhoO(p,y),j0=L.bayGio().j,sao=tuoi>=10?saoNam(nam,p.gt,y):null,qc=quanChi(ct,L.chiNam(y)),hn=quanHanh(L.napAm(nam).hanh,L.napAm(y).hanh),xk=ND_NGAY.viec.find(v=>v.id===(nho?'nhaphoc':'khaitruong')),dc={tam:9,luc:7,cung:-3,xung:-10,hai:-5,thuong:0};
  const goc=(sao?ND_MOI.saoNam[sao][0]*4:0)+dc[qc]*.6+{duoc:6,cho:-1,cung:4,thang:3,thua:-5}[hn],th=s?tieuHan(s,p.gt,y):null,dCung=c=>{const l=i=>s.o[o12(c+i)];return diemCung(s,l(0))*.5+diemCung(s,l(4))*.25+diemCung(s,l(8))*.25};
- const thang=(gon?[]:L.cacThang(y)).filter(t=>t.j+t.du>j0).map(t=>{const q=quanChi(ct,(t.m+1)%12),giua=t.j+14,nha=(HOANGDAO.cung(HOANGDAO.troi(giua))-hd+12)%12,c=s?o12(th-(s.thang-1)+s.h+(t.m-1)):null;
-  const diem=kep(Math.round(62+goc*.5+dc[q]+[4,1,1,-1,4,1,2,-2,2,4,3,-4][nha]+(s?kep(dCung(c)*8-3,-14,18):0)+(bam(y,t.m,nam)%5-2)),34,95),dep=[];
+ const thang=(gon?[]:L.cacThang(y)).filter(t=>t.j+t.du>j0).map(t=>{const q=quanChi(ct,(t.m+1)%12),c=s?o12(th-(s.thang-1)+s.h+(t.m-1)):null;
+  const diem=kep(Math.round(62+goc*.5+dc[q]+(s?kep(dCung(c)*8-3,-14,18):0)+(bam(y,t.m,nam)%5-2)),34,95),dep=[];
   for(let j=Math.max(t.j,j0+1);j<t.j+t.du&&L.trong(j);j++){const z=NGAYTOT.cham(j,xk,[{ten:'',nam}]);if(z.muc>=2&&!NGAYTOT.phamLon(z.x).length)dep.push([z.s,j])}dep.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
-  return {...t,q,nha,c,diem,dep:dep.slice(0,3).map(x=>x[1]).sort((a,b)=>a-b)}});
+  return {...t,q,c,diem,dep:dep.slice(0,3).map(x=>x[1]).sort((a,b)=>a-b)}});
  const tong=kep(Math.round(62+goc+(s?kep(dCung(th)*8-3,-14,18):0)),36,95);
  return {goc,dc,s,nam,tuoi,sao,qc,hn,th,thang,tong,nho,y,tt:NGAYTOT.namTuoi(nam,y).map(x=>x[0])}}
 function loiThang(r,t){
  const o=[],N=ND_MOI,lt=x=>r.nho?locTre(x):x,ds=N.thangChi[t.q];o.push(tao('p',{},lt(ds[(t.m+r.y)%ds.length])||'Tháng nên giữ nếp đều đặn.'));
  if(r.s){const lay=i=>saoDoc(r.s,r.s.o[o12(t.c+i)]).ds,cau=(k,i)=>lay(i).slice(0,1).map(([z,sg])=>k==='sk'?ND_LS.sao[z].van.sk:ND_LS.sao[z].van[k][tot_(sg)]).join(' ');
   if(!r.nho||!['Phu Thê','Tử Tức','Tài Bạch'].includes(r.s.o[t.c].ten))o.push(tao('p',{},`Trọng tâm: ${ND_TV.cung[r.s.o[t.c].ten]}.`));if(!r.nho)o.push(tao('p',{},tao('b',{},'Công việc. '),cau('cv',4)),tao('p',{},tao('b',{},'Tiền bạc. '),cau('tt',8)),tao('p',{},tao('b',{},'Tình cảm. '),cau('tc',10)));o.push(tao('p',{},tao('b',{},'Sức khỏe. '),lt(cau('sk',7))||'Ngủ đủ, ăn đúng bữa, chơi ngoài trời mỗi ngày.'))}
- const x=lt(ND_HD.thang[t.nha][1]);if(x)o.push(tao('p',{},x));
  if(t.dep.length)o.push(tao('p',{},tao('b',{},r.nho?'Ngày hợp việc học: ':'Ngày đẹp nhất: '),t.dep.map(j=>{const d=L.duong(j);return `${d.d}/${d.m}`}).join(', ')+' (dương lịch).'));return o}
 /* ---- Lưu và chia sẻ tệp ảnh (hình vẽ nằm ở app6.js) ---- */
 const tepAnh=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})};

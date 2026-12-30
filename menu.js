@@ -1,27 +1,27 @@
 'use strict';
 /* Nút ba gạch góc trên bên trái và bảng danh mục. Thêm mục mới: thêm một dòng vào MENU, một màn vào index.html, một hàm vẽ vào sang() */
 const N_=s=>`<svg class="net" viewBox="0 0 24 24" aria-hidden="true">${s}</svg>`,LICH_='<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>';
-const MENU=[['Lịch',[['nay','Hôm nay','nay'],['thang','Lịch tháng','thang'],['doi','Đổi âm dương','doi'],['le','Ngày lễ','le'],['ngay','Chọn ngày tốt','ngay'],['hopthu','Hộp thư','thu']]],
+const MENU=[['Lịch',[['nay','Hôm nay','nay'],['thang','Lịch tháng','thang'],['doi','Đổi âm dương','doi'],['le','Ngày lễ','le'],['ngay','Chọn ngày tốt','ngay']]],
  ['Luận giải, phong thủy',[['tv','Tử vi','tv'],['hd','Cung hoàng đạo','hd'],['hop','Hợp nhau','hop'],['nam','Vận năm','nam'],['bai','Lá bài hôm nay','bai'],['luanque','Luận quẻ','luanque'],['ban','Hướng nhà cửa','nha'],['mo','Hướng mộ','mo'],['laban','La bàn','laban']]],
  ['Cúng lễ & Làm hộ',[['khan','Hướng dẫn cúng lễ','khan','Cúng lễ'],['cungho','Cúng hộ','cungho'],['lechua','Đi lễ chùa, xin quẻ hộ','chua','Đi lễ chùa hộ'],['phongsinh','Phóng sinh hộ','phongsinh'],['thaden','Thả đèn hộ','thaden'],['gomo','Gõ mõ, tụng kinh hộ','gomo','Gõ mõ hộ'],['thienho','Ngồi thiền hộ','thienho'],['samhoi','Sám hối hộ','samhoi','Sám hối hộ'],['cay','Cây phúc','cay']]],
- ['Của tôi',[['ho','Hồ sơ','ho'],['tuhanh','Tu Hành','tutam'],['caidat','Cài đặt','caidat']]]];
+ ['Của tôi',[['ho','Hồ sơ','ho'],['caidat','Cài đặt','caidat']]]];
 const MUCM=Object.fromEntries(MENU.flatMap(x=>x[1]).map(x=>[x[0],x]));
 /* xin quẻ nằm trong mục Đi lễ chùa hộ nên không có ô riêng */
 MUCM.xinque=['xinque','Xin quẻ hộ','xinque'];
 /* màn đang mở ứng với ô nào */
-const oNay=()=>muc==='lam'?lamV:muc==='tu'?'tuhanh':muc==='luan'?lgMuc:muc==='ban'?(ptLoai==='mo'?'mo':'ban'):muc;
+const oNay=()=>muc==='lam'?lamV:muc==='luan'?lgMuc:muc==='ban'?(ptLoai==='mo'?'mo':'ban'):muc;
 let tenRieng='';
 function capTren(){const k=oNay();$('#tenmuc').textContent=muc==='xem'?TENAPP():(muc==='ho'&&tenRieng)||MUCM[k][3]||MUCM[k][1]+(k==='nam'?' '+namVan():'');$('#venay').hidden=muc==='nay'&&J===L.bayGio().j;luiJ=J;veNutLui();if(moM)veBang()}
 function veNutLui(){const b=$('#nutlui');if(b)b.hidden=typeof DUONGDI==='undefined'||muc==='xem'||oGoc()}
 /* Mỗi mục là một màn riêng */
 function vaoMuc(k){if(!MUCM[k]&&k!=='nay')return;chup0=chupMan();dongMenu();NGHE.dung();const toi=()=>hs()?{p:{...hs(),toi:true}}:{};
  if(k==='nay'){chup0=null;J=L.bayGio().j;dangLui_=true;try{sang('nay')}finally{dangLui_=false}DUONGDI.length=0;veNutLui();return}if(k==='thang')TH=L.duong(J);else if(k==='ngay')AI.ngay=toi();
- else if(k==='khan'){khanMuc='';khanSua=null;khanTim='';return sang('khan')}else if(LA_[k])return vaoLam(k);else if(k==='tuhanh')return vaoTu();else if(k==='luanque'){queMo='';return sang('luanque')}else if(k==='hopthu'){thuMo='';return sang('hopthu')}else if(k==='cungho'){CH.b=0;CH.sua=null;return sang('cungho')}
+ else if(k==='khan'){khanMuc='';khanSua=null;khanTim='';return sang('khan')}else if(LA_[k])return vaoLam(k);else if(k==='luanque'){queMo='';return sang('luanque')}else if(k==='cungho'){CH.b=0;CH.sua=null;return sang('cungho')}
  else if(MUCLUAN.some(m=>m[0]===k)){hopB=null;lgY=0;lgT=0;return vaoLuan(k)}
  else if(k==='ban'||k==='mo'){AI.ban=toi();ptO='';if(k==='mo')ptLoai='mo';else if(ptLoai==='mo')ptLoai='nha';return sang('ban')}
  sang(k)}
 let moM=false;
-function veBang(){const k=oNay()==='xinque'?'lechua':oNay();$('#bang').replaceChildren(tao('div',{class:'nhaynhom'},MENU.map(([t],i)=>tao('button',{onclick:()=>{const b=$('#bang');b.scrollTo({top:b.children[i+1].offsetTop-54,behavior:'smooth'})}},t.replace(', phong thủy','').replace('Cúng lễ & Làm hộ','Cúng lễ, làm hộ')))),...MENU.map(([t,ds])=>tao('div',{role:'group','aria-label':t},tao('h2',{},t),tao('div',{class:'luoim'},ds.map(([id,ten,h])=>tao('button',{'data-t':id,'aria-current':id===k?'page':null,onclick:()=>vaoMuc(id)},tao('i',{},h.startsWith('<')?HV.dom(h):tranh(h,44)),tao('span',{},id==='nam'?ten+' '+namVan():ten),id==='hopthu'&&thuMoi()?tao('em',{class:'sothu'},String(thuMoi())):null))))))}
+function veBang(){const k=oNay()==='xinque'?'lechua':oNay();$('#bang').replaceChildren(tao('div',{class:'nhaynhom'},MENU.map(([t],i)=>tao('button',{onclick:()=>{const b=$('#bang');b.scrollTo({top:b.children[i+1].offsetTop-54,behavior:'smooth'})}},t.replace(', phong thủy','').replace('Cúng lễ & Làm hộ','Cúng lễ, làm hộ')))),...MENU.map(([t,ds])=>tao('div',{role:'group','aria-label':t},tao('h2',{},t),tao('div',{class:'luoim'},ds.map(([id,ten,h])=>tao('button',{'data-t':id,'aria-current':id===k?'page':null,onclick:()=>vaoMuc(id)},tao('i',{},h.startsWith('<')?HV.dom(h):tranh(h,44)),tao('span',{},id==='nam'?ten+' '+namVan():ten)))))))}
 function moMenu(){if(moM)return dongMenu();moM=true;veBang();$('#nenbang').hidden=$('#bang').hidden=false;$('#bang').scrollTop=0;$('#nutmenu').setAttribute('aria-expanded','true');$('#nutmenu').setAttribute('aria-label','Đóng danh mục');giuLui()}
 function dongMenu(){if(!moM)return;moM=false;$('#nenbang').hidden=$('#bang').hidden=true;$('#nutmenu').setAttribute('aria-expanded','false');$('#nutmenu').setAttribute('aria-label','Mở danh mục')}
 function khoiMenu(){$('#nutmenu').onclick=moMenu;$('#nutlui').onclick=()=>nutLui();$('#nenbang').onclick=dongMenu;$('#venay').onclick=()=>vaoMuc('nay');
