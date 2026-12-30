@@ -63,7 +63,7 @@ function chayVui(k,h,o={}){const x4=typeof DKV==='object'&&DKV.co(k,h)?DKV.lay(k
   {const M={khocho:['nem',[['mua',.6]]],totinh:['nem',[['dem',.4]]],thido:['nthien',[['chim',.4]]],xinnghi:['nvui',[]]}[k]||['nvui',k==='xagian'&&h.kieu==='het'?[['gio',.7]]:[]];TDONG.nhac(M[0],.36);TDONG.nen(M[1]);if(['doino','doiho','doho','totinh','khocho'].includes(k))TDONG.keu('de',{to:.7,nhanh:k==='khocho'?.8:1})}xin(0);canh.dataset.pha='mo';await nghi(['doino','doiho','doho','totinh','khocho'].includes(k)?1100:350);const am=AMK[k];
   for(let i=0;i<ds.length&&!bo;i++){xin(i);xin(i+1);const x=ds[i],cuoi=i===ds.length-1;const u=await xin(i);if(!con())return;if(bo)break;canh.dataset.pha=cuoi?'ket':i?'lam':'mo';canh.dataset.b=i;loi.textContent=x.t;
    if(k==='xagian'){h.so++;setTimeout(()=>con()&&nhip(),u?500:150);setTimeout(()=>con()&&amX(),u?500:150)}else{nhip();AMV(am[Math.min(i,am.length-1)])}
-   let d=0;if(u)try{d=await MO.phat(u)}catch(e){}if(!con())return MO.dung();await nghi(d?d*1e3+110:x.dem?5200:Math.max(2000,x.t.length*80));if(!con())return}
+   let d=0;if(u)try{d=await MO.phat(u)}catch(e){}if(!con())return MO.dung();await nghi(d?d*1e3+180:x.dem?5200:Math.max(2000,x.t.length*80));if(!con())return}
   clearTimeout(henLam);MO.dung();TDONG.nhac('');TDONG.nen([]);if(k==='totinh'||k==='thido'||k==='xinnghi')TDONG.keu('reo',{to:.35,dai:3.5});chay=false;canh.dataset.pha='ket';h.pha='xong';ketVui(k,h,{canh,loi,duoi},o)}
  duoi.append(tao('button',{class:'nut',onclick:dien_},o.nut||NUTV[k]));return [canh,loi,duoi]}
 

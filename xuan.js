@@ -31,7 +31,7 @@ function sanKhau(k,h,o,svg,kich,truoc4){const canh=tao('div',{class:'lecanh lam 
  c.nghi=async ms=>{if(c.bo)return;await new Promise(r=>{tam=r;henLam=setTimeout(r,ms)});tam=null;xet()};
  c.truoc=ds=>ds.forEach(z=>NGHE.clip(z.t,!!z.r,z.gi||h.giong||undefined));
  /* nói một câu: hiện chữ, đọc, chờ đọc xong */
- c.noi=async z=>{if(c.bo)return;if(typeof z==='string')z={t:z};const u=await NGHE.clip(z.t,!!z.r,z.gi||h.giong||undefined);xet();if(c.bo)return;loi.textContent=z.t;const D4=c.S&&c.noiBoi;if(D4&&D4 instanceof SK.De){const n=SKL.NETCAU(z.t);D4.lam({gian:'chi',cau:'chi',khinh:'vuot',yeu:'nhun'}[n]||'noi',n)}let d=0;if(u)try{d=await MO.phat(u)}catch(e){/* không có tiếng thì chữ vẫn chạy */}xet();const ms=d?d*1e3+110:Math.max(2000,z.t.length*80);if(D4)SK.mieng(c.S,D4,u,MO.am(),ms);try{await c.nghi(ms)}finally{if(D4){SK.imMieng(c.S);if(D4 instanceof SK.De)D4.lam('vuot')}}};
+ c.noi=async z=>{if(c.bo)return;if(typeof z==='string')z={t:z};const u=await NGHE.clip(z.t,!!z.r,z.gi||h.giong||undefined);xet();if(c.bo)return;loi.textContent=z.t;const D4=c.S&&c.noiBoi;if(D4&&D4 instanceof SK.De){const n=SKL.NETCAU(z.t);D4.lam({gian:'chi',cau:'chi',khinh:'vuot',yeu:'nhun'}[n]||'noi',n)}let d=0;if(u)try{d=await MO.phat(u)}catch(e){/* không có tiếng thì chữ vẫn chạy */}xet();const ms=d?d*1e3+180:Math.max(2000,z.t.length*80);if(D4)SK.mieng(c.S,D4,u,MO.am(),ms);try{await c.nghi(ms)}finally{if(D4){SK.imMieng(c.S);if(D4 instanceof SK.De)D4.lam('vuot')}}};
  c.doi=s=>{canh.replaceChildren(HV.dom(s));if(c.S&&c.S.v.classList.contains('phu')){canh.querySelectorAll('.nguoi4').forEach(e=>e.remove());canh.append(c.S.v)}QUAY.doiCanh(canh)};
  c.tim=s=>canh.querySelector(s);
  /* chạy hình: f nhận 0 tới 1 */
