@@ -6,14 +6,25 @@ const AIURL='https://lich-cat-duyen-thu.vercel.app/api/thu';
 const nhoAi=()=>!!hs()&&conNho(hs()),duAi=()=>!nhoAi()&&(hs()?D.ai!==false:D.ai===true);
 const coMang=()=>MAY&&MAY.coMang?MAY.coMang():navigator.onLine!==false;
 const choAi=new Map();window.nhanAi=(k,ma,s)=>{const c=choAi.get(k);if(!c)return;choAi.delete(k);clearTimeout(c.h);ma===200?c.ok(s):c.no(new Error(String(ma)))};
-async function goiAi(b){if(!AIURL||!duAi())throw new Error('chua');const s=JSON.stringify(b);if(MAY){if(!MAY.hoiAi)throw new Error('cu');return new Promise((ok,no)=>{const k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);choAi.set(k,{ok,no,h:setTimeout(()=>nhanAi(k,0,''),45e3)});MAY.hoiAi(k,AIURL,s)})}
- const c=new AbortController(),h=setTimeout(()=>c.abort(),45e3);try{const r=await fetch(AIURL,{method:'POST',headers:{'content-type':'application/json'},body:s,signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.text()}finally{clearTimeout(h)}}
+async function goiAi(b,url=AIURL){if(!AIURL||!duAi())throw new Error('chua');const s=JSON.stringify(b);if(MAY){if(!MAY.hoiAi)throw new Error('cu');return new Promise((ok,no)=>{const k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);choAi.set(k,{ok,no,h:setTimeout(()=>nhanAi(k,0,''),45e3)});MAY.hoiAi(k,url,s)})}
+ const c=new AbortController(),h=setTimeout(()=>c.abort(),45e3);try{const r=await fetch(url,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:s,signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.text()}finally{clearTimeout(h)}}
 /* lời trả về mà mất dấu tiếng Việt thì coi như hỏng */
 const matDau=t=>{const w=String(t).split(/\s+/).filter(x=>/\p{L}{2,}/u.test(x));return w.length>8&&w.filter(x=>/[^\x00-\x7f]/.test(x)).length<w.length*.45};
 /* Tên thật không rời máy: gửi chữ thay thế, nhận về mới điền tên vào */
 async function hoiAi(b){const r=JSON.parse(await goiAi({...b,lon:true,ten:b.ten?'[TÊN]':'',nguoi:b.nguoi?'[NGƯỜI ẤY]':''}));if(typeof r.loi!=='string'||r.loi.length<20||typeof r.tieu!=='string'||matDau(r.loi))throw new Error('sai');const x=t=>String(t||'').replace(/\bbói\b/gi,'luận giải').replace(/\[\s*tên\s*\]/gi,()=>b.ten||'bạn').replace(/\[\s*người ấy\s*\]/gi,()=>b.nguoi||'người ấy').trim();const phat=Array.isArray(r.phat)?r.phat.slice(0,4).map(t=>x(t).slice(0,140)).filter(Boolean):[],trung=t=>phat.some(q=>t.replace(/^[\s\d.)-]+/,'')===q),dong=x(r.loi).split(/\n+/),co=dong.some(trung);
  /* AI chép lại ba việc vào lời thì bỏ, đã có danh sách riêng */
  return {tieu:x(r.tieu).slice(0,80),loi:dong.filter(t=>t.trim()&&!trung(t)&&!(co&&/:\s*$/.test(t))).join('\n').slice(0,2400),que:x(r.que).slice(0,60),phat,huong:r.huong==='hai'||r.huong==='nghiem'?r.huong:''}}
+
+/* ---- Tòa Dê: án viết riêng theo lời khai, đọc bằng giọng Adam bựa của máy chủ ---- */
+const TOAURL=AIURL.replace(/thu$/,'toa'),DOCURL=AIURL.replace(/thu$/,'doc');
+let docThuc=0;const goiDoc=()=>{if(!duAi()||Date.now()-docThuc<2e5)return;docThuc=Date.now();goiAi({thuc:1},DOCURL).catch(()=>{docThuc=0})};
+/* tên thật đổi thành cách gọi chung trước khi gửi */
+const bocTen=(t,ds)=>ds.reduce((x,[ten,thay])=>ten&&ten.length>1?x.replace(new RegExp('(?<!\\p{L})'+ten.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?!\\p{L})','giu'),thay):x,String(t||''));
+async function toaRieng(dl){goiDoc();const che=t=>bocTen(t,[[dl.ten,'bị cáo'],[(dl.ten||'').split(' ').pop(),'bị cáo'],[dl.nguoi,'người ấy']]),xin={lon:true,ai:dl.ai,loi:che(dl.loi),ban:che(dl.ban)},r=JSON.parse(await goiAi(xin,TOAURL).catch(()=>new Promise(k=>setTimeout(k,2500)).then(()=>goiAi(xin,TOAURL))));if(!Array.isArray(r.cau)||r.cau.length<3||!Array.isArray(r.phat)||r.phat.length!==3||matDau(r.loi))throw new Error('sai');return r}
+/* lấy tiếng cho các câu án theo thứ tự, mỗi lượt hai câu; câu nào hỏng thì trả rỗng */
+function docToa(ds){let q=0;const L=ds.filter(z=>z.k);L.forEach(z=>z.u=new Promise(k=>z.xong=k));const lam=async()=>{while(q<L.length){const z=L[q++];let u='';for(let l=0;l<2&&!u;l++)try{const r=JSON.parse(await goiAi({t:z.t,k:z.k},DOCURL)),b=Uint8Array.from(atob(r.mp3),c=>c.charCodeAt(0));if(b.length>800)u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}catch(e){await new Promise(k=>setTimeout(k,2500))}if(u)NGHE.ghiGiong(u,'adambua');z.xong(u)}};lam();lam()}
+/* hỏi một lần: có cho gửi lời khai đi để tòa xử đúng lỗi không */
+function choToa(f){if(duAi()||nhoAi()||D.ai===false&&hs()||D.toaHoi)return f();const di=x=>{D.toaHoi=1;if(x)D.ai=true;luu();dong();f()};mo(tao('h1',{},'Cho tòa xử đúng lỗi của bạn'),tao('p',{},'Lời khai được gửi qua mạng để viết bản án riêng cho đúng chuyện của bạn. Tên không gửi đi. Phần này dành cho người từ 18 tuổi.'),tao('button',{class:'nut',onclick:()=>di(1)},'Tôi từ 18 tuổi, đồng ý'),tao('button',{class:'nut phu',style:'margin-top:9px',onclick:()=>di(0)},'Không, dùng án có sẵn'))}
 
 /* Một dòng ở bước đầu các mục làm hộ: có nhận thư trả lời không. Trang Cài đặt, phần Về thư trả lời, nói rõ ai viết thư và lời gửi đi đâu */
 const nhanThu=()=>nhoAi()?D.thutl!==false:D.ai!==false;

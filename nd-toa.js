@@ -62,15 +62,20 @@ const ND_TOA=(()=>{
   phat:['Nhìn thẳng vào mắt người ấy, nói xin lỗi, không được cười.','Làm một việc tử tế cho người ấy ngay trong hôm nay.','Mời người ấy một bữa ngon, bị cáo trả tiền và không được thở dài.','Đấm lưng cho người ấy mười lăm phút, tòa cấm bấm hời hợt.']}};
  const GIAM=['yeu|ngoi|Nhưng tòa xét thấy bị cáo biết nhận lỗi, đầu gối cũng run thật, nên có giảm nhẹ.','yeu|noi|Tình tiết giảm nhẹ: bị cáo tự ra tòa, tự quỳ, và mặt trông cũng tội.','cuoi|noi|Xét thấy bị cáo còn biết xấu hổ, tòa bớt cho nửa quả sầu riêng.','yeu|ngoi|Biết sai mà dám nói ra là được một nửa rồi. Nửa còn lại nằm ở việc làm.'];
  const KL=['ngau|bua|Vì vậy, tòa tuyên án!','gian|bua|Căn cứ vào bộ râu của tòa, tòa quyết định như sau!','ngau|bua|Kết luận! Bị cáo có tội, tội này không cãi được!'];
+ /* nhận lỗi xong tòa mới bắt quỳ */
+ const QUY=['gian|bua|Nhận lỗi xong rồi hả? Quỳ xuống, quỳ lên vỏ sầu riêng cho tòa!','ngau|chi|Tòa nghe đủ rồi. Mời bị cáo quỳ lên vỏ sầu riêng, quỳ cho ngay ngắn!','khinh|bua|Đứng nói thì ai chẳng nói được. Quỳ lên vỏ sầu riêng rồi nghe tòa tuyên án!'];
  const THU=['Hình phạt thứ nhất.','Hình phạt thứ hai.','Hình phạt thứ ba.'];
  const HET=['ngau|noi|Án có hiệu lực ngay bây giờ. Tha hay không là quyền của người ấy.','khinh|chi|Tái phạm lần nữa, tòa cho quỳ hai quả sầu riêng chồng lên nhau.','cuoi|noi|Làm đủ rồi thì hai người ôm nhau một cái, tòa cho phép.','yeu|noi|Thôi về mà thương nhau. Đời ngắn lắm, cỏ thì chóng già.'];
  const BE=['ngau|bua|Bế tòa!','cuoi|bua|Bế tòa! Tòa đi ăn cỏ đây.','gian|bua|Phiên tòa kết thúc! Dẫn bị cáo về cho người ấy xử tiếp!'];
- const tach=s=>{const [n,d,...t]=s.split('|');return {n,d,t:t.join('|')}},cau=()=>[...new Set([...MO,...Object.values(LOAI).flatMap(x=>[...x.toi,...x.xoay]),...GIAM,...KL,...HET,...BE].map(s=>tach(s).t).concat(THU,Object.values(LOAI).flatMap(x=>x.phat)))];
+ const tach=s=>{const [n,d,...t]=s.split('|');return {n,d,t:t.join('|')}},cau=()=>[...new Set([...MO,...Object.values(LOAI).flatMap(x=>[...x.toi,...x.xoay]),...GIAM,...KL,...HET,...BE].map(s=>tach(s).t).concat(QUY.map(s=>tach(s).t),THU,Object.values(LOAI).flatMap(x=>x.phat)))];
  /* chọn loại tội theo lời khai: loại nào khớp nhiều từ nhất */
  const xep=t=>Object.entries(LOAI).filter(([k])=>k!=='chung').map(([k,x])=>[k,(t.match(new RegExp(x.k.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),loai=t=>xep(t)[0]||'chung';
  /* dựng một bản án: danh sách câu có nét mặt, dáng; cùng tiêu đề, phần lời và hình phạt để in ra giấy */
  function dung(loi,cu={}){const [k='chung',k2]=xep(loi),x=LOAI[k],y=LOAI[k2],bo=(ds,n)=>{const m=ds.map((s,i)=>i).sort(()=>Math.random()-.5);return m.slice(0,n).sort((a,b)=>a-b).map(i=>ds[i])},mot=(ds,c)=>{let i;do i=Math.floor(Math.random()*ds.length);while(ds.length>1&&i===cu[c]);cu[c]=i;return ds[i]};
   const toi=y?[...bo(x.toi,1),...bo(y.toi,1)]:bo(x.toi,2),xoay=bo(x.xoay,1),gi=mot(GIAM,'g'),ph=y?[...bo(x.phat,2),...bo(y.phat,1)]:bo(x.phat,3),het=mot(HET,'h'),ds=[mot(MO,'m'),...toi,...xoay,gi,mot(KL,'k'),...ph.flatMap((p,i)=>['ngau|chi|'+THU[i],['cau','khinh','gian'][i]+'|noi|'+p]),het,mot(BE,'b')].map(tach);
   return {k,tieu:x.ten,loi:[...toi,...xoay].map(s=>tach(s).t).join(' ')+'\n'+tach(gi).t+' '+tach(het).t,phat:ph,ds}}
- return {cau,dung,loai,LOAI}})();
+ /* án viết riêng theo lời khai: câu mở, câu gõ búa, câu kết lấy từ kho thu sẵn, phần xử án là lời viết riêng */
+ const DANG={gian:'chi',cau:'chi',khinh:'noi',ngac:'noi',buon:'noi',cuoi:'noi',ngau:'noi'},rieng=(r,cu={})=>{const mot=(ds,c)=>{let i;do i=Math.floor(Math.random()*ds.length);while(ds.length>1&&i===cu[c]);cu[c]=i;return tach(ds[i])};return {tieu:r.tieu,loi:r.loi,phat:r.phat.map(p=>p.t),ds:[mot(MO,'m'),...r.cau.map(z=>({n:z.n,d:DANG[z.n]||'noi',t:z.t,k:z.k})),mot(KL,'k'),...r.phat.flatMap((p,i)=>[{n:'ngau',d:'chi',t:THU[i]},{n:['cau','khinh','gian'][i],d:'noi',t:p.t,k:p.k}]),mot(HET,'h'),mot(BE,'b')]}};
+ const batQuy=(cu={})=>{let i;do i=Math.floor(Math.random()*QUY.length);while(i===cu.q);cu.q=i;return tach(QUY[i])};
+ return {cau,dung,loai,LOAI,rieng,batQuy}})();
 if(typeof module!=='undefined')module.exports=ND_TOA;
