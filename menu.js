@@ -2,7 +2,7 @@
 /* Nút ba gạch góc trên bên trái và bảng danh mục. Thêm mục mới: thêm một dòng vào MENU, một màn vào index.html, một hàm vẽ vào sang() */
 const N_=s=>`<svg class="net" viewBox="0 0 24 24" aria-hidden="true">${s}</svg>`,LICH_='<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>';
 const MENU=[['Lịch',[['nay','Hôm nay','nay'],['thang','Lịch tháng','thang'],['doi','Đổi âm dương','doi'],['le','Ngày lễ','le'],['ngay','Chọn ngày tốt','ngay']]],
- ['Luận giải, phong thủy',[['tv','Tử vi trọn đời','tv'],['hop','Hợp nhau','hop'],['luanque','Luận quẻ','luanque'],['ban','Hướng nhà cửa','nha'],['mo','Hướng mộ','mo'],['laban','La bàn','laban']]],
+ ['Luận giải, phong thủy',[['tv','Tử vi trọn đời','tv'],['hop','Xem tuổi hợp nhau','hop'],['luanque','Luận quẻ','luanque'],['ban','Hướng nhà cửa','nha'],['mo','Hướng mộ','mo'],['laban','La bàn','laban']]],
  ['Cúng lễ & Làm hộ',[['khan','Hướng dẫn cúng lễ','khan','Cúng lễ'],['cungho','Cúng hộ','cungho'],['lechua','Đi lễ chùa, xin quẻ hộ','chua','Đi lễ chùa hộ'],['phongsinh','Phóng sinh hộ','phongsinh'],['thaden','Thả đèn hộ','thaden'],['gomo','Gõ mõ, tụng kinh hộ','gomo','Gõ mõ hộ'],['thienho','Ngồi thiền hộ','thienho'],['samhoi','Sám hối hộ','samhoi','Sám hối hộ'],['cay','Cây phúc','cay']]],
  ['Của tôi',[['ho','Hồ sơ','ho'],['caidat','Cài đặt','caidat']]]];
 const MUCM=Object.fromEntries(MENU.flatMap(x=>x[1]).map(x=>[x[0],x]));
