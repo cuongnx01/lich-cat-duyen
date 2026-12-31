@@ -12,7 +12,7 @@ const veThe=(q,x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect 
 const theSvg=q=>`<svg viewBox="0 0 90 110" role="img" aria-label="Thẻ quẻ số ${q.n}">${veThe(q,45,55)}</svg>`;
 /* tờ quẻ dùng chung */
 const theQue=q=>tao('div',{class:'thugiay toque'},tao('div',{class:'vachque'},HV.dom(theSvg(q))),tao('p',{class:'que'},`Quẻ số ${q.n}`+(q.loai?`, ${LOAIQ[q.loai].toLowerCase()}`:'')),tao('h2',{},q.ten),tao('span',{class:'bacque',style:`background:${mauBac(q.bac)}`},'Quẻ '+BACQUE[q.bac].toLowerCase()),tao('p',{class:'thoque'},...(q.tho?[q.tho[0],tao('br',{}),q.tho[1]]:[q.nghia])));
-const guiQue=q=>guiLink(async()=>'https://cuongnx01.github.io/lich-cat-duyen/',`Tôi vừa nhận được quẻ ${q.ten}.`,q.nghia);
+const guiQue=q=>guiLink(async()=>GOCWEB,`Tôi vừa nhận được quẻ ${q.ten}.`,q.nghia);
 /* khối nhận quẻ sau khi đi lễ: bấm vào quẻ là vào luận quẻ */
 const khoiNhanQue=(id,cu)=>{const x=(D.que||[]).find(z=>z.id===id);if(!x)return [];const q=queCua(x);return [cu?tao('div',{class:'bao',style:'margin-bottom:12px'},'Hôm nay bạn đã nhận quẻ rồi, mỗi ngày chỉ một quẻ. Đây là quẻ hôm nay.'):null,tao('button',{class:'nhanque','aria-label':'Luận quẻ '+q.ten,onclick:()=>vaoQue(id)},theQue(q),tao('span',{class:'nut'},'Bấm để luận quẻ'))].filter(Boolean)};
 /* tờ quẻ vẽ thẳng lên cảnh, có cả trong video. e: 0 tới 1 lúc mở ra */

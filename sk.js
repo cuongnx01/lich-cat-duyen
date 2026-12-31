@@ -2,7 +2,7 @@
 /* Sân khấu động: vẽ trên canvas 360×460. Người và Dê có khung hình cử động thật (nv4/, nd-nv4.js), hạt lửa, nước, pháo, bong bóng thoại.
    Người: di bung disau tha vai noi dua dang reo lua dot lay (nhìn từ sau), quy ta cui go niem thien (nhìn từ trước). Dê: kiểu A Đại ca, B Ông trùm, C Dân chơi, J Thẩm phán, O Ông đồ, G Bà cô */
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(+r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
-const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?'https://cuongnx01.github.io/lich-cat-duyen/':'';
+const SK=(()=>{const W=360,H=460,kho=new Map(),GOC=location.protocol==='file:'?GOCWEB:'';
  const co01=t=>Math.max(0,Math.min(1,t)),em=t=>{t=co01(t);return t*t*(3-2*t)},ra_=t=>1-(1-co01(t))**3,nay=t=>{t=co01(t);const c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2},rd=(a,b)=>a+Math.random()*(b-a);
  /* ảnh: thử lại 4 lần khi mạng yếu */
  const anh=u=>{let k=kho.get(u);if(k)return k;k={a:null,xong:false,p:null};k.p=new Promise(ok=>{let lan=0;const lay=()=>{const i=new Image();if(/^https/.test(u))i.crossOrigin='anonymous';i.onload=()=>{const x=()=>{k.a=i;k.xong=true;ok(i)};i.decode?i.decode().then(x,x):x()};i.onerror=()=>{if(++lan<5)setTimeout(lay,lan*900);else{kho.delete(u);ok(null)}};i.src=u+(lan?(/\?/.test(u)?'&':'?')+'l='+lan:'')};lay()});kho.set(u,k);return k};
