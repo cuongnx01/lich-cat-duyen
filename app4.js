@@ -1,5 +1,5 @@
 'use strict';
-/* Hôm nay của bạn, Hợp nhau, Vận năm, Cúng lễ, ảnh chia sẻ. Tính hết trên máy, không cần mạng */
+/* Hôm nay của bạn, Hợp nhau, Theo tháng, Cúng lễ, ảnh chia sẻ. Tính hết trên máy, không cần mạng */
 const kep=(n,a,b)=>Math.max(a,Math.min(b,n)),bam=(...x)=>{let h=2166136261;for(const c of x.join('|')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const mucDiem=d=>d>=78?3:d>=66?2:d>=54?1:0;
 const theDiem=d=>tao('span',{class:'the '+['xau','','vua','tot'][mucDiem(d)]},ND_MOI.nhan[mucDiem(d)]);
@@ -34,7 +34,7 @@ const svg=(t,p={},...c)=>{const e=document.createElementNS('http://www.w3.org/20
 const vong=(d,co=92)=>{const r=40,c=2*Math.PI*r,t=svg('text',{x:50,y:51,'text-anchor':'middle','dominant-baseline':'central',class:'vs'});t.textContent=d;return svg('svg',{viewBox:'0 0 100 100',width:co,height:co,class:'vong m'+mucDiem(d),role:'img','aria-label':d+' trên 100'},svg('circle',{cx:50,cy:50,r,class:'vn'}),svg('circle',{cx:50,cy:50,r,class:'vd','stroke-dasharray':`${c*d/100} ${c}`,transform:'rotate(-90 50 50)'}),t)};
 const hinh=d=>svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'},svg('path',{d}));
 const HINH={tc:'M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z',gd:'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6',cv:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',hoc:'M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14',tt:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .9-3 2.200 0 3 6 1.600 6 4.600 0 1.300-1.300 2.200-3 2.200-1.400 0-2.500-.6-3-1.600M12 6v12',sk:'M3 12h4l2-6 4 12 2.500-6H21',
- lich:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',nen:'M12 3c2 2.500 2 4 0 6-2-2-2-3.500 0-6zM10 9h4v8h-4zM6 21h12M8 17h8v4H8z',nam:'M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.400 6.700 19.400l1.200-6L3.400 9.300l6-.7z',tv:MUCLUAN[0][3],hd:MUCLUAN[1][3],bai:MUCLUAN[2][3],ban:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.500 8.500l-2 5-5 2 2-5z',chiase:'M12 15V4M8 7.500 12 4l4 3.500M6 11H5v9h14v-9h-1'};
+ lich:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',nen:'M12 3c2 2.500 2 4 0 6-2-2-2-3.500 0-6zM10 9h4v8h-4zM6 21h12M8 17h8v4H8z',nam:'M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.400 6.700 19.400l1.200-6L3.400 9.300l6-.7z',tv:MUCLUAN[0][3],hd:MUCLUAN[1][3],ban:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.500 8.500l-2 5-5 2 2-5z',chiase:'M12 15V4M8 7.500 12 4l4 3.500M6 11H5v9h14v-9h-1'};
 
 /* ---- Thẻ Hôm nay của bạn ---- */
 const chao=()=>{const h=L.bayGio().h;return h<11?'Chào buổi sáng':h<13?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối'};
@@ -50,9 +50,10 @@ function theCuaBan(j){
 
 /* ---- Lối tắt theo tuổi ---- */
 function choCon(){lgViec='cuoi';AI.ngay={f:{v:{ten:'',gt:'',ngay:nMoi(),gio:'khong',gp:''},nhac:'Nhập thông tin con, cháu sắp cưới. Năm sinh của người kia nhập ở bước sau.'}};sang('ngay')}
-const vaoLuan=k=>{lgMuc=k;AI.luan=hs()&&k!=='hop'?{p:{...hs(),toi:true}}:{};lgTab='ngay';lgNg=0;sang('luan')};
+/* 'nam' là lối vào cũ của Vận năm, nay là phần Theo tháng trong Tử vi trọn đời */
+const vaoLuan=k=>{const th=k==='nam';if(th)k='tv';lgMuc=k;AI.luan=hs()&&k!=='hop'?{p:{...hs(),toi:true}}:{};lgTab=th?'thang':k==='tv'&&coQuyen('tuvi')?'so':'ngay';lgNg=0;sang('luan')};
 const namVan=()=>{const a=L.am(L.bayGio().j);return Math.min(a.m>=10?a.y+1:a.y,L.NAM_CUOI)};
-const LOITAT={hop:()=>['Hợp nhau không?','Tình yêu, bạn bè, làm ăn','tc',()=>vaoLuan('hop')],nam:()=>['Vận năm '+namVan(),'Đủ 12 tháng','nam',()=>vaoLuan('nam')],tv:()=>['Tử vi trọn đời','12 cung, các giai đoạn','tv',()=>vaoLuan('tv')],
+const LOITAT={hop:()=>['Hợp nhau không?','Tình yêu, bạn bè, làm ăn','tc',()=>vaoLuan('hop')],nam:()=>['Từng tháng '+namVan(),'Đủ 12 tháng','nam',()=>vaoLuan('nam')],tv:()=>['Tử vi trọn đời','12 cung, các giai đoạn','tv',()=>vaoLuan('tv')],
  ngay:()=>['Chọn ngày','Khai trương, ký kết, xây sửa','lich',()=>vaoMuc('ngay')],con:()=>['Cưới cho con cháu','Chọn ngày hợp hai tuổi','lich',choCon],khan:()=>['Rằm, mùng 1','Sắm lễ và văn khấn','nen',()=>vaoMuc('khan')],ban:()=>['Hướng nhà, ban công','Hướng hợp, cách khắc phục','ban',()=>vaoMuc('ban')]};
 const TATNHOM={nho:['hop','tv','ngay','khan'],tre:['hop','tv','nam','khan'],trung:['ngay','nam','ban','tv'],lon:['con','khan','nam','tv']};
 const HTAT={con:'con',khan:'khan',ban:'ban',ngay:'ngay'};
@@ -64,7 +65,7 @@ function sapToi(){
  const j=L.bayGio().j,ds=dipToi(),r=[],hang=(n,t,m,f)=>r.push([n,tao('button',{class:'muc',onclick:f},tao('div',{class:'lichnho'},tao('b',{},String(L.duong(n).d)),tao('span',{},'Th '+L.duong(n).m)),tao('div',{},tao('b',{},t),tao('span',{class:'nhat'},m)),tao('span',{class:'the vua'},T1(conNgay(n-j))))]);
  const c=ds.find(x=>['mung1','ram'].includes(x[0]));if(c){const a=L.am(c[1]);hang(c[1],c[0]==='ram'?`Rằm tháng ${L.THANG[a.m]}`:`Mùng 1 tháng ${L.THANG[a.m]}`,'Sắm lễ, văn khấn',()=>{khanMuc=c[0];sang('khan')})}
  for(let i=1;i<=45&&L.trong(j+i);i++){const l=L.le(j+i).filter(t=>!t.startsWith('Mùng 1 Tết')&&!(c&&c[1]===j+i));if(l.length){hang(j+i,l[0],L.THU[L.ngay(j+i).w],()=>{J=j+i;sang('nay')});break}}
- const t=ds.find(x=>x[0]==='mung1tet');if(t&&t[1]-j<=120&&t[1]>j){const y=L.am(t[1]).y;hang(t[1],`Tết ${L.cc(L.canNam(y),L.chiNam(y))}`,`Vận năm ${y} đã xem được`,()=>vaoLuan('nam'))}
+ const t=ds.find(x=>x[0]==='mung1tet');if(t&&t[1]-j<=120&&t[1]>j){const y=L.am(t[1]).y;hang(t[1],`Tết ${L.cc(L.canNam(y),L.chiNam(y))}`,`Tử vi từng tháng ${y} đã xem được`,()=>vaoLuan('nam'))}
  const p=hs();if(p&&nhomTuoi(p)==='trung'){const v=ND_NGAY.viec.find(x=>x.id==='kyket');for(let i=1;i<=40&&L.trong(j+i);i++)if(NGAYTOT.cham(j+i,v,[{ten:'',nam:namAm(p)}]).muc===3){hang(j+i,'Ngày đẹp cho việc lớn','Ký kết, giao dịch, hợp tuổi',()=>{J=j+i;sang('nay')});break}}
  return tao('div',{class:'khoi'},tao('h2',{},'Sắp tới'),tao('div',{class:'ds'},r.sort((a,b)=>a[0]-b[0]).map(x=>x[1])))}
 
@@ -119,7 +120,7 @@ function formB(p){
    tao('button',{class:'nut',onclick:()=>{const e=loiNguoi(v,true);if(e){loi.textContent=e;loi.scrollIntoView({block:'center'});return}
     const j=doNgay(v.ngay).j,t=L.duong(j);hopB={goi:v.ten.trim().replace(/\s+/g,' ')||'Người kia',d:t.d,m:t.m,y:t.y,gt:v.gt,gio:gioLuu(v),nam:L.am(j).y};veLuan();dauTrang();giuLui()}},'Xem hai người'))]}
 
-/* ---- Vận năm ---- */
+/* ---- Theo năm, Theo tháng ---- */
 const SAONAM={nam:['Mộc Đức','La Hầu','Thổ Tú','Thủy Diệu','Thái Bạch','Thái Dương','Vân Hớn','Kế Đô','Thái Âm'],nu:['Thủy Diệu','Kế Đô','Vân Hớn','Mộc Đức','Thái Âm','Thổ Tú','La Hầu','Thái Dương','Thái Bạch']};
 /* sao chiếu mệnh nâng hay ép mặt nào, dùng khi chưa có giờ sinh để lập lá số */
 const SAOMAT={'La Hầu':{cv:-7,sk:-3,hoc:-4},'Kế Đô':{gd:-5,tc:-6,sk:-2},'Thái Bạch':{tt:-9,sk:-2},'Vân Hớn':{cv:-4,sk:-4,hoc:-3},'Thổ Tú':{gd:-5,tc:-2},'Thái Dương':{cv:8,tt:4,hoc:5},'Thái Âm':{tt:6,tc:5,gd:4},'Mộc Đức':{gd:6,tc:6,sk:3},'Thủy Diệu':{tt:5,cv:3,hoc:3,tc:-2}};
@@ -136,7 +137,7 @@ function tinhNam(p,y,gon){
  return {goc,dc,s,nam,tuoi,sao,qc,hn,th,thang,tong,nho,y,tt:NGAYTOT.namTuoi(nam,y).map(x=>x[0])}}
 /* Lời riêng cho người đã có gia đình: bỏ chuyện cưới hỏi, ra mắt */
 const CHOVC=[['cầu hôn hoặc bàn chuyện cưới trong tháng này','nhìn lại chặng đường đã đi cùng nhau'],['Rất đẹp cho cưới hỏi, ăn hỏi, làm lành.','Rất đẹp để làm mới tình cảm, làm lành.'],['Định ngày, ra mắt, làm mới lời hứa với nhau.','Làm mới lời hứa với nhau, chụp một tấm ảnh hai người.'],['Để tính sĩ diện át niềm vui.','Vì sĩ diện mà không chịu mở lời trước.'],['Áp lực chuyện cưới, chuyện con, chuyện tiền','Áp lực chuyện con, chuyện nhà, chuyện tiền'],['Hợp cưới, dọn về chung, đón tin con cái.','Hợp sửa sang chỗ ở, đón tin con cái.'],['Lo tiệc tới kiệt sức.','Lo việc nhà tới kiệt sức.'],['đưa nhau về ra mắt','đưa nhau về thăm hai bên']];
-/* Chi tiết một tháng ở Vận năm: may xấu ra sao, vì sao, rồi từng mặt có dự báo, nên làm, nên tránh */
+/* Chi tiết một tháng ở mục Theo tháng: may xấu ra sao, vì sao, rồi từng mặt có dự báo, nên làm, nên tránh */
 function loiThang(p,r,t,y){
  const T=ND_THANG[t.m],nho=r.nho,lt=x=>nho?locTre(x):x,s=r.s,mk=matKy(p,y),ds=nho?['hoc','sk']:['cv','tt','tc','sk'].filter(k=>k!=='cv'||mk.includes('cv')),IK={cv:4,hoc:4,tt:8,tc:10,sk:7},o=[],nen=r.goc*.3+r.dc[t.q]*.7;
  const d=s?diemMat(s,t.c,ds,nen,t.diem,y,t.m):canDiem(ds,Object.fromEntries(ds.map(k=>[k,61+nen+(bam(p.d,p.m,p.y,y,t.m,k)%19-9)])),t.diem),cu=s?s.o[t.c].ten:'',may=ND_MAY[mucDiem(t.diem)],[tu,xui]=s?ND_CUNGTHANG[cu]:ND_CHITHANG[t.q],b=(n,x,do_)=>x?tao('p',{},tao('b',{class:do_?'do':''},n+' '),x):null,qh=ND_MOI.thangChi[t.q];

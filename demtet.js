@@ -5,7 +5,7 @@ const VTET={
  45:['Lập danh sách quà biếu ông bà, họ hàng, để khỏi mua thiếu.'],44:['Chốt ngày về quê, xem vé xe hay lịch trình đi lại.','ngay','Xem ngày tốt'],43:['Kiểm tra bếp, bình nước, bóng đèn. Cái nào hỏng thì gọi thợ sớm.'],
  42:['Tính trước tiền Tết: quà, lì xì, đi lại, ăn uống.'],41:['Dọn tủ quần áo, đồ còn tốt thì đem cho.'],40:['Hỏi ông bà, bố mẹ Tết này cần gì.'],39:['Rủ cả nhà chọn ngày chụp một tấm ảnh chung.','ngay','Chọn ngày'],
  38:['Lau dọn tủ lạnh, bỏ đồ quá hạn.'],37:['Xem Tết này ai hợp tuổi xông nhà mình, nhờ trước kẻo muộn.'],36:['Nhắc nhẹ những khoản cho vay, cuối năm ai cũng cần tiền.'],
- 35:['Khoản mình còn nợ ai thì trả dần từ bây giờ.'],34:['Giặt chăn màn, rèm cửa vào ngày có nắng.'],33:['Hẹn thợ cắt tóc sớm, sát Tết rất đông.'],32:['Xem vận năm mới của mình có gì cần để ý.','nam','Xem vận năm'],
+ 35:['Khoản mình còn nợ ai thì trả dần từ bây giờ.'],34:['Giặt chăn màn, rèm cửa vào ngày có nắng.'],33:['Hẹn thợ cắt tóc sớm, sát Tết rất đông.'],32:['Xem vận năm mới của mình có gì cần để ý.','nam','Xem từng tháng'],
  31:['Sắm quần áo Tết cho trẻ con trước.'],30:['Còn chừng một tháng. Viết ba việc muốn xong trước Tết.'],29:['Gọi điện cho một người lâu rồi chưa hỏi thăm.'],28:['Dọn góc làm việc, bỏ giấy tờ cũ không cần.'],
  27:['Đặt trước gạo nếp, lá dong, giò chả.'],26:['Thay bóng đèn, lau quạt, lau cửa kính.'],25:['Nghĩ sẵn câu trả lời cho họ hàng.'],24:['Xem ngày tốt để tất niên, mời anh em.','ngay','Xem ngày tốt'],
  23:['Dọn một góc nhà mà cả năm chưa đụng tới.'],22:['Mua bao lì xì và chuẩn bị tiền mới.'],21:['Sắp xếp thăm mộ ông bà, tổ tiên cuối năm.','khan','Xem hướng dẫn cúng'],20:['Làm hòa với người mình đang giận, để năm cũ ở lại.'],

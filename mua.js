@@ -1,9 +1,9 @@
 'use strict';
 /* Mở khóa theo tháng. Mua qua CH Play kiểu trả trước: hết tháng thì dừng, không tự trừ tiền.
-   tuvi: Tử vi trọn đời (hôm nay miễn phí; ngày khác, theo năm, lá số phải mở). vannam: chi tiết từng tháng ở Vận năm. full: cả hai */
-const GOI={tuvi:{ten:'Tử vi trọn đời',gia:'99.000đ',co:['Xem trước 30 ngày tới','Xem từng năm, đủ mọi giai đoạn','Lá số 12 cung và lời luận từng cung']},
- vannam:{ten:'Vận năm',gia:'99.000đ',co:['Chi tiết đủ 12 tháng','May hay xấu, vì sao','Nên làm, nên tránh về công việc, tiền bạc, tình cảm, sức khỏe']},
- full:{ten:'Toàn bộ chức năng',gia:'149.000đ',co:['Tử vi trọn đời và Vận năm','Rẻ hơn mua lẻ hai gói 49.000đ']}};
+   tuvi: Tử vi trọn đời (hôm nay và năm namVan miễn phí; ngày khác, năm khác, lá số phải mở). vannam: chi tiết từng tháng ở phần Theo tháng. full: cả hai */
+const GOI={tuvi:{ten:'Tử vi trọn đời',gia:'99.000đ',co:['Lá số 12 cung, tổng quát cả đời','Xem trước 30 ngày tới','Xem từng năm tới khoảng 100 tuổi']},
+ vannam:{ten:'Theo tháng',gia:'99.000đ',co:['Chi tiết đủ 12 tháng','May hay xấu, vì sao','Nên làm, nên tránh về công việc, tiền bạc, tình cảm, sức khỏe']},
+ full:{ten:'Toàn bộ chức năng',gia:'149.000đ',co:['Lá số, theo ngày, theo tháng, theo năm','Rẻ hơn mua lẻ hai gói 49.000đ']}};
 const KHOACHU='3d018d233c4042c652ea844e8c9882f91f6549c043ff5449bcdaff580bf6e41b',ONGAY=864e5;
 const MUA={goi:{},gia:{},san:false,chu:false,co:!!(window.May&&window.May.mua)};
 const nhanMua=s=>{try{const o=typeof s==='string'?JSON.parse(s):s;MUA.goi=o.goi||{};MUA.gia=o.gia||{};MUA.san=!!o.san}catch(e){/* giữ như cũ */}};
@@ -11,7 +11,7 @@ if(MUA.co)nhanMua(window.May.quyen());else if(!(window.May&&window.May.du))try{M
 /* chưa hỏi được CH Play thì cho dùng thêm 2 ngày sau hạn, tránh khóa oan người đã trả tiền */
 const goiCon=k=>!!(MUA.goi[k]&&MUA.goi[k].het+2*ONGAY>Date.now()),coQuyen=k=>MUA.chu||goiCon('full')||goiCon(k);
 const giaGoi=k=>MUA.gia[k]||GOI[k].gia,ngayHan=t=>{const d=new Date(t+7*36e5);return `${d.getUTCDate()}/${d.getUTCMonth()+1}/${d.getUTCFullYear()}`};
-const conHan=t=>Math.ceil((t-Date.now())/ONGAY),tenGoi=k=>k==='vannam'?'Vận năm '+namVan():GOI[k].ten;
+const conHan=t=>Math.ceil((t-Date.now())/ONGAY),tenGoi=k=>k==='vannam'?'Theo tháng '+namVan():GOI[k].ten;
 const oKhoa=(c=16)=>svg('svg',{viewBox:'0 0 24 24',width:c,height:c,class:'okhoa','aria-hidden':'true'},svg('path',{d:'M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2.500 0h7V8a3.500 3.500 0 0 0-7 0z',fill:'currentColor'}));
 /* thẻ hiện ở chỗ nội dung bị khóa */
 const theKhoa=(k,t,loi)=>tao('div',{class:'khoi thekhoa'},tao('i',{class:'vongkhoa'},oKhoa(30)),tao('h2',{},t),tao('p',{},loi),tao('ul',{},GOI[k].co.map(x=>tao('li',{},x))),tao('button',{class:'nut',onclick:()=>moMua(k)},`Mở khóa, ${giaGoi(k)}/tháng`),tao('p',{class:'nhat'},'Mua tháng nào dùng tháng đó, không tự động trừ tiền.'));
