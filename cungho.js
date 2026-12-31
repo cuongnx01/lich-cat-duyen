@@ -16,9 +16,10 @@ const tenNoi=()=>gonChu(CH.ten)||ND_HO.NOI[CH.noi][0];
 const canhHo=(o={})=>{const s=saoHo();return HV.dom(CANHLE.ve({noi:CH.noi,dem:CH.dem,do:[...CH.do],tt:[...CH.tt],nen_:s?ND_CUNG.SAO[s][2]:9,nhan:`${dHo().ten}, ${tenNoi()}, ${CH.do.size} món lễ`,...o}))};
 
 /* ---- Lời khấn: thêm câu đọc thay và câu báo nơi bày lễ ---- */
+const cauNoi=()=>gonChu(CH.ten)?{t:`Lễ xin được bày tại ${gonChu(CH.ten)}.`,r:1}:{t:ND_HO.NOI[CH.noi][1]};
 function cauHo(){
- const d=dHo(),q=D.khan,a=L.am(ngayHo()),s=saoHo(),noi=gonChu(CH.ten)?{t:`Lễ xin được bày tại ${gonChu(CH.ten)}.`,r:1}:{t:ND_HO.NOI[CH.noi][1]},thay={t:ND_HO.THAY};
- const r=CH.bai.startsWith('r-')&&(D.khanrieng||[]).find(x=>'r-'+x.id===CH.bai);if(r)return [thay,noi,...cauRieng(r)];
+ const d=dHo(),q=D.khan,a=L.am(ngayHo()),s=saoHo(),noi=cauNoi(),thay={t:ND_HO.THAY};
+ const r=CH.bai.startsWith('r-')&&(D.khanrieng||[]).find(x=>'r-'+x.id===CH.bai);if(r)return [thay,noi,...cauRieng(r,a)];
  const chen=c=>{c.splice(2,0,thay);const i=c.findIndex(x=>x.t===cauDip(d));c.splice(i+1,0,noi);return c},ai=d.ai==='to'?'to':CH.bai==='to'?'to':'than';
  return d.ai==='hai'&&CH.bai!=='than'&&CH.bai!=='to'?[...chen(baiKhan(d,'than',a,q,s)),...baiKhan(d,'to',a,q,s)]:chen(baiKhan(d,ai,a,q,s))}
 
@@ -51,7 +52,7 @@ function buocBai(){
  if(CH.bai.startsWith('r-')&&!r.some(x=>'r-'+x.id===CH.bai))CH.bai=d.ai==='hai'?'hai':'than';veB();
  const o=(k,t,ph)=>{const e=so(ph,q[k],120);e.inputMode='text';e.oninput=()=>{q[k]=e.value;luu();veB();NGHE.doi()};return tao('label',{class:'o1'},tao('span',{},t),e)},dt=L.duong(ngayHo()),nd=tao('input',{type:'date',value:`${dt.y}-${s2(dt.m)}-${s2(dt.d)}`,'aria-label':'Ngày làm lễ',onchange:()=>{const [y,mm,dd]=nd.value.split('-').map(Number),x=L.hopLe(dd,mm,y)?L.jd(dd,mm,y):0;if(!x||!L.trong(x))return bao('Ngày này ngoài phạm vi của lịch.');CH.ngay=x;giuCuon(veHoLe)}}),
   mau=d.ai==='hai'?[['hai','Thần linh và gia tiên'],['than','Chỉ thần linh'],['to','Chỉ gia tiên']]:[[d.ai==='to'?'to':'than','Bài mẫu của lễ']];
- return [d.sao?theSaoHan():null,tao('div',{class:'khoi'},tao('h2',{},'Chọn bài khấn'),tao('div',{class:'chonbai',role:'radiogroup','aria-label':'Chọn bài khấn'},[...mau,...r.map(x=>['r-'+x.id,x.ten])].map(([k,t])=>tao('button',{role:'radio','aria-checked':String(k===CH.bai),onclick:()=>{CH.bai=k;giuCuon(veHoLe)}},tao('b',{},t),k.startsWith('r-')?tao('span',{class:'nhat'},'Tự viết'):null))),tao('button',{class:'nut phu',style:'margin-top:12px',onclick:()=>{NGHE.dung();CH.sua={id:'',ten:d.ten,loi:'',le:d.id};veHoLe();dauTrang();giuLui()}},'Tự viết bài khác')),
+ return [d.sao?theSaoHan():null,tao('div',{class:'khoi'},tao('h2',{},'Chọn bài khấn'),tao('div',{class:'chonbai',role:'radiogroup','aria-label':'Chọn bài khấn'},[...mau,...r.map(x=>['r-'+x.id,x.ten])].map(([k,t])=>tao('button',{role:'radio','aria-checked':String(k===CH.bai),onclick:()=>{CH.bai=k;giuCuon(veHoLe)}},tao('b',{},t),k.startsWith('r-')?tao('span',{class:'nhat'},'Tự viết'):null))),tao('div',{class:'hang',style:'margin-top:12px'},[['Sửa lời này',()=>{const x=r.find(z=>'r-'+z.id===CH.bai);/* bài mẫu: bỏ hai câu app tự thêm lúc cúng hộ */return x?{...x}:{id:'',ten:d.ten+' (đã sửa)',loi:cauHo().filter(c=>c.t!==ND_HO.THAY&&c.t!==cauNoi().t).map(c=>c.t).join('\n'),le:d.id}}],['Tự viết bài khác',()=>({id:'',ten:d.ten,loi:'',le:d.id})]].map(([t,s])=>tao('button',{class:'nut phu',onclick:()=>{NGHE.dung();CH.sua=s();veHoLe();dauTrang();giuLui()}},t)))),
   tao('div',{class:'khoi'},nutChu('Lời sẽ đọc'),bai),
   tao('div',{class:'khoi'},tao('h2',{},'Lễ cho ai'),o('ten','Họ và tên gia chủ','Nguyễn Văn An'),o('ho','Họ của nhà mình','Nguyễn'),o('cho','Địa chỉ','Số nhà, phường, tỉnh'),(d.them||[]).map(([k,t,ph])=>o(k,t,ph)),tao('label',{class:'o1'},tao('span',{},'Ngày làm lễ'),nd),tao('p',{class:'nhat',style:'margin:0'},'Để trống thì đọc bài mẫu. Thông tin chỉ nằm trong máy.')),
   NGHE.khung(cauHo,bai),nutTiep('Tiếp: làm lễ')]}
@@ -79,7 +80,7 @@ function buocLam(){
 
 function veHoLe(){
  const g=$('#cungho');if(muc==='cungho')capTren();if(!D.khan)D.khan={ten:'',ho:'',cho:''};if(CH.b&&!dHo())CH.b=0;if(!coMang())return g.replaceChildren(thieuMang());
- if(CH.sua)return g.replaceChildren(...trangViet(CH.sua,tao('div',{class:'dautrang'},tao('button',{'aria-label':'Quay lại',onclick:luiHo},'‹'),tao('h1',{},'Văn khấn mới')),id=>{CH.sua=null;CH.bai='r-'+id;veHoLe();dauTrang()}));
+ if(CH.sua)return g.replaceChildren(...trangViet(CH.sua,tao('div',{class:'dautrang'},tao('button',{'aria-label':'Quay lại',onclick:luiHo},'‹'),tao('h1',{},CH.sua.loi?'Sửa văn khấn':'Văn khấn mới')),id=>{CH.sua=null;CH.bai='r-'+id;veHoLe();dauTrang()}));
  g.replaceChildren(...[dauHo(),...[buocLe,buocNoi,buocSam,buocBai,buocLam][CH.b]()].flat().filter(Boolean))}
 
 /* ---- Ảnh lưu lại ---- */

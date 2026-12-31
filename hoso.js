@@ -1,5 +1,5 @@
 'use strict';
-/* Hồ sơ của chính người dùng: nhập 4 bước, bắt buộc đủ. v: dữ liệu thô đang nhập; D.toi: hồ sơ đã xong; D.nhap: bản đang nhập dở */
+/* Hồ sơ của chính người dùng: nhập 4 bước. Bước 1 (bản thân) bắt buộc đủ; bước 2, 3, 4 bỏ trống được, nhưng ô nào đã điền thì phải hợp lý. v: dữ liệu thô đang nhập; D.toi: hồ sơ đã xong; D.nhap: bản đang nhập dở */
 const KHUNG=[['k0a','Tý, 0h–1h'],...Array.from({length:11},(_,i)=>['k'+(i+1),`${LICH.CHI[i+1]}, ${i*2+1}h–${i*2+3}h`]),['k0b','Tý, 23h–24h']];
 const QH={bo:['Bố','nam'],me:['Mẹ','nu'],vo:['Vợ','nu'],chong:['Chồng','nam'],anh:['Anh','nam'],chi:['Chị','nu'],emt:['Em trai','nam'],emg:['Em gái','nu'],cont:['Con trai','nam'],cong:['Con gái','nu']};
 const TENBUOC=['','Bản thân','Hôn nhân','Gia đình','Công việc'];
@@ -18,18 +18,23 @@ const laNho=v=>{const r=doNgay(v.ngay);return r.j!==undefined&&tuoiThat(r.j)<18}
 function loiNguoi(v){if(!v.gt)return 'Chọn giới tính.';const r=doNgay(v.ngay);if(r.loi)return 'Ngày sinh: '+r.loi;if(r.j>LICH.bayGio().j)return 'Ngày sinh đang ở tương lai.';if(!v.gio)return 'Chọn giờ sinh, hoặc chọn "Không nhớ".';if(v.gio==='gio'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.gp))return 'Nhập giờ phút sinh.';return v.gio==='gio'||v.gio==='khong'||KHUNG.some(k=>k[0]===v.gio)?'':'Chọn lại giờ sinh.'}
 const gioLuu=v=>v.gio==='khong'?'':v.gio==='gio'?v.gp:v.gio;
 function loiBuoc(v,b){const L=LICH,nay=L.bayGio().j,yn=L.duong(nay).y,sinh=doNgay(v.ngay),namSinh=sinh.j===undefined?0:L.am(sinh.j).y;
- const nam=(s,ai,tu=1850)=>{const y=nguyen(s);return isNaN(y)?`Nhập năm sinh của ${ai}.`:y<tu||y>yn?`Năm sinh của ${ai} chưa đúng.`:''};
+ const nam=(s,ai,tu=1850)=>{if(!String(s).trim())return '';const y=nguyen(s);return isNaN(y)?`Năm sinh của ${ai} chưa đúng.`:y<tu||y>yn?`Năm sinh của ${ai} chưa đúng.`:''};
  if(b===1)return v.ten.trim()?loiNguoi(v):'Nhập tên.';
- if(b===2){if(!ND_HC.hn[v.hn])return 'Chọn tình trạng hôn nhân.';if(laNho(v))return v.hn==='docthan'?'':'Dưới 18 tuổi thì chọn Độc thân.';
-  for(const [k,o,t] of [['kethon','cuoi','kết hôn'],['lyhon','lyhon','ly hôn']])if(v.hn===k){const y=nguyen(v[o]);if(isNaN(y))return `Nhập năm ${t}.`;if(y>yn)return `Năm ${t} đang ở tương lai.`;if(y-namSinh<14)return `Năm ${t} sớm quá so với năm sinh, kiểm tra lại.`}
-  if(v.hn==='yeu'||v.hn==='timhieu'){if(!['nam','nu'].includes(v.ban.gt))return 'Chọn giới tính của đối phương.';const e=nam(v.ban.nam,'đối phương');if(e)return e;if(yn-nguyen(v.ban.nam)<18)return 'Phần này chỉ dành cho khi cả hai từ 18 tuổi.'}return ''}
- if(b===3){for(const [k,t] of [['bo','bố'],['me','mẹ']]){if(!['song','mat','kr'].includes(v[k].tt))return `Chọn tình trạng của ${t}.`;if(v[k].tt!=='kr'){const e=nam(v[k].nam,t);if(e)return e;if(namSinh-nguyen(v[k].nam)<10)return `Năm sinh của ${t} chưa hợp với năm sinh của mình.`}}
-  if(v.hn==='kethon'){if(!['vo','chong'].includes(v.bc.qh))return 'Chọn vợ hoặc chồng.';const t=QH[v.bc.qh][0].toLowerCase(),e=nam(v.bc.nam,t);if(e)return e;if(yn-nguyen(v.bc.nam)<18)return `Năm sinh của ${t} chưa đúng.`}
-  for(const [k,t,ds] of [['ace','anh, chị, em',['anh','chi','emt','emg']],...(laNho(v)?[]:[['con','con',['cont','cong']]])]){const o=v[k];if(!['co','khong'].includes(o.co))return `Chọn có hay không có ${t}.`;if(o.co==='khong')continue;if(!o.ds.length)return `Thêm ít nhất một người ở phần ${t}.`;
-   for(const p of o.ds){if(!ds.includes(p.qh))return `Chọn quan hệ ở phần ${t}.`;const q=QH[p.qh][0].toLowerCase(),e=nam(p.nam,q);if(e)return e;const y=nguyen(p.nam);if((k==='con'&&y-namSinh<10)||(['anh','chi'].includes(p.qh)&&y>namSinh)||(p.qh.startsWith('em')&&y<namSinh))return `Năm sinh của ${q} chưa hợp với năm sinh của mình.`}}return ''}
- return ND_HC.viec[v.viec]?'':'Chọn tình trạng công việc.'}
+ if(b===2){if(!ND_HC.hn[v.hn])return '';if(laNho(v))return v.hn==='docthan'?'':'Dưới 18 tuổi thì chọn Độc thân.';
+  for(const [k,o,t] of [['kethon','cuoi','kết hôn'],['lyhon','lyhon','ly hôn']])if(v.hn===k&&v[o].trim()){const y=nguyen(v[o]);if(isNaN(y))return `Năm ${t} chưa đúng.`;if(y>yn)return `Năm ${t} đang ở tương lai.`;if(y-namSinh<14)return `Năm ${t} sớm quá so với năm sinh, kiểm tra lại.`}
+  if(v.hn==='yeu'||v.hn==='timhieu'){const e=nam(v.ban.nam,'đối phương');if(e)return e;if(yn-nguyen(v.ban.nam)<18)return 'Phần này chỉ dành cho khi cả hai từ 18 tuổi.'}return ''}
+ if(b===3){for(const [k,t] of [['bo','bố'],['me','mẹ']]){if(v[k].tt==='song'||v[k].tt==='mat'){const e=nam(v[k].nam,t);if(e)return e;if(namSinh-nguyen(v[k].nam)<10)return `Năm sinh của ${t} chưa hợp với năm sinh của mình.`}}
+  if(v.hn==='kethon'){if(!['vo','chong'].includes(v.bc.qh)){if(v.bc.nam.trim())return 'Chọn vợ hoặc chồng.'}else{const t=QH[v.bc.qh][0].toLowerCase(),e=nam(v.bc.nam,t);if(e)return e;if(yn-nguyen(v.bc.nam)<18)return `Năm sinh của ${t} chưa đúng.`}}
+  for(const [k,t,ds] of [['ace','anh, chị, em',['anh','chi','emt','emg']],...(laNho(v)?[]:[['con','con',['cont','cong']]])]){const o=v[k];if(o.co!=='co')continue;
+   for(const p of o.ds){if(!p.qh&&!p.nam.trim())continue;if(!ds.includes(p.qh))return `Chọn quan hệ ở phần ${t}.`;const q=QH[p.qh][0].toLowerCase(),e=nam(p.nam,q);if(e)return e;const y=nguyen(p.nam);if((k==='con'&&y-namSinh<10)||(['anh','chi'].includes(p.qh)&&y>namSinh)||(p.qh.startsWith('em')&&y<namSinh))return `Năm sinh của ${q} chưa hợp với năm sinh của mình.`}}return ''}
+ return ''}
+/* phần không bắt buộc: các ô của từng bước, để bỏ qua hoặc xóa trắng */
+const OBUOC={2:['hn','cuoi','lyhon','ban'],3:['bo','me','bc','ace','con'],4:['viec']},LUUYDU='Điền đầy đủ thì lá số tử vi càng chính xác.';
+const xoaBuoc=(v,b)=>{const m=vMoi();for(const k of OBUOC[b]||[])v[k]=m[k]};
+/* bước này đã điền gì chưa */
+const coBuoc=(v,b)=>b===2?!!ND_HC.hn[v.hn]:b===4?!!ND_HC.viec[v.viec]:!!(v.bo.tt||v.me.tt||v.ace.co||v.con.co||v.bc.qh);
 const buocLoi=v=>[1,2,3,4].find(b=>loiBuoc(v,b))||0;
-function dungHoSo(v,id){const t=LICH.duong(doNgay(v.ngay).j),ten=v.ten.trim().replace(/\s+/g,' ');v.ten=ten;return {id:id||Date.now().toString(36),ten,goi:ten.split(' ').pop(),d:t.d,m:t.m,y:t.y,gt:v.gt,gio:gioLuu(v),v}}
+function dungHoSo(v,id){for(const k of ['ace','con'])if(v[k].co==='co'){v[k].ds=v[k].ds.filter(p=>p.qh||p.nam.trim());if(!v[k].ds.length)v[k].co=''}const t=LICH.duong(doNgay(v.ngay).j),ten=v.ten.trim().replace(/\s+/g,' ');v.ten=ten;return {id:id||Date.now().toString(36),ten,goi:ten.split(' ').pop(),d:t.d,m:t.m,y:t.y,gt:v.gt,gio:gioLuu(v),v}}
 /* Hồ sơ cũ (nhiều người, bản 1.4 trở về trước) thành bản nhập dở */
 const tuCu=(h,v)=>Object.assign(v,{ten:h.ten,gt:h.gt,ngay:{k:'d',d:String(h.d),m:String(h.m),y:String(h.y),nh:''},gio:h.gio===''?'':h.gio.includes(':')?'gio':h.gio,gp:h.gio.includes(':')?h.gio:''});
 function chuyenCu(d){if(Array.isArray(d.hoso)&&d.hoso.length&&!d.toi&&!d.nhap){d.cu=d.hoso;d.nhap={b:1,sua:false,v:tuCu(d.hoso.find(h=>h.id===d.dang)||d.hoso[0],vMoi())};(d.huong||[]).forEach(h=>{const p=d.cu.find(x=>x.id===h.hs);if(d.cu.length>1&&p&&p.id!==d.dang)h.ten=(h.ten+' ('+p.ten+')').slice(0,60)})}delete d.hoso;delete d.dang;delete d.ky;if(d.toi)d.toi.v=sach(vMoi(),vCu(d.toi.v));if(d.nhap){d.nhap.v=sach(vMoi(),vCu(d.nhap.v));d.nhap.b=Math.min(d.nhap.b,4)}return d}
@@ -37,9 +42,9 @@ function chuyenCu(d){if(Array.isArray(d.hoso)&&d.hoso.length&&!d.toi&&!d.nhap){d
 const hs=()=>D.toi;
 const gioCua=h=>h.gio===''?null:h.gio.includes(':')?+h.gio.split(':')[0]:h.gio==='k0a'?0:h.gio==='k0b'?23:+h.gio.slice(1)*2;
 /* Người thân dùng để xem tuổi. caMat: lấy cả người đã mất */
-function nguoiNha(p,caMat){const v=p.v,r=[],them=(id,qh,nam,mat)=>{if(!mat||caMat)r.push({id,qh,ten:QH[qh][0],nam:+nam,gt:QH[qh][1],mat:!!mat})};
- if(v.hn==='kethon')them('bc',v.bc.qh,v.bc.nam);if((v.hn==='yeu'||v.hn==='timhieu')&&!laNho(v))r.push({id:'ban',qh:'ban',ten:v.hn==='yeu'?'Người yêu':'Người đang tìm hiểu',nam:+v.ban.nam,gt:v.ban.gt,mat:false});
- for(const k of ['bo','me'])if(v[k].tt!=='kr')them(k,k,v[k].nam,v[k].tt==='mat');if(v.ace.co==='co')v.ace.ds.forEach((x,i)=>them('ace'+i,x.qh,x.nam,x.mat));if(v.con.co==='co'&&!laNho(v))v.con.ds.forEach((x,i)=>them('con'+i,x.qh,x.nam,x.mat));
+function nguoiNha(p,caMat){const v=p.v,r=[],them=(id,qh,nam,mat)=>{if(QH[qh]&&+nam>0&&(!mat||caMat))r.push({id,qh,ten:QH[qh][0],nam:+nam,gt:QH[qh][1],mat:!!mat})};
+ if(v.hn==='kethon')them('bc',v.bc.qh,v.bc.nam);if((v.hn==='yeu'||v.hn==='timhieu')&&!laNho(v)&&+v.ban.nam>0&&v.ban.gt)r.push({id:'ban',qh:'ban',ten:v.hn==='yeu'?'Người yêu':'Người đang tìm hiểu',nam:+v.ban.nam,gt:v.ban.gt,mat:false});
+ for(const k of ['bo','me'])if(v[k].tt==='song'||v[k].tt==='mat')them(k,k,v[k].nam,v[k].tt==='mat');if(v.ace.co==='co')v.ace.ds.forEach((x,i)=>them('ace'+i,x.qh,x.nam,x.mat));if(v.con.co==='co'&&!laNho(v))v.con.ds.forEach((x,i)=>them('con'+i,x.qh,x.nam,x.mat));
  r.forEach(a=>{if(r.filter(b=>b.ten===a.ten).length>1)a.so=true});r.forEach(a=>{if(a.so)a.ten+=' '+a.nam});return r}
 
 /* ---- Màn nhập ---- */
@@ -83,8 +88,9 @@ function veNhap(){soTen=0;const {b,v,sua}=D.nhap,loi=tao('p',{class:'loi',role:'
   const k=buocLoi(v);if(k){D.nhap.b=k;luu();veHo();$('main').scrollTop=0;const l=$('#ho .loi');l.textContent=loiBuoc(v,k);return}
   D.toi=dungHoSo(v,D.toi&&D.toi.id);D.nhap=null;delete D.cu;luu();capNhac();veHo();$('main').scrollTop=0;bao(sua?'Đã lưu.':'Xong hồ sơ. Mở danh mục, vào Tử vi là xem được.')};
  tenRieng=sua?'Sửa: '+TENBUOC[b]:'';if(muc==='ho')capTren();$('#ho').replaceChildren(sua?'':tao('div',{class:'tiendo',role:'img','aria-label':`Bước ${b} trên 4`},[1,2,3,4].map(i=>tao('i',{class:i<=b?'roi':''}))),
-  tao('div',{class:'khoi'},sua?null:tao('h2',{},`Bước ${b}/4: ${TENBUOC[b]}`),thanBuoc(v,b),loi,tao('div',{class:'hang'},sua||b>1?tao('button',{class:'nut phu',onclick:()=>{if(sua)return boSua();D.nhap.b--;luu();veHo();$('main').scrollTop=0}},sua?'Bỏ sửa':'Quay lại'):null,tao('button',{class:'nut',onclick:tiep},sua||b===4?'Lưu':'Tiếp tục'))),
-  tao('p',{class:'nhat',style:'margin:14px 4px 0'},'Nhập đủ 4 phần là xem được luận giải cho bản thân. '+(sua?'':'Thoát giữa chừng vẫn còn phần đã nhập. ')+'Thông tin chỉ nằm trong máy này, không gửi đi đâu.'))}
+  tao('div',{class:'khoi'},sua?null:tao('h2',{},`Bước ${b}/4: ${TENBUOC[b]}`),b>1?tao('div',{class:'bao',style:'margin:0 0 14px'},tao('b',{},'Không bắt buộc, bỏ qua cũng được. '),'Lưu ý: '+LUUYDU):null,thanBuoc(v,b),loi,tao('div',{class:'hang'},sua||b>1?tao('button',{class:'nut phu',onclick:()=>{if(sua)return boSua();D.nhap.b--;luu();veHo();$('main').scrollTop=0}},sua?'Bỏ sửa':'Quay lại'):null,tao('button',{class:'nut',onclick:tiep},sua||b===4?'Lưu':'Tiếp tục')),
+   b>1?tao('button',{class:'nut phu',style:'margin-top:9px',onclick:()=>{xoaBuoc(v,b);if(sua){luu();veLai();return}tiep()}},sua?'Xóa trắng phần này':'Bỏ qua phần này'):null),
+  tao('p',{class:'nhat',style:'margin:14px 4px 0'},(b===1?'Phần này cần điền hết. Ba phần sau không bắt buộc. ':'')+(sua?'':'Thoát giữa chừng vẫn còn phần đã nhập. ')+'Thông tin chỉ nằm trong máy này, không gửi đi đâu.'))}
 
 /* ---- Màn xem ---- */
 function chiTiet(h){const j=L.jd(h.d,h.m,h.y),n=L.ngay(j),na=L.napAm(n.am.y),gi=gioCua(h),nay=L.am(L.bayGio().j),r=[['Giới tính',h.gt==='nam'?'Nam':'Nữ'],['Ngày sinh',`${n.thu}, ${ngayChu(h)}`],['Âm lịch',`${n.am.d}/${n.am.m}${n.am.nhuan?' nhuận':''} năm ${n.ccNam}`],['Giờ sinh',gi===null?'Không nhớ':h.gio.includes(':')?h.gio+', giờ '+L.CHI[L.chiGio(gi)]:KHUNG.find(k=>k[0]===h.gio)[1]],['Tuổi âm (tuổi mụ)',nay.y-n.am.y+1+' tuổi'],['Mệnh',`${na.hanh} (${na.ten})`],['Cung phi',`${cungPhi(h)}, ${ND_PT.cung[cungPhi(h)][1]}`],['Can Chi ngày sinh',L.cc(L.canNgay(gi===23?j+1:j),L.chiNgay(gi===23?j+1:j))]],gc=[];
@@ -96,13 +102,13 @@ function chiTiet(h){const j=L.jd(h.d,h.m,h.y),n=L.ngay(j),na=L.napAm(n.am.y),gi=
  return {r,gc}}
 function veHo(){if(D.nhap)return veNhap();
  tenRieng='';if(muc==='ho')capTren();const p=hs(),g=[];
- if(!p)g.push(tao('div',{class:'khoi'},tao('p',{style:'margin:0 0 10px'},'Nhập một lần, gồm 4 phần: bản thân, hôn nhân, gia đình, công việc. Sau đó các mục luận giải, chọn ngày, phong thủy tự xem theo hồ sơ này.'),tao('p',{style:'margin:0 0 14px'},'Thông tin chỉ nằm trong máy này.'),tao('button',{class:'nut',onclick:batDau},'Bắt đầu nhập')));
+ if(!p)g.push(tao('div',{class:'khoi'},tao('p',{style:'margin:0 0 10px'},'Nhập một lần, các mục luận giải, chọn ngày, phong thủy tự xem theo hồ sơ này. Phần bản thân cần điền hết. Hôn nhân, gia đình, công việc không bắt buộc.'),tao('p',{class:'bao',style:'margin:0 0 10px'},'Lưu ý: '+LUUYDU),tao('p',{style:'margin:0 0 14px'},'Thông tin chỉ nằm trong máy này.'),tao('button',{class:'nut',onclick:batDau},'Bắt đầu nhập')));
  else{const v=p.v,c=chiTiet(p),nha=nguoiNha(p,true),phan=(b,ten,r,...x)=>tao('div',{class:'khoi'},tao('div',{class:'dau2'},tao('h2',{},ten),tao('button',{class:'x','aria-label':'Sửa phần '+TENBUOC[b],onclick:()=>suaBuoc(b)},'Sửa')),tao('div',{class:'hai',style:'gap:8px 12px'},r.flatMap(([a,z])=>[tao('span',{},a),tao('b',{},z)])),...x);
-  const hn=[['Tình trạng',ND_HC.hn[laNho(v)?'docthan':v.hn]]];if(v.hn==='kethon')hn.push(['Năm kết hôn',v.cuoi]);if(v.hn==='lyhon')hn.push(['Năm ly hôn',v.lyhon]);const nb=nha.find(x=>x.id==='ban');if(nb)hn.push(['Đối phương',`${nb.gt==='nam'?'Nam':'Nữ'}, sinh ${nb.nam}, tuổi ${L.CHI[L.chiNam(nb.nam)]}`]);
-  const yn=L.duong(L.bayGio().j).y,ng=nha.filter(x=>x.id!=='ban').map(x=>[x.ten.replace(/ \d+$/,''),`${x.nam}, tuổi ${L.CHI[L.chiNam(x.nam)]}, `+(x.mat?'đã mất':`${yn-x.nam} tuổi`)]);for(const [k,t] of [['bo','Bố'],['me','Mẹ']])if(v[k].tt==='kr')ng.push([t,'Không rõ']);if(v.ace.co==='khong')ng.push(['Anh, chị, em','Không có']);if(!laNho(v)&&v.con.co==='khong')ng.push(['Con cái','Chưa có']);
-  
-  g.push(phan(1,p.ten,c.r,c.gc.map(t=>tao('div',{class:'bao'},t))),phan(2,'Hôn nhân',hn),phan(3,'Gia đình',ng),phan(4,'Công việc',[['Tình trạng',ND_HC.viec[v.viec]]]))}
- $('#ho').replaceChildren(...g)}
+  const CHUAN='chưa điền năm sinh',hn=coBuoc(v,2)?[['Tình trạng',ND_HC.hn[laNho(v)?'docthan':v.hn]]]:[];if(v.hn==='kethon'&&v.cuoi)hn.push(['Năm kết hôn',v.cuoi]);if(v.hn==='lyhon'&&v.lyhon)hn.push(['Năm ly hôn',v.lyhon]);const nb=nha.find(x=>x.id==='ban');if(nb)hn.push(['Đối phương',`${nb.gt==='nam'?'Nam':'Nữ'}, sinh ${nb.nam}, tuổi ${L.CHI[L.chiNam(nb.nam)]}`]);
+  const yn=L.duong(L.bayGio().j).y,ng=nha.filter(x=>x.id!=='ban').map(x=>[x.ten.replace(/ \d+$/,''),`${x.nam}, tuổi ${L.CHI[L.chiNam(x.nam)]}, `+(x.mat?'đã mất':`${yn-x.nam} tuổi`)]);for(const [k,t] of [['bo','Bố'],['me','Mẹ']])if(v[k].tt==='kr')ng.push([t,'Không rõ']);else if(v[k].tt&&!(+v[k].nam>0))ng.push([t,(v[k].tt==='mat'?'Đã mất, ':'Còn sống, ')+CHUAN]);if(v.hn==='kethon'&&QH[v.bc.qh]&&!(+v.bc.nam>0))ng.push([QH[v.bc.qh][0],T1(CHUAN)]);for(const k of laNho(v)?['ace']:['ace','con'])if(v[k].co==='co')v[k].ds.forEach(x=>{if(QH[x.qh]&&!(+x.nam>0))ng.push([QH[x.qh][0],(x.mat?'Đã mất, ':'')+(x.mat?CHUAN:T1(CHUAN))])});if(v.ace.co==='khong')ng.push(['Anh, chị, em','Không có']);if(!laNho(v)&&v.con.co==='khong')ng.push(['Con cái','Chưa có']);
+  const trong=(b,ten,r)=>r.length?phan(b,ten,r):tao('div',{class:'khoi'},tao('div',{class:'dau2'},tao('h2',{},ten),tao('button',{class:'x','aria-label':'Điền phần '+TENBUOC[b],onclick:()=>suaBuoc(b)},'Điền')),tao('p',{class:'nhat',style:'margin:0'},'Chưa điền, không bắt buộc.')),o2=[[2,'Hôn nhân',hn],[3,'Gia đình',ng],[4,'Công việc',coBuoc(v,4)?[['Tình trạng',ND_HC.viec[v.viec]]]:[]]];
+  g.push(phan(1,p.ten,c.r,c.gc.map(t=>tao('div',{class:'bao'},t))),o2.some(x=>!x[2].length)?tao('p',{class:'bao'},'Lưu ý: '+LUUYDU):null,...o2.map(x=>trong(...x)))}
+ $('#ho').replaceChildren(...g.filter(Boolean))}
 
 /* ---- Cài đặt ---- */
 function veCaiDat(){const g=[];if(CN.co)g.push(khoiCn());
@@ -119,7 +125,7 @@ function veCaiDat(){const g=[];if(CN.co)g.push(khoiCn());
  $('#cd').replaceChildren(...g)}
 
 /* ---- Câu thêm theo hoàn cảnh của chính người dùng ---- */
-function hoanCanhCung(ten){const p=hs();if(!p)return '';const v=p.v;if(ten==='Phu Thê')return laNho(v)?'':ND_HC.cung[ten][v.hn]+' '+ND_HC.khuyenHn[v.hn];if(ten==='Quan Lộc')return (ND_HC.cung[ten][v.viec]+' '+ND_HC.khuyenViec[v.viec]).trim();
+function hoanCanhCung(ten){const p=hs();if(!p)return '';const v=p.v;if(ten==='Phu Thê')return laNho(v)||!coBuoc(v,2)?'':ND_HC.cung[ten][v.hn]+' '+ND_HC.khuyenHn[v.hn];if(ten==='Quan Lộc')return !coBuoc(v,4)?'':(ND_HC.cung[ten][v.viec]+' '+ND_HC.khuyenViec[v.viec]).trim();
  if(ten==='Phụ Mẫu'){const m=['bo','me'].filter(k=>v[k].tt==='mat');return m.length===2?'Bố mẹ đã mất: đọc phần này như nếp nhà và những điều mình được dạy.':m.length?`${QH[m[0]][0]} đã mất: đọc phần này cho cả lúc trước và bây giờ, và gần ${m[0]==='bo'?'mẹ':'bố'} hơn khi còn có thể.`:v.bo.tt==='song'&&v.me.tt==='song'?'Bố mẹ còn đủ: có dịp thì về thăm, gọi điện thường xuyên.':''}
  if(ten==='Tử Tức')return laNho(v)?'Còn nhỏ tuổi: đọc như chuyện các em và những gì mình làm ra.':v.con.co==='khong'?'Chưa có con: cung này còn nói về người trẻ quanh mình và việc mình gây dựng, không nói sẽ có con hay không.':'';
  if(ten==='Huynh Đệ')return v.ace.co==='khong'?'Không có anh chị em ruột: đọc cho anh em họ và bạn thân.':'';return ''}
