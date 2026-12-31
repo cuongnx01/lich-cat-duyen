@@ -86,7 +86,7 @@ function veNhap(){soTen=0;const {b,v,sua}=D.nhap,loi=tao('p',{class:'loi',role:'
  const tiep=()=>{const bao_=(t)=>{loi.textContent=t;loi.scrollIntoView({block:'center'})},e=loiBuoc(v,b);if(e)return bao_(e);
   if(!sua&&b<4){D.nhap.b++;luu();veHo();$('main').scrollTop=0;giuLui();return}
   const k=buocLoi(v);if(k){D.nhap.b=k;luu();veHo();$('main').scrollTop=0;const l=$('#ho .loi');l.textContent=loiBuoc(v,k);return}
-  D.toi=dungHoSo(v,D.toi&&D.toi.id);D.nhap=null;delete D.cu;luu();capNhac();veHo();$('main').scrollTop=0;bao(sua?'Đã lưu.':'Xong hồ sơ. Mở danh mục, vào Tử vi là xem được.')};
+  D.toi=dungHoSo(v,D.toi&&D.toi.id);D.nhap=null;delete D.cu;luu();capNhac();veHo();$('main').scrollTop=0;bao(sua?'Đã lưu.':'Xong hồ sơ. Mở danh mục, vào Tử vi trọn đời là xem được.')};
  tenRieng=sua?'Sửa: '+TENBUOC[b]:'';if(muc==='ho')capTren();$('#ho').replaceChildren(sua?'':tao('div',{class:'tiendo',role:'img','aria-label':`Bước ${b} trên 4`},[1,2,3,4].map(i=>tao('i',{class:i<=b?'roi':''}))),
   tao('div',{class:'khoi'},sua?null:tao('h2',{},`Bước ${b}/4: ${TENBUOC[b]}`),b>1?tao('div',{class:'bao',style:'margin:0 0 14px'},tao('b',{},'Không bắt buộc, bỏ qua cũng được. '),'Lưu ý: '+LUUYDU):null,thanBuoc(v,b),loi,tao('div',{class:'hang'},sua||b>1?tao('button',{class:'nut phu',onclick:()=>{if(sua)return boSua();D.nhap.b--;luu();veHo();$('main').scrollTop=0}},sua?'Bỏ sửa':'Quay lại'):null,tao('button',{class:'nut',onclick:tiep},sua||b===4?'Lưu':'Tiếp tục')),
    b>1?tao('button',{class:'nut phu',style:'margin-top:9px',onclick:()=>{xoaBuoc(v,b);if(sua){luu();veLai();return}tiep()}},sua?'Xóa trắng phần này':'Bỏ qua phần này'):null),

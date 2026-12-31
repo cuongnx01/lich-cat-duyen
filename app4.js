@@ -52,7 +52,7 @@ function theCuaBan(j){
 function choCon(){lgViec='cuoi';AI.ngay={f:{v:{ten:'',gt:'',ngay:nMoi(),gio:'khong',gp:''},nhac:'Nhập thông tin con, cháu sắp cưới. Năm sinh của người kia nhập ở bước sau.'}};sang('ngay')}
 const vaoLuan=k=>{lgMuc=k;AI.luan=hs()&&k!=='hop'?{p:{...hs(),toi:true}}:{};lgTab='ngay';lgNg=0;sang('luan')};
 const namVan=()=>{const a=L.am(L.bayGio().j);return Math.min(a.m>=10?a.y+1:a.y,L.NAM_CUOI)};
-const LOITAT={hop:()=>['Hợp nhau không?','Tình yêu, bạn bè, làm ăn','tc',()=>vaoLuan('hop')],nam:()=>['Vận năm '+namVan(),'Đủ 12 tháng','nam',()=>vaoLuan('nam')],tv:()=>['Lá số tử vi','12 cung, các giai đoạn','tv',()=>vaoLuan('tv')],
+const LOITAT={hop:()=>['Hợp nhau không?','Tình yêu, bạn bè, làm ăn','tc',()=>vaoLuan('hop')],nam:()=>['Vận năm '+namVan(),'Đủ 12 tháng','nam',()=>vaoLuan('nam')],tv:()=>['Tử vi trọn đời','12 cung, các giai đoạn','tv',()=>vaoLuan('tv')],
  ngay:()=>['Chọn ngày','Khai trương, ký kết, xây sửa','lich',()=>vaoMuc('ngay')],con:()=>['Cưới cho con cháu','Chọn ngày hợp hai tuổi','lich',choCon],khan:()=>['Rằm, mùng 1','Sắm lễ và văn khấn','nen',()=>vaoMuc('khan')],ban:()=>['Hướng nhà, ban công','Hướng hợp, cách khắc phục','ban',()=>vaoMuc('ban')]};
 const TATNHOM={nho:['hop','tv','ngay','khan'],tre:['hop','tv','nam','khan'],trung:['ngay','nam','ban','tv'],lon:['con','khan','nam','tv']};
 const HTAT={con:'con',khan:'khan',ban:'ban',ngay:'ngay'};
