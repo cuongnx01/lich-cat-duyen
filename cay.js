@@ -45,11 +45,11 @@ function veCay(){
 
 /* ---- Thông báo: nhắc tưới cây lúc 19:30. Android tự báo kể cả khi đóng app ---- */
 function datTin(){
- if(!(MAY&&MAY.henTin))return;if(D.nhactin===false)return MAY.henTin('[]');const o=[],nay=Date.now(),j=homNay();
+ if(!(MAY&&MAY.henTin))return;const han=tinHan();if(D.nhactin===false)return MAY.henTin(JSON.stringify(han));const o=[...han],nay=Date.now(),j=homNay();
  const c=cay();if(!c.chet){const la=c.n,bat=Math.max(c.tuoi+1,j);for(let n=0;n<7;n++){const x=bat+n,luc=(x-2440588)*864e5-7*36e5+(19*60+30)*6e4,conLa=la-n,trui=c.trui+Math.max(0,n-la);if(trui>TRUI)break;if(luc<=nay)continue;
   o.push({id:'cay-'+(n+1),luc,a:trui>=TRUI?'Cây phúc đã chết':conLa<=0&&trui===TRUI-1?'Cứu cây phúc hôm nay nhé':n?'Cây phúc đang rụng lá':'Tới giờ tưới cây phúc',b:trui>=TRUI?'Cây hết lá và 3 ngày không có nước. Vào trồng cây mới nhé.':conLa<=0?(trui===TRUI-1?'Hôm nay không tưới thì cây sẽ chết.':'Cây không còn lá nào, tưới để cây sống.'):n?`Cây còn ${conLa} lá lộc. Tưới một gáo là giữ được.`:'Hôm nay không tưới thì mai rụng 1 lá lộc.'})}}
  MAY.henTin(JSON.stringify(o.sort((a,b)=>a.luc-b.luc)))}
 const gioPhut=l=>{const d=new Date(l+7*36e5);return s2(d.getUTCHours())+':'+s2(d.getUTCMinutes())};
 const ngayGio=l=>{const j=Math.floor((l+7*36e5)/864e5)+2440588;return (j===homNay()?'Hôm nay':ngayChu(L.duong(j)))+' '+gioPhut(l)};
 function theViec(){const c=D.cay,o=[];if(c){const x=cay(),tt=tinhCay(x);if(tt==='chet'||!daTuoi(x))o.push(tao('button',{class:'muc',onclick:()=>sang('cay')},tao('i',{class:'icmon'},HV.dom(LAMVE.la('phongsinh'))),tao('div',{},tao('b',{},tt==='chet'?'Cây phúc đã chết':'Cây phúc đang chờ nước'),tao('span',{class:'nhat'},tt==='chet'?'Bấm để trồng cây mới':'Hôm nay có 1 gáo nước, bấm để tưới'))))}return o.length?tao('div',{class:'khoi'},tao('div',{class:'ds'},o)):null}
-window.moTin=id=>{if(/^cay-/.test(id))sang('cay')};
+window.moTin=id=>{if(/^han-/.test(id)){sang('caidat');moMua('');return}if(/^cay-/.test(id))sang('cay')};

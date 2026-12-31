@@ -112,7 +112,7 @@ function veHo(){if(D.nhap)return veNhap();
  $('#ho').replaceChildren(...g.filter(Boolean))}
 
 /* ---- Cài đặt ---- */
-function veCaiDat(){const g=[];if(CN.co)g.push(khoiCn());
+function veCaiDat(){const g=[];if(CN.co)g.push(khoiCn());g.push(khoiGoi());
  g.push(tao('div',{class:'khoi'},tao('h2',{},'Nền của app'),chonMot([['sang','Tranh Việt'],['toi','Đêm trăng'],['may','Theo máy']],D.nen||'sang',k=>{D.nen=k;luu();datNen();giuCuon(veCaiDat)},'nhom')));
  const gi=tao('input',{type:'time',value:D.gio,'aria-label':'Giờ nhắc',onchange:e=>{if(!e.target.value)return e.target.value=D.gio;D.gio=e.target.value;luu();datNhac()}});
  if(MAY)g.push(tao('div',{class:'khoi'},tao('h2',{},'Thông báo'),[['nhac','cknhac','Mỗi sáng: điểm ngày, việc nên làm, giờ tốt'],['nhacle','cknhacle','Mùng 1, Rằm: nhắc trước một ngày'],...(MAY.henTin?[['nhactin','cknhactin','Nhắc tưới cây phúc lúc 19:30']]:[])].map(([k,id,t])=>tao('label',{class:'gat'},t,tao('input',{type:'checkbox',id,checked:D[k],onchange:e=>{xinCho=k;if(e.target.checked)MAY.xinQuyen();else{D[k]=false;luu();k==='nhactin'?datTin():datNhac(true);veCaiDat()}}}))),D.nhac||D.nhacle?tao('label',{class:'o1',style:'margin:10px 0 0'},tao('span',{},'Giờ nhắc (giờ Việt Nam)'),gi):null));

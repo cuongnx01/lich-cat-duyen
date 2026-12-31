@@ -14,7 +14,7 @@ function veNay(huong){
  const to=canhNgay(n);vuot(to,doi);
  const tiet=n.tiet,hn=tiet.nay.j===J;
  const hg=nay?L.chiGio(bg.h):-1;
- g.replaceChildren(...[nay?theCai():'',to,
+ g.replaceChildren(...[nay?theCai():'',nay?theHan():null,to,
   theCuaBan(J),nay?theTet():'',!nay?tao('button',{class:'nut phu',style:'margin-top:14px',onclick:()=>{J=L.bayGio().j;veNay();capTren()}},'Về hôm nay'):'',nay?theViec():'',nay?loiTat():'',nay?sapToi():'',
   tao('div',{class:'khoi'},tao('h2',{},nay?'Chi tiết ngày hôm nay':'Chi tiết ngày này'),tao('div',{class:'cc'},...[['Ngày',n.ccNgay],['Tháng',n.ccThang],['Năm',n.ccNam]].map(([a,b])=>tao('div',{},tao('span',{},a),tao('b',{},b)))),
    khoiNgay(J,!nay),
@@ -99,7 +99,7 @@ const loiNhac=j=>{const n=L.ngay(j),x=NGAYTOT.xem(j);return [`${n.thu} ${n.d}/${
 /* D.nhac: mỗi sáng; D.nhacle: chỉ mùng 1, Rằm và chiều trước đó */
 function loiSang(j,p){const c=loiNhac(j),l=nhacLe(j);if(p){const x=loiRieng(p,j);return [c[0],(l?l+' ':'')+x.cau]}return [c[0],(l?l+' ':'')+c[1]]}
 function datNhac(im){if(!D.nhac&&!D.nhacle)return MAY.tatNhac();const [h,p]=D.gio.split(':').map(Number),j=L.bayGio().j,o={};const q=hs()&&{...hs(),toi:true};if(!D.nhac)o.im=1;for(let i=0;i<400&&L.trong(j+i);i++)if(D.nhac||nhacLe(j+i))o[j+i]=loiSang(j+i,i<45&&q);MAY.datNhac(h*60+p,JSON.stringify(o));if(!im)bao(`Sẽ nhắc lúc ${D.gio} ${D.nhac?'mỗi ngày':'mùng 1, Rằm và ngày trước đó'}.`)}
-let xinCho='nhac';window.traQuyen=ok=>{D[xinCho]=!!ok;luu();if(xinCho==='nhactin'){datTin();if(ok)bao('App sẽ báo khi cây cần tưới.');if(muc==='cay')giuCuon(veCay);if(muc==='caidat')veCaiDat();return}if(ok)datNhac();else bao(`Điện thoại đang chặn thông báo. Vào Cài đặt, Ứng dụng, ${TENAPP()} để cho phép.`);veCaiDat()};
+let xinCho='nhac';window.traQuyen=ok=>{if(xinCho==='nhachan')return datTin();D[xinCho]=!!ok;luu();if(xinCho==='nhactin'){datTin();if(ok)bao('App sẽ báo khi cây cần tưới.');if(muc==='cay')giuCuon(veCay);if(muc==='caidat')veCaiDat();return}if(ok)datNhac();else bao(`Điện thoại đang chặn thông báo. Vào Cài đặt, Ứng dụng, ${TENAPP()} để cho phép.`);veCaiDat()};
 
 /* ---- Chuyển mục ---- */
 /* Phím lùi của điện thoại khi mở bằng trình duyệt */

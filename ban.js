@@ -2,7 +2,7 @@
 /* địa chỉ web: đang mở ở đâu thì lấy ở đó, trong app thì lấy địa chỉ chính */
 const GOCWEB=/\.github\.io$/.test(location.hostname)?new URL('./',location.href.split('#')[0]).href:'https://cuongnx01.github.io/lich-dinh-mui-2027-tron-bo/';
 // Số bản: 'so' tăng 1 mỗi lần phát hành, 'ten' là tên hiện cho người dùng. ra-ban.sh đọc hai số này.
-const BAN={so:78,ten:'17.6'};
+const BAN={so:79,ten:'17.7'};
 // Tệp nào hỏng hoặc thiếu thì đếm lại, để app Android biết mà quay về bản cũ
 window.LOIBAN=0;
 /* mạng yếu làm hỏng ảnh nào thì tự tải lại ảnh đó, tối đa 4 lần */
