@@ -113,6 +113,8 @@ function veCaiDat(){const g=[];if(CN.co)g.push(khoiCn());
  g.push(theChuyen());
  if(MAY&&MAY.ghimO)g.push(tao('div',{class:'khoi'},tao('h2',{},'Ô lịch ngoài màn hình chính'),tao('p',{style:'margin:0 0 12px'},'Không cần mở app vẫn thấy ngày âm, điểm ngày và giờ tốt.'),tao('button',{class:'nut phu',onclick:()=>{if(!MAY.ghimO())bao('Nhấn giữ chỗ trống trên màn hình chính, chọn Tiện ích, rồi tìm tên app.')}},'Thêm ra màn hình')));
  if(WEB.co&&!WEB.daCai()&&(WEB.ios||WEB.and))g.push(tao('div',{class:'khoi'},tao('h2',{},'Dùng như app'),tao('p',{style:'margin:0 0 12px'},'Thêm ra màn hình chính để mở toàn màn hình, dùng được cả khi không có mạng.'),tao('button',{class:'nut phu',onclick:moCai},'Cài ra màn hình chính')));
+ g.push(tao('div',{class:'khoi'},tao('h2',{},'Quyền riêng tư'),tao('p',{style:'margin:0 0 12px'},'Tên, ngày sinh, lời khấn chỉ nằm trong máy này.'),tao('button',{class:'nut phu',onclick:moRiengTu},'Xem chính sách quyền riêng tư')));
+ if(DU)g.push(tao('p',{class:'nhat',style:'text-align:center;margin:16px 0 0'},'Phiên bản '+BAN.ten));
  if(!CN.co&&WEB.co)g.push(tao('p',{class:'nhat',style:'text-align:center;margin:16px 0 0'},'Phiên bản '+BAN.ten+', tự cập nhật khi có mạng.'));
  $('#cd').replaceChildren(...g)}
 

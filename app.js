@@ -118,4 +118,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){nhip();if
 doCo();datNen();maySang.addEventListener('change',()=>{if(D.nen==='may'){datNen();veLaiMuc()}});
 khoiMenu();veNay();capTren();capNhac();if(D.thu){delete D.thu;luu()}datTin();if(MAY&&MAY.tinMo){const m=MAY.tinMo();if(m)moTin(m)}if(MAY&&MAY.linkMo){const l=MAY.linkMo();if(l)moLink(l)}
 if(D.ban){delete D.ban;luu()}veLaiMan();veQc();batSw();napLink();setTimeout(()=>{if(typeof SKL==='object'){SK.donT();if(coMang())SK.nap(SKL.canNap())}},2500);if(!MAY&&/^https/.test(location.protocol)&&/\/app\.htm$/.test(location.pathname))try{history.replaceState(history.state,'',location.pathname.slice(0,-7)+location.search+location.hash)}catch(e){}window.addEventListener('hashchange',napLink);
-if(CN.co)batCn();                                     // luôn để cuối cùng: báo cho Android là bản này chạy được
+if(CN.co)batCn();else if(DU)MAY.song();                                     // luôn để cuối cùng: báo cho Android là bản này chạy được

@@ -6,7 +6,7 @@ const b64u={ma:u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCod
 const quaOng=async(u,o)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(o)).arrayBuffer());
 async function taoLink(k,d){const u=new TextEncoder().encode(JSON.stringify(d));let s='0'+b64u.ma(u);try{const z=await quaOng(u,new CompressionStream('deflate-raw'));if(z.length<u.length)s='1'+b64u.ma(z)}catch(e){/* máy cũ: để nguyên */}return GOCLINK+'#'+k+s}
 async function docLink(s){const m=/^#?([srlhtv])([01])([\w-]{2,12000})$/.exec(s||'');if(!m)return null;try{let u=b64u.giai(m[3]);if(m[2]==='1'){const r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();let n=0;const p=[];for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>40000){r.cancel();return null}p.push(value)}u=new Uint8Array(await new Blob(p).arrayBuffer())}const d=JSON.parse(new TextDecoder().decode(u));return d&&typeof d==='object'&&!Array.isArray(d)?{k:m[1],d,s:m[1]+m[2]+m[3]}:null}catch(e){return null}}
-async function guiLink(f,loi){let l;try{l=await f()}catch(e){return bao('Chưa tạo được link. Thử lại.')}
+async function guiLink(f,loi,noi){if(DU)return MAY.guiChu([loi,noi,'Tải app Lịch Cát Duyên: '+CHPLAY].filter(Boolean).join('\n'));let l;try{l=await f()}catch(e){return bao('Chưa tạo được link. Thử lại.')}
  guiNgoai(l,loi)}
 async function guiNgoai(l,loi){
  if(MAY&&MAY.guiChu)return MAY.guiChu(loi+'\n'+l);try{if(navigator.share)return await navigator.share({text:loi,url:l})}catch(e){if(e.name==='AbortError')return}

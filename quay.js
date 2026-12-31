@@ -80,4 +80,4 @@ function moVideo(blob,ten,loi){const u=URL.createObjectURL(blob),v=tao('video',{
 /* cụm nút sau khi xong một mục. o: {anh, video: hứa tệp, ten, loi, link: () => địa chỉ} */
 function cumChia(o){const t=[];const nut=(c,f,p)=>tao('button',{class:'nut'+(p?' phu':''),onclick:f},c);
  if(o.video){const n=nut('Đang dựng video…',null);n.disabled=true;o.video.then(b=>{if(!b||b.size<2e4){n.remove();return}n.disabled=false;n.textContent='Lưu video, đăng lên mạng';n.onclick=()=>moVideo(b,o.ten,o.loi)});t.push(n)}
- const h=tao('div',{class:'hang',style:t.length?'margin-top:9px':''},nut('Lưu ảnh',o.anh,!!t.length),o.link?nut('Gửi link',()=>guiLink(o.link,o.loi),true):null);t.push(h);return tao('div',{class:'cumchia'},t)}
+ const h=tao('div',{class:'hang',style:t.length?'margin-top:9px':''},nut('Lưu ảnh',o.anh,!!t.length),o.link?nut(DU?'Gửi bạn bè':'Gửi link',()=>guiLink(o.link,o.loi),true):null);t.push(h);return tao('div',{class:'cumchia'},t)}
