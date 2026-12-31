@@ -6,7 +6,7 @@ const b64u={ma:u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCod
 const quaOng=async(u,o)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(o)).arrayBuffer());
 async function taoLink(k,d){const u=new TextEncoder().encode(JSON.stringify(d));let s='0'+b64u.ma(u);try{const z=await quaOng(u,new CompressionStream('deflate-raw'));if(z.length<u.length)s='1'+b64u.ma(z)}catch(e){/* máy cũ: để nguyên */}return GOCLINK+'#'+k+s}
 async function docLink(s){const m=/^#?([srlhtv])([01])([\w-]{2,12000})$/.exec(s||'');if(!m)return null;try{let u=b64u.giai(m[3]);if(m[2]==='1'){const r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();let n=0;const p=[];for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>40000){r.cancel();return null}p.push(value)}u=new Uint8Array(await new Blob(p).arrayBuffer())}const d=JSON.parse(new TextDecoder().decode(u));return d&&typeof d==='object'&&!Array.isArray(d)?{k:m[1],d,s:m[1]+m[2]+m[3]}:null}catch(e){return null}}
-async function guiLink(f,loi,noi){if(DU)return MAY.guiChu([loi,noi,'Tải app Lịch Cát Duyên: '+CHPLAY].filter(Boolean).join('\n'));let l;try{l=await f()}catch(e){return bao('Chưa tạo được link. Thử lại.')}
+async function guiLink(f,loi,noi){if(DU)return MAY.guiChu([loi,noi,'Tải app Cát Duyên: '+CHPLAY].filter(Boolean).join('\n'));let l;try{l=await f()}catch(e){return bao('Chưa tạo được link. Thử lại.')}
  guiNgoai(l,loi)}
 async function guiNgoai(l,loi){
  if(MAY&&MAY.guiChu)return MAY.guiChu(loi+'\n'+l);try{if(navigator.share)return await navigator.share({text:loi,url:l})}catch(e){if(e.name==='AbortError')return}
@@ -43,7 +43,7 @@ function veXem(){const g=$('#xem'),x=xemL;if(muc==='xem')capTren();if(!x)return 
    MAY?NGHE.khung(()=>[...ban.flatMap(p=>tachCau(p)).map(t=>({t,r:1})),...cauAn],null,{gon:true}):null,
    xemKq?null:tao('div',{class:'tiep thabao'},tao('button',{class:'nut',onclick:()=>tl('tha')},'Tha'),tao('button',{class:'nut phu',onclick:()=>tl('chua')},'Chưa tha')),
    moiTai('Xem trọn bản kiểm điểm trong app'),MAY?tao('button',{class:'nut phu',style:'margin-top:12px',onclick:()=>vaoLam('samhoi')},'Tôi cũng có lỗi cần nhận'):null)}
- else if(x.k==='r'){const t=d.q==='tha',n=chuX(d.n,60)||'Người ấy';o.push(tao('div',{class:'khoi',style:'text-align:center;margin-top:20px'},tranh('samhoi',96),tao('div',{class:'dongdau'+(t?' tha':'')},t?'ĐÃ THA':'CHƯA THA'),tao('p',{},t?`${hoaDau(n)} đã tha cho ${chuX(d.t,60)||'bạn'}. Nhớ giữ lời nhé.`:`${hoaDau(n)} chưa tha. Thử nhận lỗi lại, nói cụ thể hơn và làm một việc thật.`),MAY?tao('button',{class:'nut',onclick:()=>t?sang('cay'):vaoLam('samhoi')},t?'Xem cây phúc':'Nhận lỗi lại'):null),moiTai('Sám hối hộ có trong app Lịch Cát Duyên'))}
+ else if(x.k==='r'){const t=d.q==='tha',n=chuX(d.n,60)||'Người ấy';o.push(tao('div',{class:'khoi',style:'text-align:center;margin-top:20px'},tranh('samhoi',96),tao('div',{class:'dongdau'+(t?' tha':'')},t?'ĐÃ THA':'CHƯA THA'),tao('p',{},t?`${hoaDau(n)} đã tha cho ${chuX(d.t,60)||'bạn'}. Nhớ giữ lời nhé.`:`${hoaDau(n)} chưa tha. Thử nhận lỗi lại, nói cụ thể hơn và làm một việc thật.`),MAY?tao('button',{class:'nut',onclick:()=>t?sang('cay'):vaoLam('samhoi')},t?'Xem cây phúc':'Nhận lỗi lại'):null),moiTai('Sám hối hộ có trong app Cát Duyên'))}
  else if(x.k==='h'){o.push(...xemHop(d))}
  else if(x.k==='v'){o.push(...(d.v==='thienho'?xemThienLink(d):xemVuiLink(d)))}
  else if(x.k==='t'){o.push(...xemThiep(d))}
