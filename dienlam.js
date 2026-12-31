@@ -102,7 +102,16 @@ const SKL=(()=>{const rd=SK.rd,K=(...a)=>TDONG.keu(...a),im=A3.im;
      K('diem',{to:1});S.lua(180,232,.5,6);for(let i=0;i<8;i++){S.khoi(180+rd(-6,6),226,.6,1);await S.cho(90)}await laVai(S,ds,1);await Promise.all(ds.map((p,i)=>S.cho(i*100).then(()=>p.choi('lay',{tu:0,den:11}))));noi('Quỳ lạy ba lạy…');await laLay(S,ds,3);return}
     if(ten==='doc'){khanLe(S,ds,true,R.moi());return}
     if(ten==='ta'){R.thoi();noi('Lạy tạ ba lạy…');await laLay(S,ds,3);await Promise.all(ds.map(p=>p.choi('lay',{tu:11,den:0,fps:14})));return}
-    if(ten==='loc'){matTroi(LAMVE.canhChua(c));bo();const p=S.nguoi(nn[0],180,446,.98*be(nn[0]),{dt:'dang'});const bn=nn.slice(1,5).map((m,i)=>S.nguoi(m,[96,264,44,318][i],[440,440,448,448][i],.86*be(m),{dt:'noi'}));S.toi=0;await nhanLoc(S,p,bn,noi,{loi:'Gió đưa một chiếc lá lộc rơi xuống…',co:52});S.may(1.25,1200,p.x,p.y-110);await S.cho(1300);S.may(1,1400);return}}}}
+    if(ten==='que'){const q=h.layQue(),cau=docQ(q);cau.forEach(t=>NGHE.clip(t,false));ds.forEach(p=>p.dat('lay',11));const con=R.moi();
+     /* nền tối dần, ống quẻ hiện ra ngay chính giữa */
+     let mo=0,rung=0,the=0;S.phu.push(g=>{if(!mo)return;g.fillStyle=`rgba(24,8,4,${(.62*mo).toFixed(2)})`;g.fillRect(-20,-20,400,500)});S.truoc.push((g,t)=>{if(!mo||the)return;const w=g.createRadialGradient(180,290,10,180,290,170);w.addColorStop(0,`rgba(255,214,120,${(.30*mo).toFixed(2)})`);w.addColorStop(1,'rgba(255,190,90,0)');g.globalCompositeOperation='lighter';g.fillStyle=w;g.fillRect(0,100,360,360);g.globalCompositeOperation='source-over'});
+     const t1=S.hinh('vat/theque',180,300,150,{neo:'giua',z:900}),o=S.hinh('vat/ongque',180,400,190,{z:901});t1.mo=0;o.mo=0;o.cap=x=>{x.q=Math.sin(S.t*34)*.11*rung;x.x=180+Math.sin(S.t*27)*5*rung;x.nhay=-Math.abs(Math.sin(S.t*22))*9*rung};
+     const nn_=S.phu;/* người lùi sau lớp tối */ds.forEach(p=>p.z=-1);noi('Con xin một quẻ, soi điều con cầu…');await S.chay(700,t=>{mo=t;o.mo=t;o.k=.6+.4*SK.em(t);ds.forEach(p=>p.mo=1-.75*t)});
+     for(let i=0;i<4;i++){noi(['Hai tay lắc đều ống quẻ…','Lắc nữa, thẻ đang nhích lên…','Có một thẻ nhô ra rồi…','Thẻ sắp rơi…'][i]);K('lacque',{dai:1,to:.8,nhanh:.92+i*.06});await S.chay(850,t=>{rung=Math.sin(t*3.1416)*(.6+.15*i);if(i>0){t1.mo=1;t1.x=180+6*Math.sin(S.t*20)*rung;t1.y=290-(i-1+t)*22;t1.q=.10*i}});rung=0;await S.cho(180)}
+     K('querot',{to:.9});h.nhanQue(q);noi('Một thẻ rơi ra!');await S.chay(760,t=>{t1.z=902;t1.x=180+62*Math.sin(t*3.1416);t1.y=224-90*Math.sin(t*3.1416)+150*t;t1.q=.3+6*t});S.toe&&S.sao(t1.x,t1.y,10,30);await S.cho(260);
+     const x0=t1.x,y0=t1.y,q0=t1.q%6.283;await S.chay(620,t=>{const e=SK.em(t);t1.x=x0+(180-x0)*e;t1.y=y0+(230-y0)*e;t1.q=q0*(1-e);t1.k=1+1.1*e;o.mo=1-e});K('chuongnho',{to:.8});S.loe=.5;the=1;S.bo(t1);S.bo(o);const T0=performance.now();S.tren=S.tren||[];S.tren.push(g=>veToQ(g,q,Math.min(1,(performance.now()-T0)/380)));S.sao(180,230,26,150);
+     noi(`Quẻ số ${q.n}, quẻ ${LOAIQ[q.loai].toLowerCase()}`);await S.cho(900);
+     for(const t of cau){if(!con())return;noi(t);const u=await NGHE.clip(t,false);let g=0;if(u)try{g=await MO.phat(u)}catch(e){/* chữ vẫn hiện */}await S.cho(g?g*1000+350:Math.max(1800,t.length*75))}await S.cho(500);return}}}}
 
  /* ==== Cúng hộ ==== */
  function cungho(S,h,o){const nn=nguoi(),R=kiem(S);let ds=[],lo=null,quy=o.quy;
@@ -119,7 +128,7 @@ const SKL=(()=>{const rd=SK.rd,K=(...a)=>TDONG.keu(...a),im=A3.im;
      noi('Cúi xuống, bật lửa…');await p.choi('lua',{tu:4,den:8,fps:9});K('diem',{to:1});const [lx,ly]=p.tay(0);for(let i=0;i<7;i++){S.lua(lx,ly-4,.3,1);await S.cho(90)}
      let chay=1,ph=0;const LX=318,LY=408;S.ngam(async()=>{while(chay&&S.song()){ph=Math.min(1,ph+.05);S.lua(LX,LY,.75+.75*ph,2);if(Math.random()<.5)S.khoi(LX,LY-54,1.1,1,'120,110,105');if(Math.random()<.45)S.tro(LX,LY-30,1);await S.cho(45);if(S.nhanh)break}});K('lua',{to:1,dai:6});noi('Thả từng tờ vàng vào lửa, tiền vàng cháy bay lên…');
      p.choi('dot',{lap:true,fps:8});for(let i=0;i<7;i++){const x=S.hinh('le/vang',0,0,20,{neo:'giua',z:480}),[a,b]=p.tay(0);await S.chay(420,t=>{x.x=a+(LX-a)*t;x.y=b+(LY+4-b)*t-Math.sin(t*3.14)*20;x.q=t*4;x.k=1-.4*t});S.bo(x);S.lua(LX,LY-6,1.4,5);g.k=1-i/8;await S.cho(420)}S.bo(g);noi('Lửa tàn, vàng đã gửi tới nơi.');chay=0;await p.choi('tha',{tu:29,den:38});S.may(1,1200);for(let i=0;i<12;i++){S.khoi(LX,LY-10,1,1,'150,145,140');await S.cho(110)}return}
-    if(ten==='xong'){R.thoi();const p=ds[0];ds.slice(1).forEach(b=>b.dat(quy?'lay':'vai',0));if(p.dt==='tha'||p.dt==='bung'||p.dt==='dot')p.dat('noi',0);await S.cho(500);await nhanLoc(S,p,[],noi,{loi:'Lễ xong, xin một chiếc lá lộc…'});return}}}}
+    if(ten==='xong'){R.thoi();const p=ds[0];ds.slice(1).forEach(b=>b.dat(quy?'lay':'vai',0));if(p.dt==='tha'||p.dt==='bung'||p.dt==='dot')p.dat('noi',0);p.dat(quy?'lay':'vai',0);noi('Lễ xong, lòng thành đã gửi.');S.sao(180,216,10,40);await S.cho(1200);return}}}}
 
  /* ==== Gõ mõ: ngồi khoanh chân nhìn ra trước, mõ đặt trước mặt, dùi gõ đúng mặt mõ ==== */
  function gomo(S,h){const m=NGUOIVE.toi();let p,mo,ch,rung=0,vang=0,go_=0,hen=0;S.nen('nenmo_n');const KX=1.85,PX=172,PY=406;
@@ -139,15 +148,25 @@ const SKL=(()=>{const rd=SK.rd,K=(...a)=>TDONG.keu(...a),im=A3.im;
    tho(v,giay,ten){tu=e();dich=v;ms=giay*1e3;t0=performance.now();chu=ten||'';so=ten?1:0;moc=giay},chu(t){chu=t;so=0},
    xong(){chu='';tu=e();dich=.4;ms=1500;t0=performance.now();S.sao(PX,PY-120,18,90);nhanLoc(S,p,[],null,{ngoi:1,co:44,cao:8}).catch(()=>{})}}}
 
- /* ==== Sám hối: một mình đứng nhìn thẳng ra màn hình, đọc xong là xong ==== */
- function samhoi(S,h){const hai=h.hg==='hai',m=NGUOIVE.toi(),R=kiem(S);let p;S.nen(hai?'phong_n':'samnghiem_d');const PX=hai?176:97,PY=hai?424:404,KN=hai?1.40:1.36;
-  const CU={nhan:'noi',cuit:'cui'},T=d=>SK.coTam(m+'_'+d)?d:CU[d];
-  const le=()=>{const [x,y]=p.dau();S.le(x+6*p.lat,y+4,2)};
-  return {tam:[...['nhan','cuit'].map(d=>m+'_'+T(d)),m+'_dang'],
-   san(){p=S.nguoi(m,PX,PY,KN,{dt:T('nhan')});p.dat(T('nhan'),0)},
-   async pha(ten){if(ten==='vao'){await S.cho(500);return}
-    if(ten==='doc'){const con=R.moi();p.lat=1;p.choi(T('nhan'),{lap:true,fps:9});S.ngam(async()=>{while(con()){await S.cho(rd(3200,5600));if(!con())return;if(!hai&&Math.random()<.7)le()}})}},
-   xong(){R.thoi();p.dat(T('nhan'),0);nhanLoc(S,p,[],null,{co:40}).catch(()=>{})}}}
+ /* ==== Sám hối: quỳ chính giữa, nhìn ra trước. Nghiêm túc: tịnh thất đêm trăng, hai hàng nến, cúi đầu lạy chậm. Tếu táo: góc nhà, quỳ vỏ sầu riêng, bảng đen chép phạt ==== */
+ const NENS=[[69,424,1],[74,391,.82],[79,365,.70],[51,293,1],[88,300,.8]];
+ function samhoi(S,h){const hai=h.hg==='hai',m=NGUOIVE.toi(),R=kiem(S);let p,sr,chep=0,dau=0;S.nen(hai?'samvui_n':'samtinh_d');const PX=180,PY=hai?416:428,KN=1.62,ng=ND_LAM.LOIVOI[h.ai]||ND_LAM.LOIVOI.minh,minh_=hoaDau(ng[2]);
+  const CU={quyt:'quy',cuit:'cui'},T=d=>SK.coTam(m+'_'+d)?d:CU[d],QF=()=>(NV4[m+'_'+T('quyt')]||{n:12}).n-1;
+  const le=n=>{const [x,y]=p.dau();S.le(x+7*(Math.random()<.5?-1:1),y+6,n||1)},hoi=()=>{const [x,y]=p.dau();for(const d of[-1,1])S.le(x+d*13,y-6,2)};
+  return {tam:[...['quyt','cuit'].map(d=>m+'_'+T(d)),m+'_dang'],
+   san(){
+    if(hai){/* bảng đen chép phạt: mỗi câu đọc thêm một dòng phấn */S.phu.push(g=>{g.save();g.textAlign='center';g.fillStyle='rgba(246,246,238,.94)';g.font='800 14.5px BV,sans-serif';g.fillText('BẢN KIỂM ĐIỂM',180,125);g.strokeStyle='rgba(246,246,238,.7)';g.lineWidth=1.4;g.beginPath();g.moveTo(128,131);g.lineTo(232,131);g.stroke();g.textAlign='left';let co=11.5;do g.font=`600 ${co}px BV,sans-serif`;while(g.measureText(`8. ${minh_} sai rồi.`).width>78&&(co-=.5)>8);const n=Math.floor(chep);for(let i=0;i<Math.min(8,Math.ceil(chep));i++){const c=`${i+1}. ${minh_} sai rồi.`,k=i<n?1:chep-n;g.globalAlpha=.92;g.fillText(c.slice(0,Math.ceil(c.length*k)),i<4?100:183,146+(i%4)*11.6)}g.restore()});
+     sr=S.hinh('vat/saurieng',PX,PY+72,150);sr.z=PY-14;sr.y=-40;sr.mo=0}
+    else{/* lửa nến lung linh, khói hương, bụi sáng */S.phu.push((g,t)=>{g.globalCompositeOperation='lighter';for(const d of[0,1])NENS.forEach(([x,y,k],i)=>{const X=d?360-x:x,l=.75+.18*Math.sin(t*7+i*2+d)+.08*Math.sin(t*17+i),r=34*k*l,q=g.createRadialGradient(X,y-30*k,1,X,y-30*k,r);q.addColorStop(0,`rgba(255,196,104,${(.40*l).toFixed(2)})`);q.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=q;g.beginPath();g.arc(X,y-30*k,r,0,7);g.fill()});const q=g.createRadialGradient(180,136,14,180,136,120);q.addColorStop(0,`rgba(200,210,255,${(.16+.04*Math.sin(t*.8)).toFixed(2)})`);q.addColorStop(1,'rgba(160,170,255,0)');g.fillStyle=q;g.fillRect(60,16,240,240);g.globalCompositeOperation='source-over'});S.ngam(async()=>{while(S.song()&&!S.nhanh){await S.cho(rd(260,560));S.khoi(180+rd(-7,7),256,.55,1)}})}
+    /* bóng dưới gối */S.phu.push(g=>{g.fillStyle='rgba(16,6,2,.34)';g.beginPath();g.ellipse(PX,PY-1,54,10,0,0,7);g.fill()});
+    p=S.nguoi(m,PX,PY,KN,{dt:T('quyt')});p.dat(T('quyt'),0);p.z=PY},
+   async pha(ten,noi){if(ten==='vao'){
+     if(hai){noi('Mang hình phạt ra…');await p.choi(T('quyt'),{tu:0,den:0});sr.mo=1;const y1=PY+72;await S.chay(520,t=>sr.y=-40+(y1+40)*t*t);sr.y=y1;K('gocua',{dai:.4,to:.5});S.rung=6;S.bui(PX,PY,8,1);await S.nhun(p,16,1,300);noi('Từ từ quỳ xuống vỏ sầu riêng…');await S.cho(350);S.chay(900,t=>p.y=PY-9*t);await p.choi(T('quyt'),{tu:0,den:QF(),fps:9});p.dat(T('quyt'),QF());hoi();await S.nhun(p,13,3,190);S.chu('Á!',{y:236,x:262,co:34,giay:1,q:.18});hoi();await S.cho(600);return}
+     noi('Thắp nến, quỳ xuống trước ánh trăng…');K('chuongnho',{to:.7});await S.cho(900);await p.choi(T('quyt'),{tu:0,den:QF(),fps:6});p.dat(T('quyt'),QF());await S.cho(500);noi('Cúi đầu thật thấp…');await p.choi(T('cuit'),{tu:0,den:5,fps:6});await S.cho(900);await p.choi(T('cuit'),{tu:5,den:0,fps:6});p.dat(T('quyt'),QF());await S.cho(500);return}
+    if(ten==='doc'){const con=R.moi();
+     if(hai){/* nhấp nhổm, mồ hôi, chép phạt lên bảng */p.dat(T('quyt'),QF());p.cap=x=>{x.ky=1+.008*Math.sin(S.t*5)};S.ngam(async()=>{while(con()){if(chep<8){const a=Math.floor(chep);K('but',{to:.35,dai:.9});await S.chay(1100,t=>chep=Math.min(a+.999,a+t));chep=a+1}await S.cho(rd(1200,2200))}});S.ngam(async()=>{while(con()){await S.cho(rd(2200,3800));if(!con())return;const k=Math.random();if(k<.4){hoi();await S.nhun(p,9,2,170)}else if(k<.75){await S.chay(700,t=>p.q=Math.sin(t*12.57)*.05);p.q=0}else{await p.choi(T('cuit'),{tu:0,den:5,fps:14});await p.choi(T('cuit'),{tu:5,den:0,fps:14});if(con())p.dat(T('quyt'),QF())}}});return}
+     S.ngam(async()=>{while(con()){p.dat(T('quyt'),QF());await S.cho(rd(2600,4200));if(!con())return;if(Math.random()<.6)le(1);await p.choi(T('cuit'),{tu:0,den:5,fps:5});await S.cho(rd(1200,2200));if(!con())return;await p.choi(T('cuit'),{tu:5,den:0,fps:5})}});return}},
+   xong(){R.thoi();p.q=0;p.cap=null;p.ky=1;S.ngam(async()=>{p.dat(T('quyt'),QF());if(!hai){await p.choi(T('cuit'),{tu:0,den:5,fps:6});K('chuongnho',{to:.7});await S.cho(900);await p.choi(T('cuit'),{tu:5,den:0,fps:6});p.dat(T('quyt'),QF())}else{S.chu('Tha nhé!',{y:236,x:262,co:26,giay:1.6,q:.12})}await nhanLoc(S,p,[],null,{ngoi:1,co:42,cao:-16})})}}}
  /* những động tác hay dùng nhất của người đang chọn, tải sẵn từ lúc mở app */
  const canNap=()=>{const m=nguoi();return [...['bung','tha','dang','disau','lay','vai'].map(d=>m[0]+'_'+d),...m.slice(1,4).flatMap(k=>[k+'_di',k+'_noi'])]};
  return {coNg,canNap,muc:{phongsinh,thaden,lechua,cungho,gomo,samhoi,thienho}}})();

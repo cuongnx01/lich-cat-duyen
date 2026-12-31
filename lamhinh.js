@@ -46,7 +46,7 @@ const LAMVE=(()=>{let dem_=0;const im=A3.im,nen=A3.nen;
  /* người quỳ gõ mõ: g0 giơ dùi, g1 dùi chạm mõ. Đầu dùi của ai cũng chạm đúng mặt mõ */
  const mo=()=>{const m=NGUOIVE.toi();return `<svg class="canhmo" viewBox="0 -110 360 370" role="img" aria-label="${NGUOIVE.CHON[m][0]} ngồi khoanh chân gõ mõ">${im('nen/nenmo_n',0,-126,360,460)}<ellipse cx="172" cy="236" rx="92" ry="13" fill="#000" opacity=".32"/>${NGUOIVE.h(m+'_ni',172,234,125)}<g class="chuong">${im('vat/chuong',277,186,78)}</g><g class="thanmo">${im('vat/mo',148,176,98)}</g></svg>`};
  /* ---- Tạ lỗi ---- */
- function sam(o){const hai=o.huong==='hai',x=hai?176:97,y=hai?424:404,k=hai?140:136;return `<svg viewBox="0 0 360 460" role="img" aria-label="Đứng nói lời xin lỗi">${nen(hai?'phong_n':'samnghiem_d')}<ellipse cx="${x}" cy="${y-2}" rx="38" ry="7" fill="#1a0a05" opacity=".28"/>${NGUOIVE.h(NGUOIVE.toi()+'_f0',x,y,k)}</svg>`}
+ function sam(o){const hai=o.huong==='hai',m=NGUOIVE.toi();return `<svg viewBox="0 0 360 460" role="img" aria-label="${hai?'Quỳ vỏ sầu riêng nhận lỗi':'Quỳ giữa hai hàng nến nói lời xin lỗi'}">${nen(hai?'samvui_n':'samtinh_d')}<ellipse cx="180" cy="424" rx="50" ry="9" fill="#1a0a05" opacity=".30"/>${hai?im('vat/saurieng',105,338,150):''}${NGUOIVE.h(m+'_q0n',180,hai?407:426,164)}</svg>`}
  /* ---- Lá lộc, cây phúc ---- */
  const NACMAX=100,nacCay=n=>Math.min(NACMAX,Math.floor(n/10));
  /* lá gắn đúng gốc cuống vào chồi: ảnh lá có chân cuống ở (52,8%; 95,8%) */

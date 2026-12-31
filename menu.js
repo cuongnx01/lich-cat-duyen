@@ -14,7 +14,7 @@ let tenRieng='';
 function capTren(){const k=oNay();$('#tenmuc').textContent=muc==='xem'?TENAPP():(muc==='ho'&&tenRieng)||MUCM[k][3]||MUCM[k][1]+(k==='nam'?' '+namVan():'');$('#venay').hidden=muc==='nay'&&J===L.bayGio().j;luiJ=J;veNutLui();if(moM)veBang()}
 function veNutLui(){const b=$('#nutlui');if(b)b.hidden=typeof DUONGDI==='undefined'||muc==='xem'||oGoc()}
 /* Mỗi mục là một màn riêng */
-function vaoMuc(k){if(!MUCM[k]&&k!=='nay')return;chup0=chupMan();dongMenu();NGHE.dung();const toi=()=>hs()?{p:{...hs(),toi:true}}:{};
+function vaoMuc(k){if(k==='xinque')k='lechua';if(!MUCM[k]&&k!=='nay')return;chup0=chupMan();dongMenu();NGHE.dung();const toi=()=>hs()?{p:{...hs(),toi:true}}:{};
  if(k==='nay'){chup0=null;J=L.bayGio().j;dangLui_=true;try{sang('nay')}finally{dangLui_=false}DUONGDI.length=0;veNutLui();return}if(k==='thang')TH=L.duong(J);else if(k==='ngay')AI.ngay=toi();
  else if(k==='khan'){khanMuc='';khanSua=null;khanTim='';return sang('khan')}else if(LA_[k])return vaoLam(k);else if(k==='luanque'){queMo='';return sang('luanque')}else if(k==='cungho'){CH.b=0;CH.sua=null;return sang('cungho')}
  else if(MUCLUAN.some(m=>m[0]===k)){hopB=null;lgY=0;lgT=0;return vaoLuan(k)}

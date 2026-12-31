@@ -52,7 +52,7 @@ const saoL=(n,x0,y0,w,h_)=>[...Array(n)].map((_,i)=>`<path class="lapla" style="
 const xemTr=(svg,vb)=>tao('div',{class:'lecanh thap lam vui xemtr','data-pha':'ket',style:'--r:'+(360/vb.split(' ')[3]).toFixed(4)},HV.dom(svg.replace('viewBox="0 0 360 460"',`viewBox="${vb}"`)));
 const CHONX={};
 const DKX={};
-const chonX=()=>{const h=H(),k=lamV;return [k==='xinque'?tabChua(k):null,...CHONX[k](h),tiepL('Tiếp: '+({xinque:'lời khấn'}[k]||'lời nói'),()=>{const l=DKX[k]&&DKX[k](h);if(l)return bao(l);if([h.hoir,h.cu_,h.uoc].some(t=>t&&lo(t)))return;toiLam(1)})].flat()};
+const chonX=()=>{const h=H(),k=lamV;return [...CHONX[k](h),tiepL('Tiếp: '+({xinque:'lời khấn'}[k]||'lời nói'),()=>{const l=DKX[k]&&DKX[k](h);if(l)return bao(l);if([h.hoir,h.cu_,h.uoc].some(t=>t&&lo(t)))return;toiLam(1)})].flat()};
 
 /* ==== Gắn vào khung chung ==== */
 const KICH={};
