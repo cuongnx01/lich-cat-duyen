@@ -15,7 +15,8 @@ function doNgay(n){const L=LICH,[a,b,c]=[n.d,n.m,n.y].map(nguyen);if([a,b,c].som
  const nh=n.nh==='1'&&coNhuan(n),j=L.amSangDuong(a,b,c,nh);if(j!==null)return {j};const t=L.cacThang(c).find(x=>x.m===b&&x.nhuan===nh);return {loi:t&&a===30&&t.du===29?`Tháng ${b}${nh?' nhuận':''} âm năm ${c} chỉ có 29 ngày.`:'Không có ngày âm này, kiểm tra lại.'}}
 const tuoiThat=(j,nay=LICH.bayGio().j)=>{const a=LICH.duong(j),b=LICH.duong(nay);return b.y-a.y-(b.m<a.m||(b.m===a.m&&b.d<a.d)?1:0)};
 const laNho=v=>{const r=doNgay(v.ngay);return r.j!==undefined&&tuoiThat(r.j)<18};
-function loiNguoi(v){if(!v.gt)return 'Chọn giới tính.';const r=doNgay(v.ngay);if(r.loi)return 'Ngày sinh: '+r.loi;if(r.j>LICH.bayGio().j)return 'Ngày sinh đang ở tương lai.';if(!v.gio)return 'Chọn giờ sinh, hoặc chọn "Không nhớ".';if(v.gio==='gio'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.gp))return 'Nhập giờ phút sinh.';return v.gio==='gio'||v.gio==='khong'||KHUNG.some(k=>k[0]===v.gio)?'':'Chọn lại giờ sinh.'}
+/* boGio: giờ sinh để trống được (Hợp nhau) */
+function loiNguoi(v,boGio){if(!v.gt)return 'Chọn giới tính.';const r=doNgay(v.ngay);if(r.loi)return 'Ngày sinh: '+r.loi;if(r.j>LICH.bayGio().j)return 'Ngày sinh đang ở tương lai.';if(!v.gio)return boGio?'':'Chọn giờ sinh, hoặc chọn "Không nhớ".';if(v.gio==='gio'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.gp))return 'Nhập giờ phút sinh.';return v.gio==='gio'||v.gio==='khong'||KHUNG.some(k=>k[0]===v.gio)?'':'Chọn lại giờ sinh.'}
 const gioLuu=v=>v.gio==='khong'?'':v.gio==='gio'?v.gp:v.gio;
 function loiBuoc(v,b){const L=LICH,nay=L.bayGio().j,yn=L.duong(nay).y,sinh=doNgay(v.ngay),namSinh=sinh.j===undefined?0:L.am(sinh.j).y;
  const nam=(s,ai,tu=1850)=>{if(!String(s).trim())return '';const y=nguyen(s);return isNaN(y)?`Năm sinh của ${ai} chưa đúng.`:y<tu||y>yn?`Năm sinh của ${ai} chưa đúng.`:''};
@@ -62,11 +63,11 @@ function oNgay(n,ten){const kq=tao('div',{class:'nhat',style:'margin-top:7px',ro
  const g=tao('fieldset',{},tao('legend',{},ten),chonMot([['d','Ngày dương'],['a','Ngày âm']],n.k,k=>{n.k=k;luu();tinh();xoaLoi()},'nhom'),tao('div',{class:'ba',style:'margin-top:9px'},o),nh,kq);tinh();return g}
 const oNhan=(t,...c)=>tao('fieldset',{},tao('legend',{},t),...c);
 const oNam=(o,k,ai)=>oChu('Năm sinh',o[k],s=>o[k]=s.trim(),4,{'aria-label':'Năm sinh của '+ai});
-function oNguoi(v,nhanTen){const gp=tao('input',{type:'time',value:v.gp,'aria-label':'Giờ phút sinh',style:'margin-top:9px'+(v.gio==='gio'?'':';display:none'),oninput:e=>{v.gp=e.target.value;luu();xoaLoi()}});
+function oNguoi(v,nhanTen,boGio){const gp=tao('input',{type:'time',value:v.gp,'aria-label':'Giờ phút sinh',style:'margin-top:9px'+(v.gio==='gio'?'':';display:none'),oninput:e=>{v.gp=e.target.value;luu();xoaLoi()}});
  return [tao('label',{class:'o1'},tao('span',{},nhanTen),oChu('Ví dụ: Lan',v.ten,s=>v.ten=s,60,{inputmode:'text','aria-label':'Tên'})),
   oNhan('Giới tính',chonMot([['nam','Nam'],['nu','Nữ']],v.gt,k=>{v.gt=k;luu();xoaLoi()},'nhom')),oNgay(v.ngay,'Ngày sinh'),
-  tao('label',{class:'o1'},tao('span',{},'Giờ sinh'),tao('select',{'aria-label':'Giờ sinh',onchange:e=>{v.gio=e.target.value;gp.style.display=v.gio==='gio'?'':'none';luu();xoaLoi()}},[['','Chọn giờ sinh'],['gio','Biết chính xác giờ phút'],...KHUNG,['khong','Không nhớ']].map(([k,t])=>tao('option',{value:k,selected:k===v.gio},t))),gp),
-  tao('p',{class:'nhat',style:'margin:-6px 0 14px'},'Không nhớ giờ sinh thì không lập được lá số tử vi, các mục khác vẫn xem được.')]}
+  tao('label',{class:'o1'},tao('span',{},boGio?'Giờ sinh (có thể bỏ qua)':'Giờ sinh'),tao('select',{'aria-label':'Giờ sinh',onchange:e=>{v.gio=e.target.value;gp.style.display=v.gio==='gio'?'':'none';luu();xoaLoi()}},[['',boGio?'Không biết, bỏ qua':'Chọn giờ sinh'],['gio','Biết chính xác giờ phút'],...KHUNG,...(boGio?[]:[['khong','Không nhớ']])].map(([k,t])=>tao('option',{value:k,selected:k===v.gio},t))),gp),
+  tao('p',{class:'nhat',style:'margin:-6px 0 14px'},boGio?'Biết giờ sinh thì luận sẽ chính xác hơn.':'Không nhớ giờ sinh thì không lập được lá số tử vi, các mục khác vẫn xem được.')]}
 function thanBuoc(v,b){const dat=(o,k)=>x=>{o[k]=x;luu();veLai()};
  if(b===1){const cu=D.nhap.sua?[]:D.cu||[];return [cu.length>1?oNhan('Hồ sơ cũ nào là của mình?',chonMot(cu.map((h,i)=>[String(i),h.ten]),String(cu.findIndex(h=>h.ten===v.ten&&String(h.y)===v.ngay.y)),i=>{tuCu(cu[+i],v);luu();veLai()})):null,...oNguoi(v,'Tên')]}
  if(b===2){const nho=laNho(v),o=[oNhan('Tình trạng hôn nhân',chonMot(Object.entries(ND_HC.hn).filter(([k])=>!nho||k==='docthan'),v.hn,dat(v,'hn')))];
