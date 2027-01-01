@@ -3,12 +3,12 @@
 const ND_NGAY={
  truc:{ // [ý chính, nên, tránh]
   Kiến:['Ngày mở đầu, khí mới lên. Hợp với việc bắt đầu bằng con người hơn là bằng đất cát.','Xuất hành, nhậm chức, gặp gỡ, cầu tài','Động thổ, lợp mái, an táng'],
-  Trừ:['Ngày bỏ cũ. Làm sạch, cắt bớt, trả lại những gì không còn cần.','Dọn dẹp, chữa bệnh, cúng giải, cắt tóc','Cưới hỏi, khai trương, ký kết, xuất vốn'],
+  Trừ:['Ngày bỏ cũ. Làm sạch, cắt bớt, trả lại những gì không còn cần.','Dọn dẹp, cúng giải, cắt tóc','Cưới hỏi, khai trương, ký kết, xuất vốn'],
   Mãn:['Ngày đầy đặn. Việc gom vào thuận hơn việc cho đi.','Cúng lễ, nhập kho, tích trữ, kết bạn','An táng, động thổ, kiện tụng'],
   Bình:['Ngày bằng phẳng, ít sóng gió. Việc vừa sức đều làm được.','San lấp, làm đường, sửa nhà, hòa giải','Khởi sự quá lớn, kiện tụng, đào sâu'],
-  Định:['Ngày ổn định. Điều gì chốt hôm nay thường bền.','Cưới hỏi, nhập trạch, ký hợp đồng dài hạn','Kiện tụng, đi xa, chữa bệnh'],
+  Định:['Ngày ổn định. Điều gì chốt hôm nay thường bền.','Cưới hỏi, nhập trạch, ký hợp đồng dài hạn','Kiện tụng, đi xa'],
   Chấp:['Ngày giữ chặt. Hợp cam kết, không hợp dịch chuyển.','Ký hợp đồng, đặt móng, xây sửa, trồng cây','Dời nhà, xuất hành, cho vay, mở kho'],
-  Phá:['Ngày xung với tháng, dễ gãy đổ. Chỉ hợp với việc phá bỏ.','Dỡ nhà cũ, dọn mặt bằng, chữa bệnh','Cưới hỏi, khai trương, động thổ, ký kết'],
+  Phá:['Ngày xung với tháng, dễ gãy đổ. Chỉ hợp với việc phá bỏ.','Dỡ nhà cũ, dọn mặt bằng','Cưới hỏi, khai trương, động thổ, ký kết'],
   Nguy:['Ngày cần đi chậm. Việc lớn nên lùi lại.','Cúng lễ, cầu bình an','Leo cao, đi thuyền, cất nóc, khởi sự lớn'],
   Thành:['Ngày thành tựu, dễ gặp thuận lợi trong nhiều việc.','Cưới hỏi, khai trương, nhập trạch, nhập học, ký kết','Kiện tụng, tranh chấp'],
   Thu:['Ngày thu về. Hợp đòi, nhận, cất giữ.','Đòi nợ, thu tiền, mua bán, nhập kho','An táng, dời nhà, xuất hành, đứng ra bảo lãnh'],
