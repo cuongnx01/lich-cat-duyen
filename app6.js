@@ -15,12 +15,12 @@ async function veTam(o,vuong){
  chu(o.tren,W/2,vuong?62:112,vuong?38:46,600,M.cuoi);
  // đĩa tròn: điểm, hoặc hai người
  const so=(y,co)=>{g.font=`400 ${co}px So,Impact,sans-serif`;g.fillStyle=M.dia;g.textAlign='center';g.textBaseline='middle';g.fillText(o.tong,W/2,y);g.textBaseline='alphabetic'};
- if(o.hai){so(cy-R*.06,R*.92);chu('điểm hợp nhau',W/2,cy+R*.62,vuong?30:40,600,'#4a1f18');const k=vuong?210:270;for(const [i,x] of [[0,vuong?40:24],[1,W-k-(vuong?40:24)]]){const y=cy-k/2+(vuong?0:20);g.fillStyle='#f3b53f';g.beginPath();g.arc(x+k/2,y+k/2,k/2+9,0,7);g.fill();await ve(o.hai[i][2],x,y,k,k)}}
+ if(o.hai){so(cy-R*.06,R*.92);chu(o.dem||'điểm hợp nhau',W/2,cy+R*.62,vuong?30:40,600,'#4a1f18');const k=vuong?210:270;for(const [i,x] of [[0,vuong?40:24],[1,W-k-(vuong?40:24)]]){const y=cy-k/2+(vuong?0:20);g.fillStyle='#f3b53f';g.beginPath();g.arc(x+k/2,y+k/2,k/2+9,0,7);g.fill();await ve(o.hai[i][2],x,y,k,k)}}
  else{const k=vuong?120:cotDs?148:176;if(o.hinh)await ve(o.hinh,W/2-k/2,cy-R*.86,k,k);so(cy+R*.24,R*(o.hinh?.76:1.05));chu('điểm',W/2,cy+R*.78,vuong?30:40,600,'#4a1f18')}
  // thẻ nội dung
  const X=vuong?44:56,Y=vuong?S-62:S-90,TH=H-Y-(vuong?84:190);g.fillStyle=M.the;hop(X,Y,W-2*X,TH,vuong?44:56);g.fill();g.strokeStyle=M.vien;g.lineWidth=5;g.stroke();
  const rong=W-2*X-90;let y=Y+(vuong?74:112);
- if(o.hai){y=Y+(vuong?62:96);vua(o.hai[0][0]+' và '+o.hai[1][0],W/2,y,vuong?46:62,800,M.chu,'center',rong);vua(o.hai[0][1]+'  •  '+o.hai[1][1],W/2,y+(vuong?42:56),vuong?26:34,400,M.nhat,'center',rong);y+=vuong?100:166;chu(o.ten,W/2,y,vuong?46:80,800,M.nhan)}
+ if(o.hai){y=Y+(vuong?62:96);vua(o.hai[0][0]+' và '+o.hai[1][0],W/2,y,vuong?46:62,800,M.chu,'center',rong);vua(o.hai[0][1]+'  •  '+o.hai[1][1],W/2,y+(vuong?42:56),vuong?26:34,400,M.nhat,'center',rong);y+=vuong?100:166;vua(o.ten,W/2,y,vuong?46:80,800,M.nhan,'center',rong)}
  else{const co=vua(o.ten,W/2,y,vuong?48:66,800,M.nhan,'center',rong);y+=co*.1;y=chu(o.cau,W/2,y+(vuong?56:86),vuong?34:46,600,M.chu,'center',rong,vuong?2:3)}
  for(const t of (o.dong||[]).slice(0,vuong?(o.ds?1:2):3))y=chu(t,W/2,y+(vuong?52:o.hai?112:88),vuong?28:o.hai?46:38,400,M.chu,'center',rong,vuong?2:3);
  const duoi=Y+TH-(o.chan?(vuong?104:176):(vuong?34:70)),con=duoi-y;
