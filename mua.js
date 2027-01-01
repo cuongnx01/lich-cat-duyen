@@ -1,7 +1,7 @@
 'use strict';
 /* Mở khóa toàn bộ chức năng, một gói duy nhất, bán theo ngày hoặc theo tháng. Mua qua CH Play kiểu trả trước:
    hết hạn thì dừng, không tự trừ tiền, người dùng tự bấm gia hạn. Khóa: tử vi theo ngày, tháng, năm; các giai đoạn trong lá số; xem tuổi hợp nhau */
-const GIA={ngay:{ten:'1 ngày',gia:'10.000đ',don:'ngày',loi:'Cần ngày nào mở ngày đó.'},thang:{ten:'1 tháng',gia:'99.000đ',don:'tháng',loi:'Dùng từ 10 ngày trở lên thì gói này lợi hơn.'}};
+const GIA={ngay:{ten:'1 ngày',gia:'50.000đ',don:'ngày',loi:'Cần ngày nào mở ngày đó.'},thang:{ten:'1 tháng',gia:'299.000đ',don:'tháng',loi:'Dùng từ 6 ngày trở lên thì gói này lợi hơn.'}};
 const DUOCGI=()=>['Tử vi theo ngày, xem trước 30 ngày',`Tử vi theo tháng, đủ 12 tháng năm ${namVan()}`,'Tử vi theo năm, tới khoảng 100 tuổi','Các giai đoạn 10 năm trong lá số','Xem tuổi hợp nhau','Cúng hộ, đi chùa, phóng sinh, thả đèn, gõ mõ, thiền, sám hối: không giới hạn lượt'];
 const KHOACHU='3d018d233c4042c652ea844e8c9882f91f6549c043ff5449bcdaff580bf6e41b',ONGAY=864e5;
 const MUA={goi:{},gia:{},san:false,chu:false,cu:null,co:!!(window.May&&window.May.mua)};
@@ -34,8 +34,11 @@ const hetLuot=v=>!!LUOTMUC[v]&&!coQuyen()&&luotCua(v).n>=LUOTMAX;
 function dungLuot(v){if(!LUOTMUC[v]||coQuyen())return;const x=luotCua(v);D.luot[v]={t:x.n?x.t:Date.now(),n:x.n+1};luu();luotDang={v,luc:Date.now()}}
 const xongLuot=()=>{luotDang=null};
 function traLuot(){const d=luotDang;luotDang=null;if(!d||Date.now()-d.luc>2e4)return;const x=luotCua(d.v);if(x.n>1)x.n--;else delete D.luot[d.v];luu()}
-const theLuot=v=>{if(!LUOTMUC[v]||coQuyen())return null;const n=LUOTMAX-luotCua(v).n;return tao('p',{class:'conluot nhat'},n===LUOTMAX?`Miễn phí ${LUOTMAX} lượt mỗi 24 tiếng.`:`Còn ${n}/${LUOTMAX} lượt miễn phí, đủ lại ${LUOTMAX} lượt lúc ${ngayHan(luotCua(v).t+ONGAY)}.`)};
-const theHetLuot=v=>{const e=theKhoa(`Hết ${LUOTMAX} lượt miễn phí`,`${LUOTMUC[v]} đã đủ ${LUOTMAX} lượt. Lượt miễn phí mở lại lúc ${ngayHan(luotCua(v).t+ONGAY)}. Muốn làm tiếp ngay thì mở khóa.`,true);e.classList.add('hetluot');return e};
+/* bảng đếm lượt: có mấy, đã dùng mấy, còn mấy. cuoi: hiện ở màn đã làm xong, không để veLaiMua vẽ lại làm mất kết quả */
+const oLuot=v=>{const n=Math.min(LUOTMAX,luotCua(v).n);return tao('div',{class:'oluot'},[['Miễn phí',LUOTMAX],['Đã dùng',n],['Còn lại',LUOTMAX-n]].map(([t,x],i)=>tao('div',{class:i===2?(x?'con':'het'):''},tao('b',{},String(x)),tao('span',{},t))))};
+const theLuot=(v,cuoi)=>{if(!LUOTMUC[v])return null;const k=cuoi?'bangluot':'bangluot conluot';if(coQuyen())return tao('div',{class:k},tao('p',{class:'motuluot'},'Đã mở khóa, dùng không giới hạn'));const x=luotCua(v);
+ return tao('div',{class:k},tao('h2',{},`Lượt ${LUOTMUC[v].toLowerCase()} miễn phí`),oLuot(v),tao('p',{class:'nhat'},x.n?`Đủ lại ${LUOTMAX} lượt lúc ${ngayHan(x.t+ONGAY)}.`:`${LUOTMAX} lượt mỗi 24 tiếng, tính từ lượt đầu tiên.`),x.n>=LUOTMAX?tao('button',{class:'nut phu',style:'margin-top:10px',onclick:()=>moMua()},'Mở khóa để làm tiếp'):null)};
+const theHetLuot=v=>{const e=theKhoa(`Hết ${LUOTMAX} lượt miễn phí`,`${LUOTMUC[v]} đã đủ ${LUOTMAX} lượt. Lượt miễn phí mở lại lúc ${ngayHan(luotCua(v).t+ONGAY)}. Muốn làm tiếp ngay thì mở khóa.`,true);e.classList.add('hetluot');e.querySelector('h2').after(oLuot(v));return e};
 function bamMua(k){const e=$('#loimua'),l=t=>{if(e){e.textContent=t;e.scrollIntoView({block:'center'})}else bao(t)};if(!MUA.co)return l('Gói này bán trong app Android trên CH Play. App đang chuẩn bị lên CH Play nên chưa mua được ở đây.');l('');window.May.mua(k)}
 /* mã riêng của chủ app: chỉ có ở bản web và bản cài thẳng, bản CH Play không có */
 function moMaChu(){const o=tao('input',{type:'text',autocomplete:'off',autocapitalize:'characters',maxlength:20,placeholder:'Nhập mã','aria-label':'Mã mở khóa'}),e=tao('p',{class:'loi',role:'alert'});
