@@ -16,7 +16,7 @@ function veNutLui(){const b=$('#nutlui');if(b)b.hidden=typeof DUONGDI==='undefin
 /* Mỗi mục là một màn riêng */
 function vaoMuc(k){if(k==='xinque')k='lechua';if(!MUCM[k]&&k!=='nay'&&k!=='nam')return;chup0=chupMan();dongMenu();NGHE.dung();const toi=()=>hs()?{p:{...hs(),toi:true}}:{};
  if(k==='nay'){chup0=null;J=L.bayGio().j;dangLui_=true;try{sang('nay')}finally{dangLui_=false}DUONGDI.length=0;veNutLui();return}if(k==='thang')TH=L.duong(J);else if(k==='ngay')AI.ngay=toi();
- else if(k==='khan'){khanMuc='';khanSua=null;khanTim='';return sang('khan')}else if(LA_[k])return vaoLam(k);else if(k==='luanque'){queMo='';return sang('luanque')}else if(k==='cungho'){CH.b=0;CH.sua=null;return sang('cungho')}
+ else if(k==='le'){leMo=0;return sang('le')}else if(k==='khan'){khanMuc='';khanSua=null;khanTim='';return sang('khan')}else if(LA_[k])return vaoLam(k);else if(k==='luanque'){queMo='';return sang('luanque')}else if(k==='cungho'){CH.b=0;CH.sua=null;return sang('cungho')}
  else if(k==='nam'||MUCLUAN.some(m=>m[0]===k)){hopB=null;lgY=0;lgT=0;return vaoLuan(k)}
  else if(k==='ban'||k==='mo'){AI.ban=toi();ptO='';if(k==='mo')ptLoai='mo';else if(ptLoai==='mo')ptLoai='nha';return sang('ban')}
  sang(k)}
@@ -31,8 +31,9 @@ let x=99,y=0;addEventListener('touchstart',e=>{const t=e.touches[0];x=e.touches.
 /* ---- Ngày lễ trong năm ---- */
 let leNam=0;
 function veLe(){
+ if(leMo)return veMotLe();
  const h=L.bayGio().j,ht=L.duong(h).y,y=leNam||(leNam=ht),a=L.jd(1,1,y),b=L.jd(31,12,y),ds=[];for(let j=a;j<=b;j++){const t=L.le(j);if(t.length)ds.push([j,t])}
- const hang=([j,t],dem)=>{const n=L.ngay(j);return tao('button',{class:'muc'+(j<h?' qua':''),onclick:()=>{J=j;sang('nay')}},tao('div',{class:'lichnho'+(n.w===0||n.nghi?' do':'')},tao('b',{},String(n.d)),tao('span',{},'Th '+n.m)),tao('div',{},tao('b',{},t.join(', ')),tao('span',{class:'nhat'},`${n.thu}, ${n.am.d}/${n.am.m}${n.am.nhuan?' nhuận':''} âm`+(dem?`, ${conNgay(j-h)}`:''))))},
+ const hang=([j,t],dem)=>{const n=L.ngay(j);return tao('button',{class:'muc'+(j<h?' qua':''),onclick:()=>moLe(j)},tao('div',{class:'lichnho'+(n.w===0||n.nghi?' do':'')},tao('b',{},String(n.d)),tao('span',{},'Th '+n.m)),tao('div',{},tao('b',{},t.join(', ')),tao('span',{class:'nhat'},`${n.thu}, ${n.am.d}/${n.am.m}${n.am.nhuan?' nhuận':''} âm`+(dem?`, ${conNgay(j-h)}`:''))))},
   doiN=k=>{const z=y+k;if(z<L.NAM_DAU||z>L.NAM_CUOI)return bao(`Lịch có từ năm ${L.NAM_DAU} đến ${L.NAM_CUOI}.`);leNam=z;veLe()},toi=ds.filter(x=>x[0]>=h).slice(0,3),cacThang=v=>Array.from({length:12},(_,i)=>{const r=v.filter(x=>L.duong(x[0]).m===i+1);return r.length?tao('div',{class:'khoi'},tao('h2',{},'Tháng '+(i+1)),tao('div',{class:'ds'},r.map(x=>hang(x)))):null});
  $('#dsle').replaceChildren(...[tao('div',{class:'khoi'},tao('div',{class:'dauthang',style:'margin:0'},tao('button',{'aria-label':'Năm trước',onclick:()=>doiN(-1)},'‹'),tao('div',{class:'chon',style:'text-align:center'},'Năm '+y,tao('small',{},ccN(y))),tao('button',{'aria-label':'Năm sau',onclick:()=>doiN(1)},'›'))),
   y===ht&&ds.filter(x=>x[0]>=h).length>3?tao('div',{class:'khoi'},tao('h2',{},'Sắp tới'),tao('div',{class:'ds'},toi.map(x=>hang(x,true)))):null,
